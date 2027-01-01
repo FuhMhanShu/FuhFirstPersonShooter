@@ -11,6 +11,10 @@
     {
       "id": "marker",
       "path": "prefabs/marker.json"
+    },
+    {
+      "id": "station-terminal",
+      "path": "prefabs/station-terminal.json"
     }
   ]
 }

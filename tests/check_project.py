@@ -23,6 +23,18 @@ class ProjectTests(unittest.TestCase):
         for rule in level["world"]["spawnRules"]:
             self.assertIn(rule["prefabAsset"], assets)
 
+    def test_station_terminal(self):
+        manifest = load("project.json")
+        asset = next(asset for asset in manifest["assets"] if asset["id"] == "station-terminal")
+        prefab = load(asset["path"])
+        components = prefab["entities"][0]["components"]
+        model = next(component for component in components if component["type"] == "mesh.model")
+        self.assertEqual(model["fields"]["mesh"], "station-terminal")
+        rules = [rule for rule in load(manifest["startLevel"])["world"]["spawnRules"]
+                 if rule["prefabAsset"] == "station-terminal"]
+        self.assertEqual([(rule["roomType"], rule["count"]) for rule in rules],
+                         [("entrance", 1), (None, 1)])
+
     def test_localization(self):
         manifest = load("texts/languages.json")
         self.assertIn(manifest["default"], manifest["names"])

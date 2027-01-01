@@ -18,3 +18,6 @@ Linux CI führt Datenprüfungen und einen echten Render-Smoke aus. GPU-Messung, 
 - FuhGlGraphics main: `7dfe69e4031e9634358bc7e568c9505d6d7f49e4` – identisch mit dem Grafik-Pin.
 - FuhGLCore main: `2e3d0b40dc4c1d09cab72ea8a1247c07a22ecc06` – ein Commit vor dem eingebundenen Stand, API-Vergleich meldet keine Dateiänderungen. Kein Update erforderlich.
 - FPS-00: tatsächliches Standard-Renderbild und Smoke bestanden, keine GPU-Leistungsabnahme.
+
+- FPS-07A: unveränderte Pins; erneute Prüfung am 01.01.2027: Engine main weiterhin 43f035e, Grafik main 7dfe69e, Core main 2e3d0b4. Die Ego-Kamera und relative Zeigersteuerung sind in getrennten PRs noch nicht freigegeben. Vor Übernahme neuen Pin und CI prüfen. Stationsmodell verwendet nur bereits verfügbare APIs.
+- `station_models_test` prüft die CPU-Meshdaten. Der CI-Smoke erzeugt zusätzlich `station-high.png` (1280 × 720, Qualität angefordert: high, tatsächliches Profil anhand Log prüfen). Keine Leistungsabnahme per Software-GPU.
