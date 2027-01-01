@@ -77,4 +77,43 @@ inline fuhgame::project::ModelMesh stationTerminal() {
                        {{amber.x, amber.y, amber.z}, "glow"}};
     return model;
 }
+
+/// Reusable wall cladding: layered graphite panels, metal ribs, original
+/// segmented cyan indicator and amber service strip. Faces -Z, dimensions
+/// 1.86 x 3.0 x 0.30 m; stays beside the doorway, never spans the portal.
+inline fuhgame::project::ModelMesh stationBulkhead() {
+    using namespace fuhgl::render;
+    using detail::Vec3;
+    MeshData mesh;
+    const Vec3 shell{.075f, .105f, .135f}, inset{.13f, .20f, .24f};
+    const Vec3 steel{.34f, .42f, .47f}, midnight{.035f, .065f, .085f};
+    const Vec3 cyan{.09f, .85f, .92f}, amber{.94f, .48f, .10f};
+    const auto box = [&](Vec3 half, Vec3 center, Vec3 color) {
+        detail::appendPart(mesh, shapes::boxData(half, color), center);
+    };
+    box({.93f, 1.5f, .10f}, {0.f, 1.5f, 0.f}, shell);
+    box({.76f, .93f, .025f}, {0.f, 1.64f, -.112f}, inset);
+    box({.76f, .20f, .03f}, {0.f, .28f, -.115f}, midnight);
+    for (const float side : {-1.f, 1.f}) {
+        box({.065f, 1.45f, .045f}, {side * .84f, 1.5f, -.105f}, steel);
+        box({.032f, 1.17f, .018f}, {side * .70f, 1.53f, -.151f}, midnight);
+        box({.018f, .43f, .01f}, {side * .70f, 2.00f, -.172f}, cyan);
+    }
+    for (int row = 0; row < 5; ++row)
+        box({.59f, .018f, .024f}, {0.f, .67f + .18f * row, -.15f}, steel);
+    box({.57f, .14f, .025f}, {0.f, 2.65f, -.137f}, midnight);
+    for (int segment = 0; segment < 6; ++segment)
+        box({.068f, .035f, .012f}, {-.45f + .18f * segment, 2.65f, -.168f},
+            segment == 0 ? amber : cyan);
+    box({.76f, .055f, .045f}, {0.f, 2.92f, -.105f}, steel);
+    box({.76f, .055f, .045f}, {0.f, .055f, -.105f}, steel);
+    fuhgame::project::ModelMesh model;
+    model.name = "station-bulkhead";
+    model.frames.push_back(std::move(mesh));
+    model.materials = {{{shell.x, shell.y, shell.z}, "iron"},
+                       {{steel.x, steel.y, steel.z}, "iron"},
+                       {{cyan.x, cyan.y, cyan.z}, "glow"},
+                       {{amber.x, amber.y, amber.z}, "glow"}};
+    return model;
+}
 } // namespace nachtsignal

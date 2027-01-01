@@ -9,16 +9,24 @@ eigenem dreispaltigem Anzeigenmotiv. Keine fremden Modelle oder Texturen.
 Das Modell wird als `station-terminal` über den nativen Modellkatalog der
 Engine registriert. Die Prefab-Komponente `mesh.model` verwendet dieselbe
 Geometrie in Editor und Player; die Engine erzeugt die umschließende
-Kollision. Vorhandene Dungeon-Sockel platzieren je ein Terminal im Eingang
-und in den übrigen Räumen. Abmessungen und Sockelwahl werden im echten
-Player geprüft. Der bestehende Seed bleibt erhalten.
+Kollision. Ein handplatziertes Terminal und zwei eigens modellierte Wandpaneele
+(`station-bulkhead`, 1,86 × 3,0 m) flankieren das erste Portal. Die
+automatische Sockelplatzierung bleibt für die übrige Levelgenerierung
+erhalten. Keine generischen Wohnzimmermöbel.
+
+Der CPU-Generator für Seed 173 liefert Eingang (4,5 / 4,5), Innenhalbbereich
+3,1 m und erstes Portal in +Z bei (4,5 / 9). Der Player verwendet seinen
+normalen Eingangsblick; die CI läuft über `walk:preview-anchor` rückwärts
+zum reproduzierbaren Bildstand, ohne die Kamera umzudrehen. Die Paneele
+enden vor der freien Portalbreite; die mittlere Laufspur bleibt frei.
 
 ## Prüfnachweis
 
 - CPU-Test: deterministische Meshdaten, gültige Indizes, endliche Attribute,
   Fußpunkt, Abmessungen und Vertex-Budget.
 - Projekt-Test: Manifest, Prefab und Verweise, reproduzierbare Spawn-Regeln.
-- CI: unveränderter echter Player-Smoke mit Screenshots. Sichtprüfung vor
+- CI: echter Player-Smoke mit Screenshots und Mindestzahl cyanfarbener
+  Szenenpixel außerhalb des HUD (keine Wand-only-Aufnahme). Sichtprüfung vor
   Merge erforderlich; kein Konzeptbild ersetzt eine Framebuffer-Aufnahme.
 - Keine neue Grafiktechnik: vorhandene CSG- und Box-Mesh-APIs werden
   unverändert verwendet. Keine neuen Abhängigkeiten oder fremden Assets.
@@ -26,6 +34,18 @@ Player geprüft. Der bestehende Seed bleibt erhalten.
 
 ## Nächste visuelle Schritte
 
-Eigene Wandpaneele, Türen, technische Lichtakzente, fiktive Ausrüstung in
+Weitere Paneele, Türen, fiktive Ausrüstung in
 Ego-Ansicht und ein gezielt inszenierter Missionsbereich. Dieser erste
 Baustein ist noch kein fertig gestaltetes Level.
+
+## FPS-07B – Lichtregie
+
+Drei nicht flackernde native `runtime::Lamp`-Punktlichter an unsichtbaren
+Markern beleuchten den Eingang: Cyan (Diagnose), Amber (Warnseite) und ein
+kühles, neutraleres Fülllicht. Das vorhandene Dungeon-`gloom` reduziert
+das Grundlicht auf 58 % Abdunklung. Das native System erzeugt die Lampen
+einmal pro Stationsregistry; andere Levels erhalten diese Lichter nicht.
+Keine neue Rendererfunktion. Intensitäten sind erste Erfahrungswerte und
+müssen anhand der tatsächlichen Standard-/High-Aufnahmen visuell abgestimmt
+werden. Der ECS-Test prüft Werte, Fremdlevel und Idempotenz, der Datentest
+die Marker. Der CI-Smoke erzeugt beide echten Framebuffer-Aufnahmen.

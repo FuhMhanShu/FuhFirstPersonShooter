@@ -6,7 +6,7 @@
 bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 ctest --test-dir build --output-on-failure
 FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
-  ./build/fuh_first_person_shooter . --quality standard --once --size 960x540 --screenshot smoke.ppm
+  ./build/fuh_first_person_shooter . --quality standard --pick walk:preview-anchor --size 960x540 --screenshot smoke.ppm
 ```
 
 Player und Editor nutzen denselben Host; Editor: `./build/fuh_first_person_shooter --editor .`.
@@ -23,8 +23,12 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FuhGLCore main: `2e3d0b40dc4c1d09cab72ea8a1247c07a22ecc06` – ein Commit vor dem eingebundenen Stand, API-Vergleich meldet keine Dateiänderungen. Kein Update erforderlich.
 - FPS-00: tatsächliches Standard-Renderbild und Smoke bestanden, keine GPU-Leistungsabnahme.
 
-- FPS-07A: unveränderte Pins; erneute Prüfung am 01.01.2027: Engine main weiterhin 43f035e, Grafik main 7dfe69e, Core main 2e3d0b4. Die Ego-Kamera und relative Zeigersteuerung sind in getrennten PRs noch nicht freigegeben. Vor Übernahme neuen Pin und CI prüfen. Stationsmodell verwendet nur bereits verfügbare APIs.
+- FPS-07A: unveränderte Pins; erneute Prüfung am 01.01.2027: Engine main a917668 (Ego-Pitch, Mausfang, Sprint), Grafik main 7dfe69e, Core main c4995a6. FPS-01-Pin-PR #10 ist inzwischen gemerged; die Station wird auf dem kombinierten Stand erneut getestet. Stationsmodell verwendet nur bereits verfügbare APIs.
 - `station_models_test` prüft die CPU-Meshdaten. Der CI-Smoke erzeugt zusätzlich `station-high.png` (1280 × 720, Qualität angefordert: high, tatsächliches Profil anhand Log prüfen). Keine Leistungsabnahme per Software-GPU.
+
+- Der feste Aufnahmeweg ist vom normalen Eingangsportal abgeleitet. `tests/check_frame.py` prüft die tatsächliche Bildgröße und einen Mindestanteil an Cyan-Pixeln außerhalb der HUD-Bänder. Schlechte Frames werden trotzdem als CI-Artefakt gespeichert.
+
+- FPS-07B: `station_lighting_test` prüft die einmalige Registrierung vorhandener Engine-Punktlichter und die Leveltrennung. Farbwirkung anhand der CI-Aufnahmen bewerten; keine GPU-Leistungsabnahme.
 
 - FPS-09A: separate Spielmission `--level signal-recovery`; `signal_recovery_mission` prüft die tatsächliche Engine-Regellogik. CI durchläuft die Zonen zusätzlich im Player, mit `mission-clear.png` als Abschlussbild. Upstream erneut am 01.01.2027 geprüft: Engine main d8eec82 (Duck-Kollisionsprofil hinzugekommen), Grafik und Core unverändert gegenüber a917668/c4995a6; der gemergte FPS-01-Pin a917668 wird verwendet, Ducken bleibt bis zu seiner vollständigen Integration separat.
 

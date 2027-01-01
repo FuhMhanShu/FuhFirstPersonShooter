@@ -1,6 +1,7 @@
 #include "station_module.hpp"
 #include "pulse_device.hpp"
 #include "station_models.hpp"
+#include "station_lighting.hpp"
 #include "sentry_model.hpp"
 #include "sentry_presence.hpp"
 #include "sentry_combat.hpp"
@@ -72,7 +73,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationSentry()}; };
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>(),
@@ -80,7 +81,12 @@ fuhgame::project::NativeModule stationModule() {
          entity::ComponentAccess::write<runtime::EyeAim>(), entity::ComponentAccess::write<runtime::Strike>(),
          entity::ComponentAccess::write<runtime::Hurt>(), entity::ComponentAccess::write<runtime::Defeated>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
-    module.systems.push_back({{"nachtsignal.sentry", entity::Phase::Fixed, 1,
+    module.systems.push_back({{"nachtsignal.lighting", entity::Phase::Fixed, 1,
+        {entity::ComponentAccess::read<runtime::CurrentLevel>(),
+         entity::ComponentAccess::write<StationLightingInitialized>(),
+         entity::ComponentAccess::write<runtime::Lamp>()}},
+        [](entity::Registry& registry, const entity::SystemStep&) { initializeStationLighting(registry); }});
+    module.systems.push_back({{"nachtsignal.sentry", entity::Phase::Fixed, 2,
         {entity::ComponentAccess::read<runtime::CurrentLevel>(),
          entity::ComponentAccess::write<SentryRequested>(),
          entity::ComponentAccess::write<runtime::SpawnRequest>()}},
@@ -89,8 +95,11 @@ fuhgame::project::NativeModule stationModule() {
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);
         const auto sentry = displayedSentry(registry);
+        std::size_t lights = 0;
+        registry.each<runtime::Lamp>([&](entity::Entity, const runtime::Lamp&) { ++lights; });
         return std::vector<std::string>{"Pulse energy=" + std::to_string(device.energy()) +
             " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0),
+            "Station lights=" + std::to_string(lights),
             "Sentry requests=" + std::to_string(sentry.requests) + " health=" +
             std::to_string(static_cast<int>(sentry.health)) + " disabled=" + std::to_string(sentry.disabled)};
     };
@@ -104,8 +113,8 @@ fuhgame::project::NativeModule stationModule() {
         display.meters.push_back({"cell", runtime::text("device.energy"),
             std::to_string(device.energy()) + "/" + std::to_string(PulseDevice::capacity),
             float(device.energy()) / PulseDevice::capacity, std::nullopt, {}});
-        display.info = hud::HudInfo{"cell", runtime::text("device.name"),
-            runtime::text("device.controls") + " / " + status(device), -1.f, "", -1.f};
+        display.info = hud::HudInfo{"cell", runtime::text("device.name") + " " + status(device),
+            runtime::text("device.controls"), -1.f, "", -1.f};
         return display;
     };
     module.hudPictures = [] {
