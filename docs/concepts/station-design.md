@@ -34,6 +34,18 @@ enden vor der freien Portalbreite; die mittlere Laufspur bleibt frei.
 
 ## Nächste visuelle Schritte
 
-Weitere Paneele, Türen, tatsächliche technische Lichtquellen, fiktive Ausrüstung in
+Weitere Paneele, Türen, fiktive Ausrüstung in
 Ego-Ansicht und ein gezielt inszenierter Missionsbereich. Dieser erste
 Baustein ist noch kein fertig gestaltetes Level.
+
+## FPS-07B – Lichtregie
+
+Drei nicht flackernde native `runtime::Lamp`-Punktlichter an unsichtbaren
+Markern beleuchten den Eingang: Cyan (Diagnose), Amber (Warnseite) und ein
+kühles, neutraleres Fülllicht. Das vorhandene Dungeon-`gloom` reduziert
+das Grundlicht auf 58 % Abdunklung. Das native System erzeugt die Lampen
+einmal pro Stationsregistry; andere Levels erhalten diese Lichter nicht.
+Keine neue Rendererfunktion. Intensitäten sind erste Erfahrungswerte und
+müssen anhand der tatsächlichen Standard-/High-Aufnahmen visuell abgestimmt
+werden. Der ECS-Test prüft Werte, Fremdlevel und Idempotenz, der Datentest
+die Marker. Der CI-Smoke erzeugt beide echten Framebuffer-Aufnahmen.

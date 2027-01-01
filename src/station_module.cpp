@@ -1,6 +1,7 @@
 #include "station_module.hpp"
 #include "pulse_device.hpp"
 #include "station_models.hpp"
+#include "station_lighting.hpp"
 
 #include "device_feedback.hpp"
 
@@ -70,11 +71,19 @@ fuhgame::project::NativeModule stationModule() {
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
+    module.systems.push_back({{"nachtsignal.lighting", entity::Phase::Fixed, 1,
+        {entity::ComponentAccess::read<runtime::CurrentLevel>(),
+         entity::ComponentAccess::write<StationLightingInitialized>(),
+         entity::ComponentAccess::write<runtime::Lamp>()}},
+        [](entity::Registry& registry, const entity::SystemStep&) { initializeStationLighting(registry); }});
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);
+        std::size_t lights = 0;
+        registry.each<runtime::Lamp>([&](entity::Entity, const runtime::Lamp&) { ++lights; });
         return std::vector<std::string>{"Pulse energy=" + std::to_string(device.energy()) +
-            " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0)};
+            " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0),
+            "Station lights=" + std::to_string(lights)};
     };
     module.hud = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);
