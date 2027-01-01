@@ -43,6 +43,15 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual([(rule["roomType"], rule["count"]) for rule in rules],
                          [(None, 1)])
 
+    def test_station_lighting(self):
+        station = load("levels/station.json")
+        self.assertTrue(0 < station["world"]["gloom"] < 1)
+        markers = {item["id"]: item for item in station["authored"]}
+        for name in ("light-diagnostics", "light-warning", "light-entry-fill"):
+            self.assertEqual(markers[name]["prefabAsset"], "marker")
+            x, y, z = markers[name]["transform"]["translation"]
+            self.assertTrue(1.4 < x < 7.6 and 1.4 < z < 7.6 and y == 0)
+
     def test_localization(self):
         manifest = load("texts/languages.json")
         self.assertIn(manifest["default"], manifest["names"])

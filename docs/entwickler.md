@@ -27,3 +27,5 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - `station_models_test` prüft die CPU-Meshdaten. Der CI-Smoke erzeugt zusätzlich `station-high.png` (1280 × 720, Qualität angefordert: high, tatsächliches Profil anhand Log prüfen). Keine Leistungsabnahme per Software-GPU.
 
 - Der feste Aufnahmeweg ist vom normalen Eingangsportal abgeleitet. `tests/check_frame.py` prüft die tatsächliche Bildgröße und einen Mindestanteil an Cyan-Pixeln außerhalb der HUD-Bänder. Schlechte Frames werden trotzdem als CI-Artefakt gespeichert.
+
+- FPS-07B: `station_lighting_test` prüft die einmalige Registrierung vorhandener Engine-Punktlichter und die Leveltrennung. Farbwirkung anhand der CI-Aufnahmen bewerten; keine GPU-Leistungsabnahme.
