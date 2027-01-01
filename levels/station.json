@@ -2,7 +2,52 @@
   "formatVersion": 2,
   "id": "station",
   "mode": "authored",
-  "authored": [],
+  "authored": [
+    {
+      "id": "spawn",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          4.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-diagnostics",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          5.7,
+          0,
+          1.8
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
   "generator": null,
   "overrides": [],
   "world": {
@@ -16,7 +61,7 @@
     "largeRoomChance": 0.45,
     "cellSize": 9,
     "doorChance": 0.5,
-    "furnish": true,
+    "furnish": false,
     "ornate": false,
     "spawnRules": [
       {
