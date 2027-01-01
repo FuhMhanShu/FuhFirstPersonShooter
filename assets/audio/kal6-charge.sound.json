@@ -1,0 +1,78 @@
+{
+  "type": "synth",
+  "about": "Original fictional cell charge, a sterile rising electrical whirr",
+  "seconds": 0.88,
+  "seed": 602,
+  "peak": 0.44,
+  "layers": [
+    {
+      "wave": "sine",
+      "frequency": [
+        [
+          0,
+          95
+        ],
+        [
+          0.38,
+          145
+        ],
+        [
+          0.83,
+          290
+        ]
+      ],
+      "gain": 0.65,
+      "attack": 0.05,
+      "release": 0.14,
+      "seconds": 0.88,
+      "harmonics": [
+        1,
+        0.18,
+        0.07
+      ]
+    },
+    {
+      "wave": "triangle",
+      "frequency": [
+        [
+          0,
+          310
+        ],
+        [
+          0.47,
+          410
+        ],
+        [
+          0.82,
+          780
+        ]
+      ],
+      "gain": 0.16,
+      "attack": 0.09,
+      "release": 0.15,
+      "seconds": 0.88,
+      "tremolo": [
+        19,
+        0.35
+      ]
+    },
+    {
+      "wave": "noise",
+      "gain": 0.1,
+      "lowpass": [
+        [
+          0,
+          380
+        ],
+        [
+          0.75,
+          2400
+        ]
+      ],
+      "highpass": 100,
+      "attack": 0.07,
+      "release": 0.17,
+      "seconds": 0.88
+    }
+  ]
+}
