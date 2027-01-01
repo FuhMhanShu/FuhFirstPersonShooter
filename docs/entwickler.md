@@ -33,3 +33,5 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FPS-09A: separate Spielmission `--level signal-recovery`; `signal_recovery_mission` prüft die tatsächliche Engine-Regellogik. CI durchläuft die Zonen zusätzlich im Player, mit `mission-clear.png` als Abschlussbild. Upstream erneut am 01.01.2027 geprüft: Engine main d8eec82 (Duck-Kollisionsprofil hinzugekommen), Grafik und Core unverändert gegenüber a917668/c4995a6; der gemergte FPS-01-Pin a917668 wird verwendet, Ducken bleibt bis zu seiner vollständigen Integration separat.
 
 - FPS-03A: [Stationswächter](concepts/station-sentry.md) im getrennten `sentry-lab` mit reproduzierbarem echten Player-Smoke und CPU-Tests. Gegnerkampf noch nicht verbunden.
+
+- FPS-02B: [Blickabfrage und Impulstreffer](concepts/sentry-combat.md), [Engine-Pin ADR-003](adr/003-engine-pin-eye-aim.md). Testlevel und tatsächlicher Player-Smoke prüfen bestätigte Deaktivierung durch drei Impulse.
