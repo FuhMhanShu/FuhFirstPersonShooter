@@ -3,6 +3,7 @@
   "projectId": "nachtsignal",
   "name": "NACHTSIGNAL",
   "engineVersion": "0.1.0",
+  "audio": "audio.json",
   "startLevel": "levels/station.json",
   "modules": [
     "native.nachtsignal"
