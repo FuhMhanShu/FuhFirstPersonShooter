@@ -35,3 +35,8 @@ add_executable(mission_test tests/mission_test.cpp)
 target_compile_features(mission_test PRIVATE cxx_std_17)
 target_link_libraries(mission_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME signal_recovery_mission COMMAND mission_test "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(sentry_test tests/sentry_test.cpp)
+target_compile_features(sentry_test PRIVATE cxx_std_17)
+target_link_libraries(sentry_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME station_sentry COMMAND sentry_test)

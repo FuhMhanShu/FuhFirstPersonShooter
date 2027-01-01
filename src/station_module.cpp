@@ -2,6 +2,8 @@
 #include "pulse_device.hpp"
 #include "station_models.hpp"
 #include "station_lighting.hpp"
+#include "sentry_model.hpp"
+#include "sentry_presence.hpp"
 
 #include "device_feedback.hpp"
 
@@ -66,7 +68,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead()}; };
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>()}},
@@ -76,6 +78,11 @@ fuhgame::project::NativeModule stationModule() {
          entity::ComponentAccess::write<StationLightingInitialized>(),
          entity::ComponentAccess::write<runtime::Lamp>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { initializeStationLighting(registry); }});
+    module.systems.push_back({{"nachtsignal.sentry", entity::Phase::Fixed, 2,
+        {entity::ComponentAccess::read<runtime::CurrentLevel>(),
+         entity::ComponentAccess::write<SentryRequested>(),
+         entity::ComponentAccess::write<runtime::SpawnRequest>()}},
+        [](entity::Registry& registry, const entity::SystemStep&) { requestLabSentry(registry); }});
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);

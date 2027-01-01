@@ -1,0 +1,52 @@
+#include "../src/sentry_model.hpp"
+#include "../src/sentry_presence.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+
+int main() {
+    using namespace nachtsignal;
+    using namespace fuhgame;
+    // The enemy must fit the authored NPC envelope (within the 1.16 m
+    // horizontal diameter and 1.82 m height) and stand on the ground.
+    const auto model = stationSentry(), repeated = stationSentry();
+    if (model.name != "station-sentry" || model.frames.size() != 1 || repeated.frames.size() != 1) return 1;
+    const auto& mesh = model.frames.front();
+    if (mesh.vertices != repeated.frames.front().vertices || mesh.indices != repeated.frames.front().indices ||
+        mesh.indices.empty() || mesh.indices.size() % 3 || mesh.vertexCount() > 3000 ||
+        mesh.vertices.size() % mesh.kFloatsPerVertex) return 2;
+    for (const auto i : mesh.indices) if (i >= mesh.vertexCount()) return 3;
+    for (const auto component : mesh.vertices) if (!std::isfinite(component)) return 4;
+    float minY = 100.f, maxY = -100.f;
+    for (std::size_t i = 0; i < mesh.vertices.size(); i += mesh.kFloatsPerVertex) {
+        const float x = mesh.vertices[i], y = mesh.vertices[i+1], z = mesh.vertices[i+2];
+        if (std::abs(x) > .58f || std::abs(z) > .58f) return 5;
+        minY = std::min(minY, y);
+        maxY = std::max(maxY, y);
+    }
+    if (std::abs(minY) > .001f || maxY < 1.80f || maxY > 1.821f) return 6;
+
+    // Real ECS request is consumed once and is not recreated next tick.
+    entity::Registry registry;
+    requestLabSentry(registry);
+    if (registry.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 7;
+    registry.emplace<runtime::CurrentLevel>(registry.create(), runtime::CurrentLevel{sentryLabId,true,"",""});
+    requestLabSentry(registry);
+    requestLabSentry(registry);
+    std::vector<runtime::SpawnRequest> requests;
+    std::vector<runtime::DespawnRequest> despawns;
+    std::vector<runtime::VariableRequest> variables;
+    runtime::takeSpawnRequests(registry, requests, despawns, variables);
+    if (requests.size() != 1 || requests.front().id != sentryId || requests.front().at != sentryAnchor ||
+        requests.front().asset != "sentry-agent" || requests.front().model != model.name ||
+        requests.front().health != sentryHealth || !requests.front().reportHurt) return 8;
+    requestLabSentry(registry);
+    if (registry.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 9;
+    entity::Registry mission;
+    mission.emplace<runtime::CurrentLevel>(mission.create(), runtime::CurrentLevel{"signal-recovery",true,"",""});
+    requestLabSentry(mission);
+    if (mission.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 10;
+    std::cout << mesh.vertexCount() << " sentry vertices; deterministic mesh and one-shot spawn passed\n";
+    return 0;
+}

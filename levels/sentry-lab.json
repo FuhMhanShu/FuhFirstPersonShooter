@@ -1,0 +1,69 @@
+{
+  "formatVersion": 2,
+  "id": "sentry-lab",
+  "mode": "authored",
+  "authored": [
+    {
+      "id": "preview-anchor",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          2.1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "sentry-spawn",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          6.6
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "dungeon",
+    "seed": 173,
+    "era": "modern",
+    "gridWidth": 6,
+    "gridDepth": 6,
+    "roomCount": 9,
+    "loops": 2,
+    "largeRoomChance": 0.45,
+    "cellSize": 9,
+    "doorChance": 0,
+    "furnish": false,
+    "ornate": false,
+    "spawnRules": []
+  },
+  "camera": "eyes"
+}
