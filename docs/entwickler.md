@@ -23,7 +23,7 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FuhGLCore main: `2e3d0b40dc4c1d09cab72ea8a1247c07a22ecc06` – ein Commit vor dem eingebundenen Stand, API-Vergleich meldet keine Dateiänderungen. Kein Update erforderlich.
 - FPS-00: tatsächliches Standard-Renderbild und Smoke bestanden, keine GPU-Leistungsabnahme.
 
-- FPS-07A: unveränderte Pins; erneute Prüfung am 01.01.2027: Engine main a917668 (Ego-Pitch, Mausfang, Sprint), Grafik main 7dfe69e, Core main c4995a6. Der Stations-PR bleibt am bisherigen Pin, damit Bildänderung und Versionswechsel getrennt geprüft werden. Stationsmodell verwendet nur bereits verfügbare APIs.
+- FPS-07A: unveränderte Pins; erneute Prüfung am 01.01.2027: Engine main a917668 (Ego-Pitch, Mausfang, Sprint), Grafik main 7dfe69e, Core main c4995a6. FPS-01-Pin-PR #10 ist inzwischen gemerged; die Station wird auf dem kombinierten Stand erneut getestet. Stationsmodell verwendet nur bereits verfügbare APIs.
 - `station_models_test` prüft die CPU-Meshdaten. Der CI-Smoke erzeugt zusätzlich `station-high.png` (1280 × 720, Qualität angefordert: high, tatsächliches Profil anhand Log prüfen). Keine Leistungsabnahme per Software-GPU.
 
 - Der feste Aufnahmeweg ist vom normalen Eingangsportal abgeleitet. `tests/check_frame.py` prüft die tatsächliche Bildgröße und einen Mindestanteil an Cyan-Pixeln außerhalb der HUD-Bänder. Schlechte Frames werden trotzdem als CI-Artefakt gespeichert.
