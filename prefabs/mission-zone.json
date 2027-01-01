@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "mission-zone",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "trigger.zone",
+          "version": 1,
+          "fields": {
+            "size": [
+              2.8,
+              2.2,
+              2.8
+            ],
+            "once": false,
+            "message": "",
+            "who": "player"
+          }
+        }
+      ]
+    }
+  ]
+}

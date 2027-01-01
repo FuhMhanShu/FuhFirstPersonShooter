@@ -1,0 +1,289 @@
+{
+  "formatVersion": 2,
+  "id": "signal-recovery",
+  "mode": "authored",
+  "authored": [
+    {
+      "id": "power-zone",
+      "prefabAsset": "mission-zone",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          6.6
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "power-terminal",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          3.3,
+          0,
+          6.6
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "signal-zone",
+      "prefabAsset": "mission-zone",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          13.7
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "signal-terminal",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          3.3,
+          0,
+          13.7
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "extract-zone",
+      "prefabAsset": "mission-zone",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          2
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "extract-terminal",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          5.8,
+          0,
+          2
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "dungeon",
+    "seed": 173,
+    "era": "modern",
+    "gridWidth": 6,
+    "gridDepth": 6,
+    "roomCount": 9,
+    "loops": 2,
+    "largeRoomChance": 0.45,
+    "cellSize": 9,
+    "doorChance": 0,
+    "furnish": false,
+    "ornate": false,
+    "spawnRules": []
+  },
+  "camera": "eyes",
+  "logic": {
+    "variables": [
+      {
+        "id": "mission-stage",
+        "initial": 0,
+        "min": 0,
+        "max": 3,
+        "hud": true,
+        "label": "mission.progress"
+      }
+    ],
+    "timers": [
+      {
+        "id": "relay-time",
+        "seconds": 120,
+        "autostart": false,
+        "repeat": false,
+        "hud": true,
+        "label": "mission.time"
+      }
+    ],
+    "rules": [
+      {
+        "id": "briefing",
+        "when": {
+          "event": "start"
+        },
+        "then": [
+          {
+            "do": "message",
+            "text": "mission.briefing"
+          }
+        ]
+      },
+      {
+        "id": "power-on",
+        "when": {
+          "event": "zone_enter",
+          "source": "power-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "mission-stage",
+            "value": 1
+          },
+          {
+            "do": "timer_start",
+            "target": "relay-time"
+          },
+          {
+            "do": "message",
+            "text": "mission.power"
+          }
+        ]
+      },
+      {
+        "id": "signal-found",
+        "when": {
+          "event": "zone_enter",
+          "source": "signal-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 1
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "mission-stage",
+            "value": 2
+          },
+          {
+            "do": "message",
+            "text": "mission.signal"
+          }
+        ]
+      },
+      {
+        "id": "extract",
+        "when": {
+          "event": "zone_enter",
+          "source": "extract-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 2
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "mission-stage",
+            "value": 3
+          },
+          {
+            "do": "timer_stop",
+            "target": "relay-time"
+          },
+          {
+            "do": "win",
+            "text": "mission.win"
+          }
+        ]
+      },
+      {
+        "id": "signal-lost",
+        "when": {
+          "event": "timer",
+          "source": "relay-time"
+        },
+        "then": [
+          {
+            "do": "lose",
+            "text": "mission.loss"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test mission_test && ctest --test-dir build --output-on-failure
       - name: Audiofeedback im echten Player aufnehmen
         env:
           FUHGL_BACKEND: surfaceless
@@ -67,6 +67,17 @@ jobs:
           set -o pipefail
           timeout 240 build/fuh_first_person_shooter . --quality high --language de --once --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
           python3 -c 'from PIL import Image; im=Image.open("station-high.ppm").convert("RGB"); assert im.size==(1280,720) and any(a!=b for a,b in im.getextrema()); im.save("station-high.png")'
+      - name: Mission im echten Player abschließen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 240 build/fuh_first_person_shooter . --level signal-recovery --quality standard --language en --pick walk:power-zone,walk:signal-zone,walk:extract-zone --size 960x540 --screenshot mission-clear.ppm 2>&1 | tee mission-clear.log
+          grep -q 'Game won:' mission-clear.log
+          grep -q 'outcome won' mission-clear.log
+          python3 -c 'from PIL import Image; im=Image.open("mission-clear.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-clear.png")'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -76,3 +87,5 @@ jobs:
             smoke.log
             station-high.png
             station-high.log
+            mission-clear.png
+            mission-clear.log

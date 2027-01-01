@@ -25,3 +25,8 @@ add_executable(device_audio_test tests/device_audio_test.cpp)
 target_compile_features(device_audio_test PRIVATE cxx_std_17)
 target_link_libraries(device_audio_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME device_audio COMMAND device_audio_test "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(mission_test tests/mission_test.cpp)
+target_compile_features(mission_test PRIVATE cxx_std_17)
+target_link_libraries(mission_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME signal_recovery_mission COMMAND mission_test "${CMAKE_CURRENT_SOURCE_DIR}")

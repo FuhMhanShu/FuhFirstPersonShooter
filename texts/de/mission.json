@@ -1,0 +1,9 @@
+{
+  "mission.progress": "Signalphase",
+  "mission.time": "Zeitfenster",
+  "mission.briefing": "NACHTSIGNAL: Gehe zum ersten Terminal. Der Nahbereich startet den Scan.",
+  "mission.power": "Energie online. Folge dem Gang zum Signalterminal.",
+  "mission.signal": "Signal gesichert. Kehre zur Eingangsschleuse zurück!",
+  "mission.win": "NACHTSIGNAL gesichert. Mission abgeschlossen.",
+  "mission.loss": "Signal verloren. Zeitfenster abgelaufen."
+}
