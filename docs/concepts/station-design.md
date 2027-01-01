@@ -49,3 +49,18 @@ Keine neue Rendererfunktion. Intensitäten sind erste Erfahrungswerte und
 müssen anhand der tatsächlichen Standard-/High-Aufnahmen visuell abgestimmt
 werden. Der ECS-Test prüft Werte, Fremdlevel und Idempotenz, der Datentest
 die Marker. Der CI-Smoke erzeugt beide echten Framebuffer-Aufnahmen.
+
+## FPS-07C – Räume und Portalrahmen
+
+Vorhandene Paneele werden in Signalbergung und Wächterlabor handplatziert.
+Ein eigener 2,24 × 0,36 m breiter Portalaufsatz aus denselben Boxmeshes
+bringt Rippen, Statusanzeigen und einen zusammenhängenden technischen
+Rahmen. Seine Unterkante sitzt mindestens 2,4 m über dem Fußboden;
+die bisher geprüfte zentrale Laufspur bleibt erhalten. Der Missions-Smoke
+und drei echte Impulstreffer kontrollieren die freie Durchquerung bzw.
+Blickachse erneut. Das Labor erhält drei, die Mission fünf eigene
+vorhersehbare Punktlichter (Farb- und Schlüssellicht, Warnseite,
+Extraktionsbereich). Die Portalrahmen-CPU-Meshdaten und alle drei
+Lichtpläne werden getestet. CI erstellt zusätzlich eine echte
+High-Aufnahme des Wächters. Keine neue Renderingmethode oder Fremdassets;
+die Farbwirkung und der Durchgang werden visuell geprüft.

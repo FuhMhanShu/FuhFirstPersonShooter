@@ -116,4 +116,35 @@ inline fuhgame::project::ModelMesh stationBulkhead() {
                        {{amber.x, amber.y, amber.z}, "glow"}};
     return model;
 }
+/// Portal fascia: service grille, structural rails and a recessed,
+/// segmented status motif. Local origin is its lower edge; when placed
+/// above the portal its geometry stays outside the player's capsule.
+inline fuhgame::project::ModelMesh stationPortalHeader() {
+    using namespace fuhgl::render;
+    using detail::Vec3;
+    MeshData mesh;
+    const Vec3 shell{.075f, .105f, .135f}, steel{.34f, .42f, .47f};
+    const Vec3 dark{.035f, .065f, .085f}, cyan{.09f, .85f, .92f}, amber{.94f, .48f, .10f};
+    const auto box = [&](Vec3 half, Vec3 center, Vec3 color) {
+        detail::appendPart(mesh, shapes::boxData(half, color), center);
+    };
+    box({1.12f,.18f,.12f}, {0.f,.18f,0.f}, shell);
+    box({1.08f,.025f,.045f}, {0.f,.025f,-.13f}, steel);
+    box({1.08f,.025f,.045f}, {0.f,.335f,-.13f}, steel);
+    box({.76f,.096f,.020f}, {0.f,.18f,-.125f}, dark);
+    for (int rib = 0; rib < 9; ++rib)
+        box({.025f,.08f,.022f}, {-.64f+.16f*rib,.18f,-.155f}, steel);
+    for (float side : {-1.f,1.f}) {
+        box({.08f,.08f,.02f}, {side*.92f,.18f,-.135f}, dark);
+        box({.05f,.04f,.022f}, {side*.92f,.18f,-.16f}, side < 0.f ? amber : cyan);
+    }
+    fuhgame::project::ModelMesh model;
+    model.name = "station-portal-header";
+    model.frames.push_back(std::move(mesh));
+    model.materials = {{{shell.x,shell.y,shell.z},"iron"},
+                       {{steel.x,steel.y,steel.z},"iron"},
+                       {{cyan.x,cyan.y,cyan.z},"glow"},
+                       {{amber.x,amber.y,amber.z},"glow"}};
+    return model;
+}
 } // namespace nachtsignal

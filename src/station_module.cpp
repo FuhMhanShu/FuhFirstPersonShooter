@@ -73,7 +73,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry()}; };
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry(), stationPortalHeader()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>(),

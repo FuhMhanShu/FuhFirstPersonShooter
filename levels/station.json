@@ -156,6 +156,28 @@
           1
         ]
       }
+    },
+    {
+      "id": "entry-header",
+      "prefabAsset": "station-portal-header",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          2.4,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,
