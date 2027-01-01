@@ -1,0 +1,37 @@
+{
+  "type": "synth",
+  "about": "Original dry status click for an empty energy cell",
+  "seconds": 0.14,
+  "seed": 604,
+  "peak": 0.36,
+  "layers": [
+    {
+      "wave": "triangle",
+      "frequency": [
+        [
+          0,
+          280
+        ],
+        [
+          0.035,
+          170
+        ]
+      ],
+      "gain": 0.6,
+      "attack": 0.002,
+      "decay": 0.04,
+      "release": 0.04,
+      "seconds": 0.13
+    },
+    {
+      "wave": "noise",
+      "gain": 0.25,
+      "highpass": 300,
+      "lowpass": 2800,
+      "attack": 0.001,
+      "decay": 0.022,
+      "release": 0.02,
+      "seconds": 0.07
+    }
+  ]
+}

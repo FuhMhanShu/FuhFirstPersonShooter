@@ -1,8 +1,9 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "projectId": "nachtsignal",
   "name": "NACHTSIGNAL",
   "engineVersion": "0.1.0",
+  "audio": "audio.json",
   "startLevel": "levels/station.json",
   "modules": [
     "native.nachtsignal"
@@ -15,6 +16,10 @@
     {
       "id": "station-terminal",
       "path": "prefabs/station-terminal.json"
+    },
+    {
+      "id": "station-bulkhead",
+      "path": "prefabs/station-bulkhead.json"
     }
   ]
 }

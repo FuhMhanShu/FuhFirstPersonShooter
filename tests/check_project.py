@@ -32,13 +32,16 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(model["fields"]["mesh"], "station-terminal")
         level = load(manifest["startLevel"])
         authored = {item["id"]: item for item in level["authored"]}
-        self.assertEqual(authored["spawn"]["prefabAsset"], "marker")
+        self.assertNotIn("spawn", authored)  # default entrance portal direction
+        self.assertEqual(authored["preview-anchor"]["prefabAsset"], "marker")
         self.assertEqual(authored["entry-diagnostics"]["prefabAsset"], "station-terminal")
+        for name in ("entry-panel-west", "entry-panel-east"):
+            self.assertEqual(authored[name]["prefabAsset"], "station-bulkhead")
         self.assertFalse(level["world"]["furnish"])
         rules = [rule for rule in level["world"]["spawnRules"]
                  if rule["prefabAsset"] == "station-terminal"]
         self.assertEqual([(rule["roomType"], rule["count"]) for rule in rules],
-                         [("entrance", 1), (None, 1)])
+                         [(None, 1)])
 
     def test_localization(self):
         manifest = load("texts/languages.json")
@@ -47,6 +50,23 @@ class ProjectTests(unittest.TestCase):
         for table in tables:
             self.assertEqual(set(table), set(tables[0]))
             self.assertTrue(all(isinstance(value, str) and value for value in table.values()))
+
+    def test_device_audio(self):
+        manifest = load("project.json")
+        self.assertEqual(manifest["formatVersion"], 2)  # audio is a v2-only field
+        audio = load(manifest["audio"])
+        self.assertEqual(audio["version"], 1)
+        self.assertEqual(set(audio["sounds"]), {"device.pulse", "device.charge", "device.ready", "device.empty"})
+        seeds = set()
+        for cue in audio["sounds"].values():
+            self.assertEqual(len(cue["files"]), 1)
+            for path in cue["files"]:
+                recipe = load(path)
+                self.assertEqual(recipe["type"], "synth")
+                self.assertGreater(len(recipe["layers"]), 0)
+                self.assertTrue(0 < recipe["seconds"] <= 1)
+                self.assertNotIn(recipe["seed"], seeds)
+                seeds.add(recipe["seed"])
 
     def test_pin(self):
         self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")

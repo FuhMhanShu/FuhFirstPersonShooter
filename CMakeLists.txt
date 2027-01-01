@@ -20,3 +20,8 @@ add_executable(station_models_test tests/station_models_test.cpp)
 target_compile_features(station_models_test PRIVATE cxx_std_17)
 target_link_libraries(station_models_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME station_models COMMAND station_models_test)
+
+add_executable(device_audio_test tests/device_audio_test.cpp)
+target_compile_features(device_audio_test PRIVATE cxx_std_17)
+target_link_libraries(device_audio_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME device_audio COMMAND device_audio_test "${CMAKE_CURRENT_SOURCE_DIR}")

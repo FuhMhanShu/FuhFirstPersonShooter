@@ -2,7 +2,10 @@
 #include "pulse_device.hpp"
 #include "station_models.hpp"
 
+#include "device_feedback.hpp"
+
 #include <fuhgame/runtime/spawn.hpp>
+#include <fuhgame/runtime/game_sounds.hpp>
 #include <fuhgame/runtime/texts.hpp>
 
 #include <string>
@@ -34,14 +37,20 @@ void tickDevice(entity::Registry& registry) {
     registry.each<runtime::Command>([&](entity::Entity handle, const runtime::Command& command) {
         commands.emplace_back(handle, command.name);
     });
+    std::vector<DeviceCue> cues;
     if (auto* device = registry.get<PulseDevice>(deviceEntity)) {
-        device->advance(); // native systems run at the engine's fixed cadence
+        cues.push_back(advanceDevice(*device)); // native systems run at the engine's fixed cadence
         for (const auto& command : commands) {
-            if (command.second == "key.f") device->pulse();
-            else if (command.second == "key.r") device->beginCharge();
+            if (command.second == "key.f") cues.push_back(requestPulse(*device));
+            else if (command.second == "key.r") cues.push_back(requestCharge(*device));
         }
     }
+    // Never retain an ECS component pointer across structural edits. The
+    // audio host consumes these requests after the native tick.
     for (const auto& command : commands) registry.destroy(command.first);
+    for (const auto cue : cues)
+        if (const char* name = cueName(cue))
+            registry.emplace<runtime::PlaySound>(registry.create(), runtime::PlaySound{name, "", std::nullopt});
 }
 
 std::string status(const PulseDevice& device) {
@@ -56,9 +65,10 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal()}; };
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
-        {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>()}},
+        {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
+         entity::ComponentAccess::write<runtime::PlaySound>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {

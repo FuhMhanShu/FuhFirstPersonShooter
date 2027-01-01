@@ -1,0 +1,77 @@
+{
+  "type": "synth",
+  "about": "Original fictional energy pulse: short electrical sweep and low pressure tail",
+  "seconds": 0.32,
+  "seed": 601,
+  "peak": 0.68,
+  "layers": [
+    {
+      "wave": "sine",
+      "frequency": [
+        [
+          0,
+          470
+        ],
+        [
+          0.06,
+          180
+        ],
+        [
+          0.22,
+          74
+        ]
+      ],
+      "gain": 0.78,
+      "attack": 0.003,
+      "decay": 0.1,
+      "release": 0.07,
+      "seconds": 0.25,
+      "harmonics": [
+        1,
+        0.22,
+        0.07
+      ]
+    },
+    {
+      "wave": "triangle",
+      "frequency": [
+        [
+          0,
+          1460
+        ],
+        [
+          0.035,
+          730
+        ],
+        [
+          0.12,
+          310
+        ]
+      ],
+      "gain": 0.25,
+      "attack": 0.002,
+      "decay": 0.055,
+      "release": 0.035,
+      "seconds": 0.15
+    },
+    {
+      "wave": "noise",
+      "gain": 0.36,
+      "lowpass": [
+        [
+          0,
+          6500
+        ],
+        [
+          0.09,
+          420
+        ]
+      ],
+      "highpass": 180,
+      "attack": 0.002,
+      "decay": 0.045,
+      "release": 0.03,
+      "seconds": 0.13
+    }
+  ]
+}

@@ -4,14 +4,14 @@
   "mode": "authored",
   "authored": [
     {
-      "id": "spawn",
+      "id": "preview-anchor",
       "prefabAsset": "marker",
       "variantAsset": null,
       "transform": {
         "translation": [
           4.5,
           0,
-          4.5
+          2.1
         ],
         "rotation-degrees": [
           0,
@@ -31,13 +31,57 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          5.7,
+          3.3,
           0,
-          1.8
+          6.6
         ],
         "rotation-degrees": [
           0,
-          180,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-panel-west",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-panel-east",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
           0
         ],
         "scale": [
@@ -64,12 +108,6 @@
     "furnish": false,
     "ornate": false,
     "spawnRules": [
-      {
-        "tag": null,
-        "roomType": "entrance",
-        "prefabAsset": "station-terminal",
-        "count": 1
-      },
       {
         "tag": null,
         "roomType": null,

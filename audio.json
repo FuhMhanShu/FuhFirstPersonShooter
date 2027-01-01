@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "buses": {
+    "effects": 0.8
+  },
+  "sounds": {
+    "device.pulse": {
+      "files": [
+        "assets/audio/kal6-pulse.sound.json"
+      ],
+      "gain": 0.8,
+      "gainSpread": 0,
+      "pitchSpread": 0,
+      "cooldown": 0.04
+    },
+    "device.charge": {
+      "files": [
+        "assets/audio/kal6-charge.sound.json"
+      ],
+      "gain": 0.72,
+      "gainSpread": 0,
+      "pitchSpread": 0,
+      "cooldown": 0.04
+    },
+    "device.ready": {
+      "files": [
+        "assets/audio/kal6-ready.sound.json"
+      ],
+      "gain": 0.6,
+      "gainSpread": 0,
+      "pitchSpread": 0,
+      "cooldown": 0.04
+    },
+    "device.empty": {
+      "files": [
+        "assets/audio/kal6-empty.sound.json"
+      ],
+      "gain": 0.55,
+      "gainSpread": 0,
+      "pitchSpread": 0,
+      "cooldown": 0.13
+    }
+  }
+}
