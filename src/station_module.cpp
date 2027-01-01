@@ -76,8 +76,8 @@ fuhgame::project::NativeModule stationModule() {
         display.meters.push_back({"cell", runtime::text("device.energy"),
             std::to_string(device.energy()) + "/" + std::to_string(PulseDevice::capacity),
             float(device.energy()) / PulseDevice::capacity, std::nullopt, {}});
-        display.info = hud::HudInfo{"cell", runtime::text("device.name"),
-            runtime::text("device.controls") + " / " + status(device), -1.f, "", -1.f};
+        display.info = hud::HudInfo{"cell", runtime::text("device.name") + " " + status(device),
+            runtime::text("device.controls"), -1.f, "", -1.f};
         return display;
     };
     module.hudPictures = [] {
