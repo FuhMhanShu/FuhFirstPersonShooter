@@ -1,0 +1,66 @@
+#include "../src/sentry_combat.hpp"
+
+#include <limits>
+#include <iostream>
+
+int main() {
+    using namespace fuhgame;
+    using namespace nachtsignal;
+    runtime::EyeAimSample sample;
+    sample.valid = true;
+    sample.target = sentryId;
+    sample.distance = 4.f;
+    auto accepted = acceptedStrike(DeviceCue::Pulse, sample);
+    if (!accepted || accepted->id != sentryId || accepted->damage != pulseDamage) return 1;
+    if (acceptedStrike(DeviceCue::None, sample) || acceptedStrike(DeviceCue::Empty, sample) ||
+        acceptedStrike(DeviceCue::Charge, sample)) return 2;
+    sample.world = true;
+    if (acceptedStrike(DeviceCue::Pulse, sample)) return 3;
+    sample.world = false;
+    sample.valid = false;
+    if (acceptedStrike(DeviceCue::Pulse, sample)) return 4;
+    sample.valid = true;
+    sample.distance = pulseRange + 1.f;
+    if (acceptedStrike(DeviceCue::Pulse, sample)) return 5;
+    sample.distance = std::numeric_limits<float>::quiet_NaN();
+    if (acceptedStrike(DeviceCue::Pulse, sample)) return 6;
+    sample.distance = 4.f;
+    sample.target = "other";
+    if (acceptedStrike(DeviceCue::Pulse, sample)) return 7;
+    sample.target = sentryId;
+
+    entity::Registry registry;
+    prepareSentryCombat(registry);
+    if (registry.each<runtime::EyeAim>([](entity::Entity, const runtime::EyeAim&) {})) return 8;
+    registry.emplace<runtime::CurrentLevel>(registry.create(), runtime::CurrentLevel{sentryLabId,true,"",""});
+    prepareSentryCombat(registry);
+    prepareSentryCombat(registry);
+    unsigned queries = 0;
+    registry.each<runtime::EyeAim>([&](entity::Entity, runtime::EyeAim& aim) {
+        ++queries;
+        aim.sample = sample;
+    });
+    if (queries != 1) return 9;
+    PulseDevice device;
+    emitSentryStrike(registry, requestPulse(device));
+    emitSentryStrike(registry, requestPulse(device)); // recovery rejects repeat
+    unsigned strikes = 0;
+    registry.each<runtime::Strike>([&](entity::Entity, const runtime::Strike&) { ++strikes; });
+    if (strikes != 1 || displayedSentry(registry).requests != 1 || displayedSentry(registry).health != sentryHealth) return 10;
+    registry.emplace<runtime::Hurt>(registry.create(), runtime::Hurt{sentryId, 2.f});
+    registry.emplace<runtime::Hurt>(registry.create(), runtime::Hurt{"other", 1.f});
+    consumeSentryFeedback(registry);
+    if (displayedSentry(registry).health != 2.f) return 11;
+    unsigned remaining = 0;
+    registry.each<runtime::Hurt>([&](entity::Entity, const runtime::Hurt& event) {
+        if (event.id == "other") ++remaining;
+    });
+    if (remaining != 1) return 12;
+    registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{sentryId, {}});
+    consumeSentryFeedback(registry);
+    emitSentryStrike(registry, DeviceCue::Pulse);
+    if (!displayedSentry(registry).disabled || displayedSentry(registry).health != 0.f ||
+        displayedSentry(registry).requests != 1) return 13;
+    std::cout << "Sentry combat: accepted pulse, rejected occlusion/cooldown and host-confirmed state passed\n";
+    return 0;
+}

@@ -3,6 +3,7 @@
 #include "station_models.hpp"
 #include "sentry_model.hpp"
 #include "sentry_presence.hpp"
+#include "sentry_combat.hpp"
 
 #include "device_feedback.hpp"
 
@@ -27,6 +28,8 @@ PulseDevice shownDevice(const entity::Registry& registry) {
 }
 
 void tickDevice(entity::Registry& registry) {
+    prepareSentryCombat(registry);
+    consumeSentryFeedback(registry);
     entity::Entity deviceEntity{};
     if (!registry.each<PulseDevice>([&](entity::Entity handle, PulseDevice&) { deviceEntity = handle; })) {
         deviceEntity = registry.create();
@@ -50,9 +53,11 @@ void tickDevice(entity::Registry& registry) {
     // Never retain an ECS component pointer across structural edits. The
     // audio host consumes these requests after the native tick.
     for (const auto& command : commands) registry.destroy(command.first);
-    for (const auto cue : cues)
+    for (const auto cue : cues) {
+        emitSentryStrike(registry, cue);
         if (const char* name = cueName(cue))
             registry.emplace<runtime::PlaySound>(registry.create(), runtime::PlaySound{name, "", std::nullopt});
+    }
 }
 
 std::string status(const PulseDevice& device) {
@@ -70,7 +75,10 @@ fuhgame::project::NativeModule stationModule() {
     module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationSentry()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
-         entity::ComponentAccess::write<runtime::PlaySound>()}},
+         entity::ComponentAccess::write<runtime::PlaySound>(),
+         entity::ComponentAccess::read<runtime::CurrentLevel>(), entity::ComponentAccess::write<SentryCombat>(),
+         entity::ComponentAccess::write<runtime::EyeAim>(), entity::ComponentAccess::write<runtime::Strike>(),
+         entity::ComponentAccess::write<runtime::Hurt>(), entity::ComponentAccess::write<runtime::Defeated>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
     module.systems.push_back({{"nachtsignal.sentry", entity::Phase::Fixed, 1,
         {entity::ComponentAccess::read<runtime::CurrentLevel>(),
@@ -80,8 +88,11 @@ fuhgame::project::NativeModule stationModule() {
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);
+        const auto sentry = displayedSentry(registry);
         return std::vector<std::string>{"Pulse energy=" + std::to_string(device.energy()) +
-            " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0)};
+            " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0),
+            "Sentry requests=" + std::to_string(sentry.requests) + " health=" +
+            std::to_string(static_cast<int>(sentry.health)) + " disabled=" + std::to_string(sentry.disabled)};
     };
     module.hud = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);

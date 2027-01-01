@@ -35,3 +35,8 @@ add_executable(sentry_test tests/sentry_test.cpp)
 target_compile_features(sentry_test PRIVATE cxx_std_17)
 target_link_libraries(sentry_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME station_sentry COMMAND sentry_test)
+
+add_executable(sentry_combat_test tests/sentry_combat_test.cpp)
+target_compile_features(sentry_combat_test PRIVATE cxx_std_17)
+target_link_libraries(sentry_combat_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME sentry_combat COMMAND sentry_combat_test)
