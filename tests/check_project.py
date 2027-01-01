@@ -30,10 +30,18 @@ class ProjectTests(unittest.TestCase):
         components = prefab["entities"][0]["components"]
         model = next(component for component in components if component["type"] == "mesh.model")
         self.assertEqual(model["fields"]["mesh"], "station-terminal")
-        rules = [rule for rule in load(manifest["startLevel"])["world"]["spawnRules"]
+        level = load(manifest["startLevel"])
+        authored = {item["id"]: item for item in level["authored"]}
+        self.assertNotIn("spawn", authored)  # default entrance portal direction
+        self.assertEqual(authored["preview-anchor"]["prefabAsset"], "marker")
+        self.assertEqual(authored["entry-diagnostics"]["prefabAsset"], "station-terminal")
+        for name in ("entry-panel-west", "entry-panel-east"):
+            self.assertEqual(authored[name]["prefabAsset"], "station-bulkhead")
+        self.assertFalse(level["world"]["furnish"])
+        rules = [rule for rule in level["world"]["spawnRules"]
                  if rule["prefabAsset"] == "station-terminal"]
         self.assertEqual([(rule["roomType"], rule["count"]) for rule in rules],
-                         [("entrance", 1), (None, 1)])
+                         [(None, 1)])
 
     def test_localization(self):
         manifest = load("texts/languages.json")

@@ -2,7 +2,96 @@
   "formatVersion": 2,
   "id": "station",
   "mode": "authored",
-  "authored": [],
+  "authored": [
+    {
+      "id": "preview-anchor",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          2.1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-diagnostics",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          3.3,
+          0,
+          6.6
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-panel-west",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "entry-panel-east",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
   "generator": null,
   "overrides": [],
   "world": {
@@ -16,15 +105,9 @@
     "largeRoomChance": 0.45,
     "cellSize": 9,
     "doorChance": 0.5,
-    "furnish": true,
+    "furnish": false,
     "ornate": false,
     "spawnRules": [
-      {
-        "tag": null,
-        "roomType": "entrance",
-        "prefabAsset": "station-terminal",
-        "count": 1
-      },
       {
         "tag": null,
         "roomType": null,

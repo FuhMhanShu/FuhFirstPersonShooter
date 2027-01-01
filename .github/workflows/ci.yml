@@ -55,18 +55,19 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
           grep -q "Native HUD: Pulse energy=6 emitted=2 charging=0" smoke.log
-          python3 -c 'from PIL import Image; im=Image.open("smoke.ppm").convert("RGB"); assert im.size==(960,540) and any(a!=b for a,b in im.getextrema()); im.save("smoke.png")'
+          python3 tests/check_frame.py smoke.ppm smoke.png 960 540
       - name: Hohe Grafikqualität – Vergleichsaufnahme
+        if: success() || failure()
         env:
           FUHGL_BACKEND: surfaceless
           EGL_PLATFORM: surfaceless
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 240 build/fuh_first_person_shooter . --quality high --language de --once --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
-          python3 -c 'from PIL import Image; im=Image.open("station-high.ppm").convert("RGB"); assert im.size==(1280,720) and any(a!=b for a,b in im.getextrema()); im.save("station-high.png")'
+          timeout 240 build/fuh_first_person_shooter . --quality high --language de --pick walk:preview-anchor --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
+          python3 tests/check_frame.py station-high.ppm station-high.png 1280 720
       - uses: actions/upload-artifact@v4
         if: always()
         with:

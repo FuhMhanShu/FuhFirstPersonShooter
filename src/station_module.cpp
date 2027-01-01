@@ -65,7 +65,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal()}; };
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>()}},
@@ -86,8 +86,8 @@ fuhgame::project::NativeModule stationModule() {
         display.meters.push_back({"cell", runtime::text("device.energy"),
             std::to_string(device.energy()) + "/" + std::to_string(PulseDevice::capacity),
             float(device.energy()) / PulseDevice::capacity, std::nullopt, {}});
-        display.info = hud::HudInfo{"cell", runtime::text("device.name"),
-            runtime::text("device.controls") + " / " + status(device), -1.f, "", -1.f};
+        display.info = hud::HudInfo{"cell", runtime::text("device.name") + " " + status(device),
+            runtime::text("device.controls"), -1.f, "", -1.f};
         return display;
     };
     module.hudPictures = [] {
