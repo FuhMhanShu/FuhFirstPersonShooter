@@ -30,7 +30,12 @@ class ProjectTests(unittest.TestCase):
         components = prefab["entities"][0]["components"]
         model = next(component for component in components if component["type"] == "mesh.model")
         self.assertEqual(model["fields"]["mesh"], "station-terminal")
-        rules = [rule for rule in load(manifest["startLevel"])["world"]["spawnRules"]
+        level = load(manifest["startLevel"])
+        authored = {item["id"]: item for item in level["authored"]}
+        self.assertEqual(authored["spawn"]["prefabAsset"], "marker")
+        self.assertEqual(authored["entry-diagnostics"]["prefabAsset"], "station-terminal")
+        self.assertFalse(level["world"]["furnish"])
+        rules = [rule for rule in level["world"]["spawnRules"]
                  if rule["prefabAsset"] == "station-terminal"]
         self.assertEqual([(rule["roomType"], rule["count"]) for rule in rules],
                          [("entrance", 1), (None, 1)])
