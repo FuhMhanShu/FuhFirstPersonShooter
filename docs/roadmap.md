@@ -4,7 +4,7 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 
 | ID | Schritt | Abnahme |
 | --- | --- | --- |
-| FPS-00 | Gerüst, eigenes Testlevel, CI | Projekt validiert, Build/CTest, echter Screenshot des Players |
+| FPS-00 ✅ | Gerüst, eigenes Testlevel, CI | Projekt validiert, Build/CTest, echter Screenshot des Players |
 | FPS-01 | Ego-Steuerung | flüssige Bewegung, Kollision, Sprint/Ducken, Input-Tests |
 | FPS-02 | Fiktive Waffen und Treffer ([02A: Impulsgerät-Zustand und HUD](concepts/pulse-device.md), 02B Treffer) | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
 | FPS-03 | Ego-Ansicht und HUD | sichtbare Hände/Ausrüstung, Fadenkreuz, HUD, reproduzierbarer Screenshot |
@@ -15,4 +15,4 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 | FPS-08 | Performance und Plattformen | Benchmarks, Bildprüfung, Linux/Windows/macOS-Builds; keine FPS-Garantie ohne Hardwaremessung |
 | FPS-09 | Projektvorlage und Vertical Slice | Spielfluss, Neustart, Speicherstand, Tutorial, Endzustände, Release-Checkliste |
 
-Alle Schritte offen bis PR-Abnahme. Kein Multiplayer und keine vollständige kommerzielle Veröffentlichung im ersten Zielumfang.
+FPS-00 ist per PR #2 und [CI-Lauf](https://github.com/FuhMhanShu/FuhFirstPersonShooter/actions/runs/53162431107) abgenommen (Standardqualität, 960 × 540). Weitere Schritte offen bis PR-Abnahme. Kein Multiplayer und keine vollständige kommerzielle Veröffentlichung im ersten Zielumfang.

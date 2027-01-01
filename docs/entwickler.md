@@ -11,3 +11,10 @@ FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
 
 Player und Editor nutzen denselben Host; Editor: `./build/fuh_first_person_shooter --editor .`.
 Linux CI führt Datenprüfungen und einen echten Render-Smoke aus. GPU-Messung, Windows/macOS und visuelle Abnahme werden separat ergänzt. Das erste Level dient ausschließlich als Integrationsprüfstand.
+
+## Upstream-Prüfung (01.01.2027)
+
+- FuhGameEngine main: `43f035ed811c270a33f63f419034a5da01d92bd0` – entspricht dem Spiel-Pin. CIN-Zwischenszenen bereits enthalten; für Missionen später nutzen.
+- FuhGlGraphics main: `7dfe69e4031e9634358bc7e568c9505d6d7f49e4` – identisch mit dem Grafik-Pin.
+- FuhGLCore main: `2e3d0b40dc4c1d09cab72ea8a1247c07a22ecc06` – ein Commit vor dem eingebundenen Stand, API-Vergleich meldet keine Dateiänderungen. Kein Update erforderlich.
+- FPS-00: tatsächliches Standard-Renderbild und Smoke bestanden, keine GPU-Leistungsabnahme.

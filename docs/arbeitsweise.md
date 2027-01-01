@@ -1,6 +1,6 @@
 # Arbeitsweise
 
-Vorbild: FuhTowerDefense. Pro Aufgabe ein Issue mit Abnahme, ein Branch, ein PR. Engine-Lücken im passenden Repository bearbeiten, dort dokumentieren und testen. Engine-Pin erst nach erfolgreichem Upstream-Merge aktualisieren.
+Vorbild: FuhTowerDefense. Pro Aufgabe ein Issue mit Abnahme, ein Branch, ein PR. Engine-Lücken im passenden Repository bearbeiten, dort dokumentieren und testen. Engine-Pin erst nach erfolgreichem Upstream-Merge aktualisieren. Vor jedem Meilenstein: die aktuellen drei Upstream-Repositories gegen den Engine-Pin und dessen Grafik-Pins vergleichen, relevante Änderungen samt Kompatibilität bewerten und die Entscheidung dokumentieren. Neue APIs wiederverwenden statt doppelt entwickeln.
 
 ## Definition of Done
 
