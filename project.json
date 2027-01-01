@@ -20,9 +20,14 @@
     {
       "id": "mission-zone",
       "path": "prefabs/mission-zone.json"
+    },
+    {
+      "id": "sentry-agent",
+      "path": "prefabs/sentry-agent.json"
     }
   ],
   "levels": [
-    "levels/signal-recovery.json"
+    "levels/signal-recovery.json",
+    "levels/sentry-lab.json"
   ]
 }

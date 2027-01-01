@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "sentry-agent",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "npc.agent",
+          "version": 1,
+          "fields": {
+            "behavior": "guard",
+            "speed": 0.5,
+            "sight": 10,
+            "patrol": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0.58,
+            "height": 1.82
+          }
+        }
+      ]
+    }
+  ]
+}

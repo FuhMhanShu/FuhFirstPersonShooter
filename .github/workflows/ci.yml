@@ -26,7 +26,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test mission_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test mission_test sentry_test && ctest --test-dir build --output-on-failure
       - name: Audiofeedback im echten Player aufnehmen
         env:
           FUHGL_BACKEND: surfaceless
@@ -78,6 +78,17 @@ jobs:
           grep -q 'Game won:' mission-clear.log
           grep -q 'outcome won' mission-clear.log
           python3 -c 'from PIL import Image; im=Image.open("mission-clear.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-clear.png")'
+      - name: Eigenen Stationswächter im echten Player zeigen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 200 build/fuh_first_person_shooter . --level sentry-lab --quality standard --language de --pick walk:preview-anchor --size 960x540 --screenshot sentry.ppm 2>&1 | tee sentry.log
+          grep -q 'Spawned 1, removed 0, NPCs present 1' sentry.log
+          grep -q 'NPC steps into water or walls: 0' sentry.log
+          python3 tests/check_sentry_frame.py sentry.ppm sentry.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -89,3 +100,5 @@ jobs:
             station-high.log
             mission-clear.png
             mission-clear.log
+            sentry.png
+            sentry.log

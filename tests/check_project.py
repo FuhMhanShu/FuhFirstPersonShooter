@@ -80,6 +80,21 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(set(table), messages)
             self.assertTrue(all(isinstance(value, str) and value for value in table.values()))
 
+    def test_sentry_lab(self):
+        manifest = load("project.json")
+        self.assertIn("levels/sentry-lab.json", manifest["levels"])
+        level = load("levels/sentry-lab.json")
+        self.assertEqual(level["camera"], "eyes")
+        placements = {item["id"]: item for item in level["authored"]}
+        self.assertEqual(placements["sentry-spawn"]["prefabAsset"], "marker")
+        self.assertNotIn("spawn", placements)
+        prefab = load("prefabs/sentry-agent.json")
+        agent = next(item for item in prefab["entities"][0]["components"] if item["type"] == "npc.agent")
+        self.assertEqual(agent["fields"]["behavior"], "guard")
+        self.assertEqual(agent["fields"]["radius"], .58)
+        self.assertEqual(agent["fields"]["height"], 1.82)
+        self.assertNotIn("sentry-spawn", {item["id"] for item in load("levels/signal-recovery.json")["authored"]})
+
     def test_pin(self):
         self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")
 
