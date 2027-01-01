@@ -1,4 +1,6 @@
 #include "../src/pulse_device.hpp"
+#include "../src/device_feedback.hpp"
+#include <string_view>
 
 #include <cstdlib>
 #include <iostream>
@@ -49,6 +51,30 @@ int main() {
     for (int i = 0; i < PulseDevice::chargeTicks; ++i) single.advance();
     chunked.advance(PulseDevice::chargeTicks);
     CHECK(single.energy() == chunked.energy() && single.emitted() == chunked.emitted());
+    // The sound adapter follows resource transitions, not raw input count.
+    using namespace nachtsignal;
+    PulseDevice feedback;
+    CHECK(requestCharge(feedback) == DeviceCue::None);
+    for (int i = 0; i < PulseDevice::capacity; ++i) {
+        CHECK(requestPulse(feedback) == DeviceCue::Pulse);
+        CHECK(requestPulse(feedback) == DeviceCue::None);
+        for (int tick = 0; tick < PulseDevice::recoveryTicks; ++tick)
+            CHECK(advanceDevice(feedback) == DeviceCue::None);
+    }
+    CHECK(requestPulse(feedback) == DeviceCue::Empty);
+    CHECK(requestCharge(feedback) == DeviceCue::Charge);
+    CHECK(requestCharge(feedback) == DeviceCue::None);
+    CHECK(requestPulse(feedback) == DeviceCue::None);
+    for (int tick = 1; tick < PulseDevice::chargeTicks; ++tick)
+        CHECK(advanceDevice(feedback) == DeviceCue::None);
+    CHECK(advanceDevice(feedback) == DeviceCue::Ready);
+    CHECK(advanceDevice(feedback) == DeviceCue::None);
+    CHECK(feedback.energy() == PulseDevice::capacity);
+    CHECK(std::string_view(cueName(DeviceCue::Pulse)) == "device.pulse");
+    CHECK(std::string_view(cueName(DeviceCue::Charge)) == "device.charge");
+    CHECK(std::string_view(cueName(DeviceCue::Ready)) == "device.ready");
+    CHECK(std::string_view(cueName(DeviceCue::Empty)) == "device.empty");
+    CHECK(cueName(DeviceCue::None) == nullptr);
     std::cout << "Pulse device tests passed\n";
     return EXIT_SUCCESS;
 }

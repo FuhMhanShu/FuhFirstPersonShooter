@@ -26,7 +26,28 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test && ctest --test-dir build --output-on-failure
+      - name: Audiofeedback im echten Player aufnehmen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick key:f,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,key:r,wait:60 --size 640x360 --audio device-smoke.wav 2>&1 | tee device-audio.log
+          grep -q "Native HUD: Pulse energy=6 emitted=6 charging=0" device-audio.log
+          grep '^Cues:' device-audio.log | grep -q 'device.pulse=6'
+          grep '^Cues:' device-audio.log | grep -q 'device.charge=1'
+          grep '^Cues:' device-audio.log | grep -q 'device.ready=1'
+          grep '^Cues:' device-audio.log | grep -q 'device.empty=1'
+          python3 -c 'import wave,array; w=wave.open("device-smoke.wav","rb"); assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(44100,2,2); samples=array.array("h",w.readframes(w.getnframes())); assert len(samples)>88200 and max(map(abs,samples))>1000'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fps-device-audio
+          path: |
+            device-smoke.wav
+            device-audio.log
       - name: Echten Player rendern
         env:
           FUHGL_BACKEND: surfaceless

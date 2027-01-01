@@ -12,6 +12,10 @@ FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
 Player und Editor nutzen denselben Host; Editor: `./build/fuh_first_person_shooter --editor .`.
 Linux CI führt Datenprüfungen und einen echten Render-Smoke aus. GPU-Messung, Windows/macOS und visuelle Abnahme werden separat ergänzt. Das erste Level dient ausschließlich als Integrationsprüfstand.
 
+## Audio-Prüfung
+
+Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Zähler und PCM-Daten. [Soundkonzept](concepts/device-audio.md). Die letzte Upstream-Prüfung am 01.01.2027 ergab Engine main `3653a54` (relative Maussteuerung), Grafik main `7dfe69e`, Core main `c4995a6` (Pointer Lock). Die aktuelle Spiel-Pin-Kombination bleibt bis zum separaten geprüften Update unverändert; die Audio-API war bereits darin vorhanden.
+
 ## Upstream-Prüfung (01.01.2027)
 
 - FuhGameEngine main: `43f035ed811c270a33f63f419034a5da01d92bd0` – entspricht dem Spiel-Pin. CIN-Zwischenszenen bereits enthalten; für Missionen später nutzen.

@@ -4,7 +4,7 @@ Fiktives Spielgerät für NACHTSIGNAL, keine Abbildung realer Waffen. Datenmodel
 
 `src/station_module.cpp` registriert ein natives System auf dem vorhandenen Engine-Scheduler. F löst testweise einen Impuls aus, R lädt auf. HUD und CI-Readout werden aus der selben ECS-Komponente abgeleitet. F bzw. R sind pro Druckflanke; Wiederholung während Sperrzeit wird abgelehnt. Texte DE/EN in `texts/`.
 
-Noch offen: Primäraktion per Maus, Kopplung an sichtbare fiktive Treffer, VFX/Audio und Save/Load. Das System zeigt ausdrücklich noch keine Trefferwirkung im Level.
+Noch offen: Primäraktion per Maus, Kopplung an sichtbare fiktive Treffer, VFX und Save/Load. [Akustisches Feedback](device-audio.md) ist als eigener Baustein ergänzt. Das System zeigt ausdrücklich noch keine Trefferwirkung im Level.
 
 ## Nachweis
 
