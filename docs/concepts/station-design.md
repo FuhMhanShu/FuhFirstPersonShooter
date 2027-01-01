@@ -11,7 +11,10 @@ Engine registriert. Die Prefab-Komponente `mesh.model` verwendet dieselbe
 Geometrie in Editor und Player; die Engine erzeugt die umschließende
 Kollision. Vorhandene Dungeon-Sockel platzieren je ein Terminal im Eingang
 und in den übrigen Räumen. Abmessungen und Sockelwahl werden im echten
-Player geprüft. Der bestehende Seed bleibt erhalten.
+Player geprüft. Der bestehende Seed bleibt erhalten. Die Vorschau verwendet einen expliziten Startpunkt
+und ein handplatziertes, zum Start gerichtetes Terminal; die generische
+Wohnraum-Möblierung ist deaktiviert. Die automatische Platzierung bleibt
+als Regressionstest erhalten.
 
 ## Prüfnachweis
 
