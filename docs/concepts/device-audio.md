@@ -16,7 +16,10 @@ Sperrzeit erklingt kein zusätzlicher Impuls. Die Engine verarbeitet
 
 - Der CPU-Test prüft die exakte Ereignisreihenfolge einschließlich
   abgelehnter Doppel-Eingabe und einmaligem Bereit-Signal.
-- Projekt-Test validiert alle Pfade, Rezept-Typen und Cue-Namen.
+- Projekt-Test validiert Manifest-Version 2, Pfade, Rezept-Typen und Cue-Namen.
+- `device_audio_test` lädt Manifest und Audiodefinition über die echten
+  Engine-Parser und prüft jedes Rezept auf deterministische, endliche und
+  nicht stumme PCM-Werte. Läuft ohne Grafik- oder Audiogerät.
 - Der echte Player-Smoketest nimmt `device-smoke.wav` auf und prüft
   die Anzahl gestarteter Cues sowie die nicht stumme PCM-Wellenform.
   Kein Musikstück und keine neue Synthesetechnik.

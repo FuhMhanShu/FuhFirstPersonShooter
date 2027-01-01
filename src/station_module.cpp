@@ -1,5 +1,6 @@
 #include "station_module.hpp"
 #include "pulse_device.hpp"
+#include "station_models.hpp"
 
 #include "device_feedback.hpp"
 
@@ -64,6 +65,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
+    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PlaySound>()}},

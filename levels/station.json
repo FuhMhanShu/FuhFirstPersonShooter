@@ -21,6 +21,18 @@
     "spawnRules": [
       {
         "tag": null,
+        "roomType": "entrance",
+        "prefabAsset": "station-terminal",
+        "count": 1
+      },
+      {
+        "tag": null,
+        "roomType": null,
+        "prefabAsset": "station-terminal",
+        "count": 1
+      },
+      {
+        "tag": null,
         "roomType": null,
         "prefabAsset": "marker",
         "count": 1

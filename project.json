@@ -1,5 +1,5 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "projectId": "nachtsignal",
   "name": "NACHTSIGNAL",
   "engineVersion": "0.1.0",
@@ -12,6 +12,10 @@
     {
       "id": "marker",
       "path": "prefabs/marker.json"
+    },
+    {
+      "id": "station-terminal",
+      "path": "prefabs/station-terminal.json"
     }
   ]
 }
