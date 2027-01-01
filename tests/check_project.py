@@ -77,6 +77,26 @@ class ProjectTests(unittest.TestCase):
                 self.assertNotIn(recipe["seed"], seeds)
                 seeds.add(recipe["seed"])
 
+    def test_signal_recovery(self):
+        manifest = load("project.json")
+        self.assertIn("levels/signal-recovery.json", manifest["levels"])
+        level = load("levels/signal-recovery.json")
+        placements = {p["id"]: p for p in level["authored"]}
+        assets = {item["id"] for item in manifest["assets"]}
+        for placement in placements.values():
+            self.assertIn(placement["prefabAsset"], assets)
+        for rule in level["logic"]["rules"]:
+            if rule["when"]["event"] == "zone_enter":
+                self.assertEqual(placements[rule["when"]["source"]]["prefabAsset"], "mission-zone")
+        messages = {action["text"] for rule in level["logic"]["rules"]
+                    for action in rule["then"] if "text" in action}
+        messages.update(variable["label"] for variable in level["logic"]["variables"])
+        messages.update(timer["label"] for timer in level["logic"]["timers"])
+        for language in load("texts/languages.json")["names"]:
+            table = load(f"texts/{language}/mission.json")
+            self.assertEqual(set(table), messages)
+            self.assertTrue(all(isinstance(value, str) and value for value in table.values()))
+
     def test_pin(self):
         self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")
 

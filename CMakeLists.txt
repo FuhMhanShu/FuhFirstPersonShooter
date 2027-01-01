@@ -30,3 +30,8 @@ add_executable(station_lighting_test tests/station_lighting_test.cpp)
 target_compile_features(station_lighting_test PRIVATE cxx_std_17)
 target_link_libraries(station_lighting_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME station_lighting COMMAND station_lighting_test)
+
+add_executable(mission_test tests/mission_test.cpp)
+target_compile_features(mission_test PRIVATE cxx_std_17)
+target_link_libraries(mission_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME signal_recovery_mission COMMAND mission_test "${CMAKE_CURRENT_SOURCE_DIR}")
