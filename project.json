@@ -18,6 +18,10 @@
       "path": "prefabs/station-terminal.json"
     },
     {
+      "id": "station-bulkhead",
+      "path": "prefabs/station-bulkhead.json"
+    },
+    {
       "id": "mission-zone",
       "path": "prefabs/mission-zone.json"
     }
