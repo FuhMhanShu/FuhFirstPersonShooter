@@ -28,6 +28,10 @@
     {
       "id": "sentry-agent",
       "path": "prefabs/sentry-agent.json"
+    },
+    {
+      "id": "station-portal-header",
+      "path": "prefabs/station-portal-header.json"
     }
   ],
   "levels": [

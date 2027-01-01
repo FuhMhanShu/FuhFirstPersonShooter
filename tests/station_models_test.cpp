@@ -33,5 +33,6 @@ int main() {
         return true;
     };
     return validate(stationTerminal(), stationTerminal(), "station-terminal", .92f, 1.44f, 75000) &&
-           validate(stationBulkhead(), stationBulkhead(), "station-bulkhead", 1.86f, 3.f, 2500) ? 0 : 1;
+           validate(stationBulkhead(), stationBulkhead(), "station-bulkhead", 1.86f, 3.f, 2500) &&
+           validate(stationPortalHeader(), stationPortalHeader(), "station-portal-header", 2.24f, .36f, 1500) ? 0 : 1;
 }

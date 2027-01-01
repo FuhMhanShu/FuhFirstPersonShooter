@@ -134,6 +134,248 @@
           1
         ]
       }
+    },
+    {
+      "id": "power-portal-west",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "power-portal-east",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "power-portal-header",
+      "prefabAsset": "station-portal-header",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          2.4,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "relay-backwall-west",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          16.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "relay-backwall-east",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          16.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "relay-backwall-header",
+      "prefabAsset": "station-portal-header",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          2.4,
+          16.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-entry-key",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          3.1,
+          0,
+          5.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-entry-alert",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.5,
+          0,
+          6.1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-relay-key",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          3,
+          0,
+          13.2
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-relay-fill",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.2,
+          0,
+          12.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-extract",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          5.5,
+          0,
+          2.8
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,
@@ -151,7 +393,8 @@
     "doorChance": 0,
     "furnish": false,
     "ornate": false,
-    "spawnRules": []
+    "spawnRules": [],
+    "gloom": 0.44
   },
   "camera": "eyes",
   "logic": {

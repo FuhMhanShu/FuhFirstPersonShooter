@@ -46,6 +46,138 @@
           1
         ]
       }
+    },
+    {
+      "id": "lab-portal-west",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lab-portal-east",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lab-portal-header",
+      "prefabAsset": "station-portal-header",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          2.4,
+          7.36
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lab-key",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lab-rim",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.8,
+          0,
+          6.35
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lab-alert",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.3,
+          0,
+          6.1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,
@@ -63,7 +195,8 @@
     "doorChance": 0,
     "furnish": false,
     "ornate": false,
-    "spawnRules": []
+    "spawnRules": [],
+    "gloom": 0.44
   },
   "camera": "eyes"
 }

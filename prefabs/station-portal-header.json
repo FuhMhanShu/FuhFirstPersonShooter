@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "station-portal-header",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "mesh.model",
+          "version": 1,
+          "fields": {
+            "mesh": "station-portal-header"
+          }
+        }
+      ]
+    }
+  ]
+}

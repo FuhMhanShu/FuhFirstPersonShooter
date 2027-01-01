@@ -52,6 +52,24 @@ class ProjectTests(unittest.TestCase):
             x, y, z = markers[name]["transform"]["translation"]
             self.assertTrue(1.4 < x < 7.6 and 1.4 < z < 7.6 and y == 0)
 
+    def test_mission_environment(self):
+        for level_path, prefix, count, lamp_names in (
+            ("levels/station.json", "entry", 1, ()),
+            ("levels/sentry-lab.json", "lab-portal", 1, ("lab-key", "lab-rim", "lab-alert")),
+            ("levels/signal-recovery.json", "power-portal", 2,
+                ("mission-entry-key", "mission-entry-alert", "mission-relay-key", "mission-relay-fill", "mission-extract")),
+        ):
+            level = load(level_path)
+            ids = {item["id"]: item for item in level["authored"]}
+            self.assertEqual(len(ids), len(level["authored"]))
+            self.assertEqual(ids[prefix + "-header"]["prefabAsset"], "station-portal-header")
+            headers = [item for item in ids.values() if item["prefabAsset"] == "station-portal-header"]
+            self.assertEqual(len(headers), count)
+            for item in headers:
+                self.assertGreaterEqual(item["transform"]["translation"][1], 2.4)
+            for name in lamp_names:
+                self.assertEqual(ids[name]["prefabAsset"], "marker")
+
     def test_localization(self):
         manifest = load("texts/languages.json")
         self.assertIn(manifest["default"], manifest["names"])
