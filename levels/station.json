@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "id": "station",
+  "mode": "authored",
+  "authored": [],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "dungeon",
+    "seed": 173,
+    "era": "modern",
+    "gridWidth": 6,
+    "gridDepth": 6,
+    "roomCount": 9,
+    "loops": 2,
+    "largeRoomChance": 0.45,
+    "cellSize": 9,
+    "doorChance": 0.5,
+    "furnish": true,
+    "ornate": false,
+    "spawnRules": [
+      {
+        "tag": null,
+        "roomType": null,
+        "prefabAsset": "marker",
+        "count": 1
+      }
+    ]
+  },
+  "camera": "eyes"
+}

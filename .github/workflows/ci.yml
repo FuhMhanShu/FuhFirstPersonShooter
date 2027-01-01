@@ -1,0 +1,43 @@
+name: FuhFirstPersonShooter CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_project.py
+  engine-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mesa und Build-Abhängigkeiten
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil
+      - name: Gepinnte Engine und Spiel bauen
+        run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Echten Player rendern
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 200 build/fuh_first_person_shooter . --quality standard --once --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          python3 -c 'from PIL import Image; im=Image.open("smoke.ppm").convert("RGB"); assert im.size==(960,540) and any(a!=b for a,b in im.getextrema()); im.save("smoke.png")'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fps-engine-smoke
+          path: |
+            smoke.png
+            smoke.log
