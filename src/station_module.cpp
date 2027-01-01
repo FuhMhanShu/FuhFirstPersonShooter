@@ -1,0 +1,90 @@
+#include "station_module.hpp"
+#include "pulse_device.hpp"
+
+#include <fuhgame/runtime/spawn.hpp>
+#include <fuhgame/runtime/texts.hpp>
+
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace nachtsignal {
+namespace {
+using namespace fuhgame;
+
+/// Single gameplay-owned ECS state per active level; never retain an entity
+/// handle or component pointer across structural edits or level changes.
+PulseDevice shownDevice(const entity::Registry& registry) {
+    PulseDevice result;
+    registry.each<PulseDevice>([&](entity::Entity, const PulseDevice& device) { result = device; });
+    return result;
+}
+
+void tickDevice(entity::Registry& registry) {
+    entity::Entity deviceEntity{};
+    if (!registry.each<PulseDevice>([&](entity::Entity handle, PulseDevice&) { deviceEntity = handle; })) {
+        deviceEntity = registry.create();
+        registry.emplace<PulseDevice>(deviceEntity, PulseDevice{});
+    }
+    // The device is currently the sole game command consumer. The host
+    // already processed built-in input; discard unhandled commands so that
+    // moving through the level never accumulates ECS entities.
+    std::vector<std::pair<entity::Entity, std::string>> commands;
+    registry.each<runtime::Command>([&](entity::Entity handle, const runtime::Command& command) {
+        commands.emplace_back(handle, command.name);
+    });
+    if (auto* device = registry.get<PulseDevice>(deviceEntity)) {
+        device->advance(); // native systems run at the engine's fixed cadence
+        for (const auto& command : commands) {
+            if (command.second == "key.f") device->pulse();
+            else if (command.second == "key.r") device->beginCharge();
+        }
+    }
+    for (const auto& command : commands) registry.destroy(command.first);
+}
+
+std::string status(const PulseDevice& device) {
+    if (device.chargeRemaining()) return runtime::text("device.charging");
+    if (device.recoveryRemaining()) return runtime::text("device.recovering");
+    if (!device.energy()) return runtime::text("device.empty");
+    return runtime::text("device.ready");
+}
+} // namespace
+
+fuhgame::project::NativeModule stationModule() {
+    using namespace fuhgame;
+    project::NativeModule module;
+    module.id = "native.nachtsignal";
+    module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
+        {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>()}},
+        [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
+    // Native readout stays machine-readable for the scripted Player smoke test.
+    module.readout = [](const entity::Registry& registry) {
+        const auto device = shownDevice(registry);
+        return std::vector<std::string>{"Pulse energy=" + std::to_string(device.energy()) +
+            " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0)};
+    };
+    module.hud = [](const entity::Registry& registry) {
+        const auto device = shownDevice(registry);
+        hud::GameHud display;
+        display.accent = {.28f, .82f, .90f};
+        display.style.compact = true;
+        display.style.panel = {.025f, .05f, .07f, .9f};
+        display.style.highlight = {.19f, .72f, .78f, 1.f};
+        display.meters.push_back({"cell", runtime::text("device.energy"),
+            std::to_string(device.energy()) + "/" + std::to_string(PulseDevice::capacity),
+            float(device.energy()) / PulseDevice::capacity, std::nullopt, {}});
+        display.info = hud::HudInfo{"cell", runtime::text("device.name"),
+            runtime::text("device.controls") + " / " + status(device), -1.f, "", -1.f};
+        return display;
+    };
+    module.hudPictures = [] {
+        return std::vector<hud::HudPicture>{hud::HudPainter()
+            .polygon({{.24f,.20f},{.76f,.20f},{.76f,.82f},{.24f,.82f}}, {.28f,.47f,.52f},.05f)
+            .polygon({{.36f,.28f},{.64f,.28f},{.64f,.73f},{.36f,.73f}}, {.24f,.84f,.85f},.02f)
+            .stroke({.5f,.07f},{.5f,.2f},.08f,{.6f,.7f,.72f}).picture("cell")};
+    };
+    return module;
+}
+
+} // namespace nachtsignal

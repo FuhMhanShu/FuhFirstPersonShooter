@@ -6,7 +6,7 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 | --- | --- | --- |
 | FPS-00 | Gerüst, eigenes Testlevel, CI | Projekt validiert, Build/CTest, echter Screenshot des Players |
 | FPS-01 | Ego-Steuerung | flüssige Bewegung, Kollision, Sprint/Ducken, Input-Tests |
-| FPS-02 | Fiktive Waffen und Treffer | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
+| FPS-02 | Fiktive Waffen und Treffer ([02A: Impulsgerät-Zustand und HUD](concepts/pulse-device.md), 02B Treffer) | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
 | FPS-03 | Ego-Ansicht und HUD | sichtbare Hände/Ausrüstung, Fadenkreuz, HUD, reproduzierbarer Screenshot |
 | FPS-04 | Animation | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
 | FPS-05 | Gegner | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |

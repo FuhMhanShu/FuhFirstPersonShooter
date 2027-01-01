@@ -1,0 +1,9 @@
+{
+  "device.name": "Impulsgerät – KAL-6",
+  "device.energy": "ENERGIE",
+  "device.ready": "Bereit",
+  "device.charging": "Lädt auf",
+  "device.recovering": "Regeneriert",
+  "device.empty": "Energie leer",
+  "device.controls": "F: Impuls | R: laden"
+}

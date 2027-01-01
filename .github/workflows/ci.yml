@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check_project.py
+      - name: Spiel-Zustandsmaschine ohne Engine
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror tests/pulse_device_test.cpp -o /tmp/pulse_device_test && /tmp/pulse_device_test
   engine-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -24,7 +26,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test && ctest --test-dir build --output-on-failure
       - name: Echten Player rendern
         env:
           FUHGL_BACKEND: surfaceless
@@ -32,7 +34,8 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --once --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          grep -q "Native HUD: Pulse energy=6 emitted=2 charging=0" smoke.log
           python3 -c 'from PIL import Image; im=Image.open("smoke.ppm").convert("RGB"); assert im.size==(960,540) and any(a!=b for a,b in im.getextrema()); im.save("smoke.png")'
       - uses: actions/upload-artifact@v4
         if: always()
