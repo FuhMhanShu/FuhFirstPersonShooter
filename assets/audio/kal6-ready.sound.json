@@ -1,0 +1,45 @@
+{
+  "type": "synth",
+  "about": "Original short cell-ready confirmation, no musical phrase",
+  "seconds": 0.22,
+  "seed": 603,
+  "peak": 0.48,
+  "layers": [
+    {
+      "wave": "sine",
+      "frequency": [
+        [
+          0,
+          920
+        ],
+        [
+          0.045,
+          1190
+        ],
+        [
+          0.16,
+          1060
+        ]
+      ],
+      "gain": 0.8,
+      "attack": 0.008,
+      "decay": 0.07,
+      "release": 0.08,
+      "seconds": 0.2,
+      "harmonics": [
+        1,
+        0.11
+      ]
+    },
+    {
+      "wave": "noise",
+      "gain": 0.1,
+      "highpass": 900,
+      "lowpass": 4800,
+      "attack": 0.002,
+      "decay": 0.02,
+      "release": 0.02,
+      "seconds": 0.06
+    }
+  ]
+}
