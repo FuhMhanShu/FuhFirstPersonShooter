@@ -1,2 +1,18 @@
 # FuhFirstPersonShooter
-Tech Demo FuhGameEngine 
+
+Eigenständiges 3D-Spiel auf FuhGameEngine. Arbeitstitel **NACHTSIGNAL**: Eine verlassene Forschungsstation sendet ein letztes Signal. Erkundung, Spannung und stilisierte Sci-Fi-Kämpfe gegen fiktive Gegner.
+
+**Stand heute:** FPS-00 – Entwicklungsgerüst und begehbarer moderner Test-Dungeon in Ego-Perspektive. Noch kein fertiger Shooter, keine bestätigte Grafik- oder Leistungsabnahme.
+
+- [Vision und Roadmap](docs/roadmap.md)
+- [Entwickler-Doku](docs/entwickler.md)
+- [Arbeitsweise](docs/arbeitsweise.md)
+- [Rechte und Quellen](CREDITS.md)
+- [Lizenz](LICENSE) – proprietär, keine Nutzung ohne ausdrückliche Zustimmung des Rechteinhabers.
+
+```sh
+bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
+./build/fuh_first_person_shooter .
+```
+
+Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) · [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu

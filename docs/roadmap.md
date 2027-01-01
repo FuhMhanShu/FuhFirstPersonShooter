@@ -1,0 +1,18 @@
+# Roadmap – NACHTSIGNAL
+
+Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwertige Vertical Slice (15–30 Minuten). Fiktive Station, fiktive Ausrüstung und Gegner; keine Nachbildung eines bestehenden Spiels. Desktop zuerst, Browser/Pi gesondert bewerten.
+
+| ID | Schritt | Abnahme |
+| --- | --- | --- |
+| FPS-00 | Gerüst, eigenes Testlevel, CI | Projekt validiert, Build/CTest, echter Screenshot des Players |
+| FPS-01 | Ego-Steuerung | flüssige Bewegung, Kollision, Sprint/Ducken, Input-Tests |
+| FPS-02 | Fiktive Waffen und Treffer | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
+| FPS-03 | Ego-Ansicht und HUD | sichtbare Hände/Ausrüstung, Fadenkreuz, HUD, reproduzierbarer Screenshot |
+| FPS-04 | Animation | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
+| FPS-05 | Gegner | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |
+| FPS-06 | Trefferreaktion/Physik | wiederverwendbare Schnittstellen, reproduzierbarer Test |
+| FPS-07 | Visuelles Level und Audio | konsistente Materialien, Licht, Nebel, Klänge, Mission und Screenshot-Serie |
+| FPS-08 | Performance und Plattformen | Benchmarks, Bildprüfung, Linux/Windows/macOS-Builds; keine FPS-Garantie ohne Hardwaremessung |
+| FPS-09 | Projektvorlage und Vertical Slice | Spielfluss, Neustart, Speicherstand, Tutorial, Endzustände, Release-Checkliste |
+
+Alle Schritte offen bis PR-Abnahme. Kein Multiplayer und keine vollständige kommerzielle Veröffentlichung im ersten Zielumfang.

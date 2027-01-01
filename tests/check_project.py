@@ -1,0 +1,37 @@
+"""Check the game-owned manifest, referenced files, initial level and docs."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+class ProjectTests(unittest.TestCase):
+    def test_manifest_and_references(self):
+        manifest = load("project.json")
+        self.assertEqual(manifest["projectId"], "nachtsignal")
+        assets = {asset["id"]: asset["path"] for asset in manifest["assets"]}
+        self.assertEqual(len(assets), len(manifest["assets"]))
+        for asset_id, path in assets.items():
+            self.assertEqual(load(path)["id"], asset_id)
+        level = load(manifest["startLevel"])
+        self.assertEqual(level["camera"], "eyes")
+        self.assertEqual(level["world"]["era"], "modern")
+        for rule in level["world"]["spawnRules"]:
+            self.assertIn(rule["prefabAsset"], assets)
+
+    def test_pin(self):
+        self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")
+
+    def test_doc_links(self):
+        for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
+            for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                if target.startswith(("https://", "http://", "#")):
+                    continue
+                self.assertTrue((path.parent / target.split("#")[0]).exists(), f"{path}: {target}")
+
+if __name__ == "__main__":
+    unittest.main()
