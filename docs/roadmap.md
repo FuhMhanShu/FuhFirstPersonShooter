@@ -11,7 +11,7 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 | FPS-04 | Animation | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
 | FPS-05 | Gegner | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |
 | FPS-06 | Trefferreaktion/Physik | wiederverwendbare Schnittstellen, reproduzierbarer Test |
-| FPS-07 | Visuelles Level und Audio | konsistente Materialien, Licht, Nebel, Klänge, Mission und Screenshot-Serie |
+| FPS-07 | Visuelles Level und Audio ([07A: Terminal und Farbsprache](concepts/station-design.md)) | konsistente Materialien, Licht, Nebel, Klänge, Mission und Screenshot-Serie |
 | FPS-08 | Performance und Plattformen | Benchmarks, Bildprüfung, Linux/Windows/macOS-Builds; keine FPS-Garantie ohne Hardwaremessung |
 | FPS-09 | Projektvorlage und Vertical Slice | Spielfluss, Neustart, Speicherstand, Tutorial, Endzustände, Release-Checkliste |
 
