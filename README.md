@@ -2,7 +2,7 @@
 
 Eigenständiges 3D-Spiel auf FuhGameEngine. Arbeitstitel **NACHTSIGNAL**: Eine verlassene Forschungsstation sendet ein letztes Signal. Erkundung, Spannung und stilisierte Sci-Fi-Kämpfe gegen fiktive Gegner.
 
-**Stand heute:** FPS-00 – Entwicklungsgerüst und begehbarer moderner Test-Dungeon in Ego-Perspektive. Noch kein fertiger Shooter, keine bestätigte Grafik- oder Leistungsabnahme.
+**Stand heute:** FPS-00 – Entwicklungsgerüst und begehbarer moderner Test-Dungeon in Ego-Perspektive, [Linux-CI erfolgreich](https://github.com/FuhMhanShu/FuhFirstPersonShooter/actions/runs/53162431107). Fiktives [Impulsgerät](docs/concepts/pulse-device.md) mit Energiekreislauf und nativem HUD (FPS-02A); noch keine Trefferwirkung, keine bestätigte Grafik- oder Leistungsabnahme.
 
 - [Vision und Roadmap](docs/roadmap.md)
 - [Entwickler-Doku](docs/entwickler.md)

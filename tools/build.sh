@@ -12,4 +12,4 @@ fi
 git -C "$engine" fetch -q origin
 git -C "$engine" checkout -q --detach "$pin"
 cmake -S "$root" -B "$root/build" -DCMAKE_BUILD_TYPE=Release -DFUHGAME_ENGINE_DIR="$engine" "$@"
-cmake --build "$root/build" --parallel 4 --target fuh_first_person_shooter
+cmake --build "$root/build" --parallel 4 --target fuh_first_person_shooter pulse_device_test

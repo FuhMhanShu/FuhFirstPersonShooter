@@ -1,0 +1,9 @@
+{
+  "device.name": "Pulse device – KAL-6",
+  "device.energy": "ENERGY",
+  "device.ready": "Ready",
+  "device.charging": "Charging",
+  "device.recovering": "Recovering",
+  "device.empty": "Energy depleted",
+  "device.controls": "F: pulse | R: recharge"
+}

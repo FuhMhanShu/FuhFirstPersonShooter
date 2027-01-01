@@ -2,6 +2,10 @@
 
 Lies diese Regeln vor jeder Änderung. Spielinhalte bleiben hier, wiederverwendbare Engine-Schnittstellen gehören nach FuhGameEngine bzw. in die Grafikbibliotheken. Bestehende Entwurfsmuster und Schnittstellen nutzen, aussagekräftige Bezeichner, verständliche Kommentare, Unit-Tests, kleine Branches/PRs. Nie direkt nach main schreiben. Merge nur nach erfolgreicher CI und Prüfung des aktuellen Head-SHA. README, Roadmap und Nachweis gemeinsam aktualisieren. Echte Screenshots bei visuellen Änderungen, keine Konzeptbilder als Engine-Ausgabe ausgeben. Details: [Arbeitsweise](docs/arbeitsweise.md).
 
+## Laufende Upstream-Prüfung
+
+Vor jedem Spiel-Meilenstein und vor jedem Engine-Pin-Update die aktuellen Hauptzweige von FuhGameEngine, FuhGlGraphics und FuhGLCore mit den tatsächlich eingebundenen Revisionen vergleichen. Relevante fertige Schnittstellen und Fehlerbehebungen zuerst wiederverwenden. Nicht blind auf HEAD wechseln: neue Version/Abhängigkeiten, Änderungen, Kompatibilität, CI und visuelle Regression prüfen, dokumentiert pinnen. Auch wenn keine Übernahme nötig ist, den Prüfstand im Meilenstein-Nachweis notieren.
+
 ## Schutzrechte, Herkunft und kommerzielle Nutzung — verbindlich für alle KI-Helfer
 
 Ziel ist eine kommerziell nutzbare, eigenständige Software mit nachvollziehbarer Herkunft. Diese Regeln gelten für eigenen und KI-generierten Code, Shader, Algorithmen, Assets, Build-Werkzeuge, Bibliotheken, Beispiele und Abhängigkeiten. Sie gelten zusätzlich zu den bestehenden Architektur-, Test- und Dokumentationsregeln. Eine technische Vorprüfung ist keine rechtliche Freigabe (Freedom to Operate, FTO).

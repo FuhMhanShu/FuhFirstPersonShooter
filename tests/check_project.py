@@ -23,6 +23,14 @@ class ProjectTests(unittest.TestCase):
         for rule in level["world"]["spawnRules"]:
             self.assertIn(rule["prefabAsset"], assets)
 
+    def test_localization(self):
+        manifest = load("texts/languages.json")
+        self.assertIn(manifest["default"], manifest["names"])
+        tables = [load(f"texts/{language}/device.json") for language in manifest["names"]]
+        for table in tables:
+            self.assertEqual(set(table), set(tables[0]))
+            self.assertTrue(all(isinstance(value, str) and value for value in table.values()))
+
     def test_pin(self):
         self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")
 

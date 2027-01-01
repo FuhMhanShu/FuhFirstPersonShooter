@@ -4,7 +4,9 @@
   "name": "NACHTSIGNAL",
   "engineVersion": "0.1.0",
   "startLevel": "levels/station.json",
-  "modules": [],
+  "modules": [
+    "native.nachtsignal"
+  ],
   "assets": [
     {
       "id": "marker",
