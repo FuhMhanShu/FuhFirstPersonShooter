@@ -436,6 +436,22 @@
         "max": 1,
         "hud": false,
         "label": "mission.guard"
+      },
+      {
+        "id": "suit-integrity",
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "hud": false,
+        "label": "mission.suit"
+      },
+      {
+        "id": "alarm-exposed",
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "hud": false,
+        "label": "mission.alarmActive"
       }
     ],
     "timers": [
@@ -446,6 +462,14 @@
         "repeat": false,
         "hud": true,
         "label": "mission.time"
+      },
+      {
+        "id": "sentry-field",
+        "seconds": 2,
+        "autostart": false,
+        "repeat": true,
+        "hud": false,
+        "label": "mission.alarmTimer"
       }
     ],
     "rules": [
@@ -506,12 +530,139 @@
             "variable": "relay-unlocked",
             "compare": "==",
             "value": 0
+          },
+          {
+            "variable": "alarm-exposed",
+            "compare": "==",
+            "value": 0
           }
         ],
         "then": [
           {
             "do": "message",
             "text": "mission.blocked"
+          },
+          {
+            "do": "set",
+            "target": "alarm-exposed",
+            "value": 1
+          },
+          {
+            "do": "timer_start",
+            "target": "sentry-field"
+          }
+        ]
+      },
+      {
+        "id": "alarm-retreat",
+        "when": {
+          "event": "zone_exit",
+          "source": "signal-zone"
+        },
+        "if": [
+          {
+            "variable": "alarm-exposed",
+            "compare": "==",
+            "value": 1
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "alarm-exposed",
+            "value": 0
+          },
+          {
+            "do": "timer_stop",
+            "target": "sentry-field"
+          }
+        ]
+      },
+      {
+        "id": "alarm-shutdown",
+        "when": {
+          "event": "variable",
+          "source": "relay-unlocked"
+        },
+        "if": [
+          {
+            "variable": "relay-unlocked",
+            "compare": "==",
+            "value": 1
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "alarm-exposed",
+            "value": 0
+          },
+          {
+            "do": "timer_stop",
+            "target": "sentry-field"
+          }
+        ]
+      },
+      {
+        "id": "alarm-pulse",
+        "when": {
+          "event": "timer",
+          "source": "sentry-field"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 1
+          },
+          {
+            "variable": "relay-unlocked",
+            "compare": "==",
+            "value": 0
+          },
+          {
+            "variable": "alarm-exposed",
+            "compare": "==",
+            "value": 1
+          }
+        ],
+        "then": [
+          {
+            "do": "add",
+            "target": "suit-integrity",
+            "value": -1
+          },
+          {
+            "do": "message",
+            "text": "mission.alarmHit"
+          }
+        ]
+      },
+      {
+        "id": "suit-failed",
+        "when": {
+          "event": "variable",
+          "source": "suit-integrity"
+        },
+        "if": [
+          {
+            "variable": "suit-integrity",
+            "compare": "==",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "timer_stop",
+            "target": "sentry-field"
+          },
+          {
+            "do": "timer_stop",
+            "target": "relay-time"
+          },
+          {
+            "do": "lose",
+            "text": "mission.suitLoss"
           }
         ]
       },

@@ -72,6 +72,53 @@ int main(int argc, char** argv) {
     enter("signal-zone");
     enter("extract-zone");
     check(logic.outcome() == runtime::GameOutcome::Lost && stage() == 1, "loss cannot be reversed");
+    // Real authored alarm-field rules. Enter, survive the telegraph, take
+    // one pulse, retreat, and disable the source; no duplicate health model.
+    logic.build(level.logic);
+    tick = 0;
+    const auto integrity = [&] { return logic.value("suit-integrity").value_or(-1); };
+    const auto stay = [&](double seconds) {
+        runtime::LogicInput input;
+        input.inside.push_back("signal-zone");
+        logic.step(++tick, seconds, input, requests);
+    };
+    const auto retreat = [&] {
+        runtime::LogicInput input;
+        input.zones.push_back({"signal-zone", false, false});
+        logic.step(++tick, 1.0 / 60.0, input, requests);
+    };
+    enter("power-zone");
+    enter("signal-zone");
+    stay(1.0);
+    check(integrity() == 4 && logic.timerRunning("sentry-field"), "alarm telegraph before first pulse");
+    enter("signal-zone"); // duplicate must not postpone the pulse
+    stay(1.1);
+    check(integrity() == 3, "one pulse drains one suit point");
+    retreat();
+    check(!logic.timerRunning("sentry-field"), "retreat stops field");
+    for (int i = 0; i < 6; ++i) logic.tick(++tick, 1.0, {}, requests);
+    check(integrity() == 3, "outside the field no damage");
+    enter("signal-zone");
+    stay(.5);
+    check(integrity() == 3, "re-entry has a fresh warning interval");
+    check(logic.addLater("relay-unlocked", 1.0), "confirmed defeat unlocks field");
+    stay(1.0 / 60.0);
+    for (int i = 0; i < 6; ++i) stay(1.0);
+    check(integrity() == 3 && stage() == 2 && !logic.timerRunning("sentry-field"), "disabled sentry cannot damage");
+    retreat();
+    enter("extract-zone");
+    check(logic.outcome() == runtime::GameOutcome::Won, "survivable encounter");
+
+    logic.build(level.logic);
+    tick = 0;
+    check(integrity() == 4 && !logic.timerRunning("sentry-field"), "fresh suit and field state");
+    enter("power-zone");
+    enter("signal-zone");
+    for (int i = 0; i < 10; ++i) stay(1.0);
+    check(integrity() == 0 && logic.outcome() == runtime::GameOutcome::Lost &&
+          logic.outcomeText() == "mission.suitLoss", "suit depletion loses rather than timer expiry");
+    check(!logic.timerRunning("relay-time") && !logic.timerRunning("sentry-field"), "loss stops both clocks");
+    check(!logic.overflowed(), "alarm rules remain within budget");
     if (failures == 0) std::cout << "Signal recovery mission tests passed\n";
     return failures ? 1 : 0;
 }

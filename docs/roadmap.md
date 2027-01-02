@@ -9,7 +9,7 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 | FPS-02 | Fiktive Waffen und Treffer ([02A: Impulsgerät-Zustand und HUD](concepts/pulse-device.md), [02A.2 Audiofeedback](concepts/device-audio.md), 02B Treffer, [02C Primäraktion](adr/004-engine-pin-primary.md)) | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
 | FPS-03 | Ego-Ansicht und HUD ([03B: KAL-6-Fadenkreuz](concepts/device-reticle.md)) | sichtbare Hände/Ausrüstung, Fadenkreuz, HUD, reproduzierbarer Screenshot |
 | FPS-04 | Animation | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
-| FPS-05 | Gegner | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |
+| FPS-05 | Gegner ([05A: Wächter-Alarmfeld und Schutzanzug](concepts/signal-recovery.md#fps-05a-aktives-alarmfeld-und-schutzanzug)) | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |
 | FPS-06 | Trefferreaktion/Physik ([06A: sichtbare Abschaltung](concepts/sentry-combat.md#fps-06a-sichtbare-abschaltung)) | wiederverwendbare Schnittstellen, reproduzierbarer Test |
 | FPS-07 | Visuelles Level und Audio ([07A/B/C: Terminal, Paneele, Portalrahmen und Beleuchtung](concepts/station-design.md)) | konsistente Materialien, Licht, Nebel, Klänge, Mission und Screenshot-Serie |
 | FPS-08 | Performance und Plattformen | Benchmarks, Bildprüfung, Linux/Windows/macOS-Builds; keine FPS-Garantie ohne Hardwaremessung |
@@ -21,4 +21,6 @@ FPS-06A: #16 gemerged; FPS-02C: #18 gemerged; Primäraktion, #307-Pin, vollstän
 
 FPS-09B: Wächterfreigabe in Mission 01 über vorhandene Engine-Regeln; #18 ist Voraussetzung, unveränderter Engine-Pin. #21 gemerged; vollständige Spiel-CI und Sichtabnahme bestanden. Keine längere Vertical Slice oder Spieler-Schadenssimulation behauptet.
 
-FPS-03B: eigenes nicht-interaktives Fadenkreuz per Engine-HudReticle und getrennt geprüfter Pinwechsel ([ADR-005](adr/005-engine-pin-reticle.md)); Spiel-CI und Sichtabnahme offen. Sichtbare Ego-Ausrüstung und Animation sind weitere Aufgaben.
+FPS-03B: eigenes nicht-interaktives Fadenkreuz per Engine-HudReticle und getrennt geprüfter Pinwechsel ([ADR-005](adr/005-engine-pin-reticle.md)); Spiel-CI und Sichtabnahme in #25 bestanden, gemerged. Sichtbare Ego-Ausrüstung und Animation sind weitere Aufgaben.
+
+FPS-05A: ortsgebundenes Alarmfeld und echter Schutzanzug-Verlust mit denselben Engine-Spielregeln; visuelle/CI-Abnahme offen. Direkte NPC-Angriffe, erneuter Lauf im Player und längerer Missionsfluss bleiben separat.

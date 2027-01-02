@@ -7,5 +7,10 @@
   "mission.win": "NACHTSIGNAL secured. Mission complete.",
   "mission.loss": "Signal lost. Time window expired.",
   "mission.guard": "Sentry clearance",
-  "mission.blocked": "Relay locked: sentry active. Aim at the sentry, left-click or F."
+  "mission.blocked": "Sentry active: alarm field! Left click/F. Retreat to safety.",
+  "mission.suit": "SUIT",
+  "mission.alarmActive": "Alarm field active",
+  "mission.alarmTimer": "Field pulse",
+  "mission.alarmHit": "Alarm pulse! Suit integrity reduced.",
+  "mission.suitLoss": "Suit failed. Mission unsuccessful."
 }
