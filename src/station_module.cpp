@@ -81,7 +81,8 @@ fuhgame::project::NativeModule stationModule() {
          entity::ComponentAccess::read<runtime::CurrentLevel>(), entity::ComponentAccess::write<SentryCombat>(),
          entity::ComponentAccess::write<runtime::EyeAim>(), entity::ComponentAccess::write<runtime::Strike>(),
          entity::ComponentAccess::write<runtime::Hurt>(), entity::ComponentAccess::write<runtime::Defeated>(),
-         entity::ComponentAccess::write<runtime::DespawnRequest>()}},
+         entity::ComponentAccess::write<runtime::DespawnRequest>(),
+         entity::ComponentAccess::write<runtime::VariableRequest>()}},
         [](entity::Registry& registry, const entity::SystemStep&) { tickDevice(registry); }});
     module.systems.push_back({{"nachtsignal.lighting", entity::Phase::Fixed, 1,
         {entity::ComponentAccess::read<runtime::CurrentLevel>(),
@@ -92,7 +93,7 @@ fuhgame::project::NativeModule stationModule() {
         {entity::ComponentAccess::read<runtime::CurrentLevel>(),
          entity::ComponentAccess::write<SentryRequested>(),
          entity::ComponentAccess::write<runtime::SpawnRequest>()}},
-        [](entity::Registry& registry, const entity::SystemStep&) { requestLabSentry(registry); }});
+        [](entity::Registry& registry, const entity::SystemStep&) { requestStationSentry(registry); }});
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);

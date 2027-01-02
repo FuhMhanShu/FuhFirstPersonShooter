@@ -67,7 +67,7 @@ int main() {
     std::vector<runtime::DespawnRequest> despawns;
     std::vector<runtime::VariableRequest> variables;
     runtime::takeSpawnRequests(registry, spawns, despawns, variables);
-    if (despawns.size() != 1 || despawns.front().id != sentryId) return 14;
+    if (despawns.size() != 1 || despawns.front().id != sentryId || !variables.empty()) return 14;
     registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{sentryId, {}});
     consumeSentryFeedback(registry);
     runtime::takeSpawnRequests(registry, spawns, despawns, variables);
@@ -75,6 +75,33 @@ int main() {
     unsigned otherDefeats = 0;
     registry.each<runtime::Defeated>([&](entity::Entity, const runtime::Defeated& event) { if (event.id == "other") ++otherDefeats; });
     if (otherDefeats != 1) return 16;
+    // Mission unlock is emitted once, from genuine host feedback only.
+    entity::Registry mission;
+    mission.emplace<runtime::CurrentLevel>(mission.create(), runtime::CurrentLevel{signalRecoveryId,true,"",""});
+    prepareSentryCombat(mission);
+    prepareSentryCombat(mission);
+    unsigned missionQueries = 0;
+    mission.each<runtime::EyeAim>([&](entity::Entity, runtime::EyeAim&) { ++missionQueries; });
+    if (missionQueries != 1) return 17;
+    mission.emplace<runtime::Hurt>(mission.create(), runtime::Hurt{sentryId, 0.f});
+    mission.emplace<runtime::Defeated>(mission.create(), runtime::Defeated{"other", {}});
+    consumeSentryFeedback(mission);
+    despawns.clear();
+    variables.clear();
+    runtime::takeSpawnRequests(mission, spawns, despawns, variables);
+    if (!despawns.empty() || !variables.empty() || displayedSentry(mission).disabled) return 18;
+    mission.emplace<runtime::Defeated>(mission.create(), runtime::Defeated{sentryId, {}});
+    mission.emplace<runtime::Defeated>(mission.create(), runtime::Defeated{sentryId, {}});
+    consumeSentryFeedback(mission);
+    runtime::takeSpawnRequests(mission, spawns, despawns, variables);
+    if (despawns.size() != 1 || variables.size() != 1 ||
+        variables.front().variable != relayUnlockedVariable || variables.front().add != 1.0) return 19;
+    despawns.clear();
+    variables.clear();
+    mission.emplace<runtime::Defeated>(mission.create(), runtime::Defeated{sentryId, {}});
+    consumeSentryFeedback(mission);
+    runtime::takeSpawnRequests(mission, spawns, despawns, variables);
+    if (!despawns.empty() || !variables.empty()) return 20;
     std::cout << "Sentry combat: accepted pulse, rejected occlusion/cooldown and host-confirmed state passed\n";
     return 0;
 }

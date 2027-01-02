@@ -5,23 +5,34 @@
 namespace nachtsignal {
 
 inline constexpr char sentryLabId[] = "sentry-lab";
+inline constexpr char signalRecoveryId[] = "signal-recovery";
+inline constexpr char relayUnlockedVariable[] = "relay-unlocked";
 inline constexpr char sentryId[] = "sentry-01";
 inline constexpr char sentryAnchor[] = "sentry-spawn";
 inline constexpr float sentryHealth = 3.f;
 
 /// State owns the one-shot request, not the host-managed NPC or its handle.
-/// Fresh registry = fresh run. The dedicated lab remains isolated from the
-/// mission until the combat and feedback systems are integrated.
+/// Fresh registry = fresh run. Only explicitly authored encounter levels
+/// opt into the same host-owned sentry and its shutdown animation.
 struct SentryRequested {};
 
-inline void requestLabSentry(fuhgame::entity::Registry& registry) {
+inline bool currentLevelIs(const fuhgame::entity::Registry& registry, const char* levelId) {
     using namespace fuhgame;
-    if (registry.each<SentryRequested>([](entity::Entity, const SentryRequested&) {})) return;
-    bool inLab = false;
+    bool matches = false;
     registry.each<runtime::CurrentLevel>([&](entity::Entity, const runtime::CurrentLevel& level) {
-        inLab = level.id == sentryLabId;
+        matches = matches || level.id == levelId;
     });
-    if (!inLab) return;
+    return matches;
+}
+
+inline bool hasSentryEncounter(const fuhgame::entity::Registry& registry) {
+    return currentLevelIs(registry, sentryLabId) || currentLevelIs(registry, signalRecoveryId);
+}
+
+inline void requestStationSentry(fuhgame::entity::Registry& registry) {
+    using namespace fuhgame;
+    if (registry.each<SentryRequested>([](entity::Entity, const SentryRequested&) {}) ||
+        !hasSentryEncounter(registry)) return;
     runtime::SpawnRequest request;
     request.id = sentryId;
     request.asset = "sentry-agent";

@@ -52,11 +52,11 @@ int main() {
 
     // Real ECS request is consumed once and is not recreated next tick.
     entity::Registry registry;
-    requestLabSentry(registry);
+    requestStationSentry(registry);
     if (registry.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 7;
     registry.emplace<runtime::CurrentLevel>(registry.create(), runtime::CurrentLevel{sentryLabId,true,"",""});
-    requestLabSentry(registry);
-    requestLabSentry(registry);
+    requestStationSentry(registry);
+    requestStationSentry(registry);
     std::vector<runtime::SpawnRequest> requests;
     std::vector<runtime::DespawnRequest> despawns;
     std::vector<runtime::VariableRequest> variables;
@@ -65,12 +65,20 @@ int main() {
         requests.front().asset != "sentry-agent" || requests.front().model != model.name ||
         requests.front().deathModel != shutdown.name ||
         requests.front().health != sentryHealth || !requests.front().reportHurt) return 8;
-    requestLabSentry(registry);
+    requestStationSentry(registry);
     if (registry.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 9;
     entity::Registry mission;
-    mission.emplace<runtime::CurrentLevel>(mission.create(), runtime::CurrentLevel{"signal-recovery",true,"",""});
-    requestLabSentry(mission);
-    if (mission.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 10;
+    mission.emplace<runtime::CurrentLevel>(mission.create(), runtime::CurrentLevel{signalRecoveryId,true,"",""});
+    requestStationSentry(mission);
+    requestStationSentry(mission);
+    requests.clear();
+    runtime::takeSpawnRequests(mission, requests, despawns, variables);
+    if (requests.size() != 1 || requests.front().at != sentryAnchor ||
+        requests.front().id != sentryId || requests.front().health != sentryHealth) return 10;
+    entity::Registry station;
+    station.emplace<runtime::CurrentLevel>(station.create(), runtime::CurrentLevel{"station",true,"",""});
+    requestStationSentry(station);
+    if (station.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 18;
     std::cout << mesh.vertexCount() << " sentry vertices; deterministic mesh and one-shot spawn passed\n";
     return 0;
 }

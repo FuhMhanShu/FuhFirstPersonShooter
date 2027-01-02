@@ -1,6 +1,6 @@
 # Energieimpuls gegen den Stationswächter – FPS-02B
 
-Nur im getrennten NPC-Testlevel registriert das Spiel eine `EyeAim`-Abfrage
+Im getrennten NPC-Testlevel und in Mission 01 registriert das Spiel eine `EyeAim`-Abfrage
 der Engine. Der Player liefert pro festem Tick ein frisches Blickergebnis.
 Der KAL-6-Energieimpuls benötigt weiterhin genau eine Zelle und die bisherige
 Erholung. Ausschließlich ein akzeptierter Impuls kann den nächstgelegenen,
@@ -33,4 +33,4 @@ CPU-Tests prüfen gleiche Topologie, endliche Normalen, Bodenhöhe,
 keine leuchtenden Sensoren und genau einen Despawn trotz wiederholter
 Bestätigung. CI wartet auf die letzte Pose, prüft 0 aktive NPCs und den
 Unterschied der tatsächlichen Sensorpixel im Vorher/Nachher-Bild.
-Die visuelle Abnahme erfolgt separat. Noch kein Gegnerangriff oder Spielerschaden.
+FPS-09B verbindet den bestätigten Abschaltzustand mit der Missionsvariable `relay-unlocked`. Nur in Mission 01 wird einmalig die vorhandene `VariableRequest`-Schnittstelle ausgelöst. Die visuelle Abnahme erfolgt separat. Noch kein Gegnerangriff oder Spielerschaden.

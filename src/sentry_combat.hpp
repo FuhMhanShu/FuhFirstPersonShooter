@@ -35,16 +35,12 @@ inline std::optional<fuhgame::runtime::Strike> acceptedStrike(
     return strike;
 }
 
-/// Register the opt-in query on its own entity, once in the test lab. The
+/// Register the opt-in query on its own entity, once in an encounter level. The
 /// Player writes a fresh sample before every subsequent native fixed tick.
 inline void prepareSentryCombat(fuhgame::entity::Registry& registry) {
     using namespace fuhgame;
     if (registry.each<SentryCombat>([](entity::Entity, const SentryCombat&) {})) return;
-    bool inLab = false;
-    registry.each<runtime::CurrentLevel>([&](entity::Entity, const runtime::CurrentLevel& level) {
-        inLab = level.id == sentryLabId;
-    });
-    if (!inLab) return;
+    if (!hasSentryEncounter(registry)) return;
     const auto handle = registry.create();
     registry.emplace<SentryCombat>(handle, SentryCombat{});
     registry.emplace<runtime::EyeAim>(handle, runtime::EyeAim{pulseRange, {}});
@@ -81,8 +77,15 @@ inline void consumeSentryFeedback(fuhgame::entity::Registry& registry) {
     for (const auto handle : consumed) registry.destroy(handle);
     // Defeated stops the actor; explicit removal lets the host play its
     // authored shutdown clip. Only the first confirmation can request it.
-    if (requestRemoval)
+    if (requestRemoval) {
         registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{sentryId});
+        // Only a host-confirmed defeat in the mission unlocks the relay.
+        // The Engine owns the mission variable and applies the one-shot
+        // delta on its next logic tick; the lab has no such variable.
+        if (currentLevelIs(registry, signalRecoveryId))
+            registry.emplace<runtime::VariableRequest>(registry.create(),
+                runtime::VariableRequest{relayUnlockedVariable, 1.0});
+    }
 }
 
 /// Dispatch at most one strike per accepted pulse. The Engine owns health,

@@ -11,3 +11,5 @@
 - FPS-06A: eigene starre Posen des vorhandenen Stationswächters, keine neuen Modelle aus externer Quelle, keine neue Animationsmethode oder Abhängigkeit.
 
 - FPS-02C: vorhandene opt-in Primäraktion, unveränderte Grafik-/Core-/Bullet-Pins. Routineintegration der Spielbefehle, keine neue technische Methode, keine Fremdassets oder zusätzlichen Abhängigkeiten.
+
+- FPS-09B: eigene Missionsdaten und Spielzustandsintegration über vorhandene Engine-Regeln/VariableRequest; keine neue technische Methode, keine Fremdassets, keine zusätzlichen Abhängigkeiten oder Pin-Änderung. Vor kommerzieller Auslieferung bleiben die dokumentierten Rechteprüfungen erforderlich.
