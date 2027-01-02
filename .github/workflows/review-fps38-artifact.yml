@@ -21,5 +21,5 @@ jobs:
       - name: View existing successful artifacts
         env:
           GH_TOKEN: ${{ github.token }}
-          REVIEW_REQUESTS: '[{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["save-active.png","save-active-defeat.png","save-disabled.png","save-complete.png","restart-fresh.png","smoke.png"]},{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["station-high.png","device-charge.png","mission-clear.png","mission-lost.png"]}]'
+          REVIEW_REQUESTS: '[{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["save-active.png","save-active-defeat.png","save-disabled.png","save-complete.png","restart-fresh.png","smoke.png"]},{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["station-high.png","mission-clear.png"]}]'
         run: python3 tools/review_artifact_screenshots.py
