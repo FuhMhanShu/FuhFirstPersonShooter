@@ -5,6 +5,7 @@
 #include "sentry_model.hpp"
 #include "sentry_presence.hpp"
 #include "sentry_combat.hpp"
+#include "native_state.hpp"
 
 #include "device_feedback.hpp"
 #include "device_reticle.hpp"
@@ -22,23 +23,12 @@ namespace nachtsignal {
 namespace {
 using namespace fuhgame;
 
-/// Single gameplay-owned ECS state per active level; never retain an entity
-/// handle or component pointer across structural edits or level changes.
-PulseDevice shownDevice(const entity::Registry& registry) {
-    PulseDevice result;
-    registry.each<PulseDevice>([&](entity::Entity, const PulseDevice& device) { result = device; });
-    return result;
-}
-
 void tickDevice(entity::Registry& registry) {
     prepareSentryCombat(registry);
     consumeSentryFeedback(registry);
     entity::Entity deviceEntity{};
     if (!registry.each<PulseDevice>([&](entity::Entity handle, PulseDevice&) { deviceEntity = handle; })) {
-        deviceEntity = registry.create();
-        registry.emplace<PulseDevice>(deviceEntity, PulseDevice{});
-        // Request the host's captured primary-button command for this level.
-        registry.emplace<runtime::PointerCommands>(deviceEntity, runtime::PointerCommands{true});
+        deviceEntity = createDevice(registry, PulseDevice{});
     }
     // The device is currently the sole game command consumer. The host
     // already processed built-in input; discard unhandled commands so that
@@ -75,6 +65,7 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
+    module.state = {saveNativeState, loadNativeState};
     module.models = [] {
         return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry(),
             stationSentryShutdown(), stationPortalHeader(), deviceModel()};
@@ -96,9 +87,10 @@ fuhgame::project::NativeModule stationModule() {
         [](entity::Registry& registry, const entity::SystemStep&) { initializeStationLighting(registry); }});
     module.systems.push_back({{"nachtsignal.sentry", entity::Phase::Fixed, 2,
         {entity::ComponentAccess::read<runtime::CurrentLevel>(),
+         entity::ComponentAccess::read<SentryCombat>(),
          entity::ComponentAccess::write<SentryRequested>(),
          entity::ComponentAccess::write<runtime::SpawnRequest>()}},
-        [](entity::Registry& registry, const entity::SystemStep&) { requestStationSentry(registry); }});
+        [](entity::Registry& registry, const entity::SystemStep&) { requestEncounterSentry(registry); }});
     // Native readout stays machine-readable for the scripted Player smoke test.
     module.readout = [](const entity::Registry& registry) {
         const auto device = shownDevice(registry);

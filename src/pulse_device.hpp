@@ -18,6 +18,33 @@ public:
     enum class PulseResult { Emitted, Recovering, Charging, Empty };
     enum class ChargeResult { Started, AlreadyCharging, Full, Recovering };
 
+    /// Persist only the simulation values, never derived presentation or input.
+    struct Snapshot {
+        int energy = capacity;
+        int recovery = 0;
+        int charge = 0;
+        std::uint32_t emitted = 0;
+    };
+
+    Snapshot snapshot() const noexcept { return {energy_, recoveryRemaining_, chargeRemaining_, emitted_}; }
+
+    /// Reject impossible states before touching the current device. All
+    /// accepted snapshots continue at the same fixed-tick boundary.
+    bool restore(const Snapshot& saved) noexcept {
+        if (saved.energy < 0 || saved.energy > capacity ||
+            saved.recovery < 0 || saved.recovery > recoveryTicks ||
+            saved.charge < 0 || saved.charge > chargeTicks ||
+            (saved.recovery && saved.charge) ||
+            (saved.energy == capacity && (saved.recovery || saved.charge)) ||
+            saved.emitted < static_cast<std::uint32_t>(capacity - saved.energy))
+            return false;
+        energy_ = saved.energy;
+        recoveryRemaining_ = saved.recovery;
+        chargeRemaining_ = saved.charge;
+        emitted_ = saved.emitted;
+        return true;
+    }
+
     int energy() const noexcept { return energy_; }
     int recoveryRemaining() const noexcept { return recoveryRemaining_; }
     int chargeRemaining() const noexcept { return chargeRemaining_; }

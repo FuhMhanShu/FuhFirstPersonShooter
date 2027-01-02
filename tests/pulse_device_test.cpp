@@ -92,6 +92,39 @@ int main() {
     CHECK(input.emitted() == 2);
     input.advance(PulseDevice::chargeTicks);
     CHECK(input.energy() == PulseDevice::capacity);
+    // Persist recovery and an in-flight charge at exact tick boundaries.
+    PulseDevice original, restored;
+    CHECK(original.pulse() == Pulse::Emitted);
+    original.advance(3);
+    CHECK(restored.restore(original.snapshot()));
+    CHECK(restored.energy() == 5 && restored.emitted() == 1 && restored.recoveryRemaining() == 9);
+    restored.advance(9);
+    CHECK(restored.beginCharge() == Charge::Started);
+    restored.advance(23);
+    CHECK(original.restore(restored.snapshot()));
+    CHECK(original.chargeRemaining() == PulseDevice::chargeTicks - 23);
+    CHECK(original.pulse() == Pulse::Charging);
+    original.advance(PulseDevice::chargeTicks - 23);
+    CHECK(original.energy() == PulseDevice::capacity && original.emitted() == 1);
+    PulseDevice empty;
+    for (int count = 0; count < PulseDevice::capacity; ++count) {
+        CHECK(empty.pulse() == Pulse::Emitted);
+        empty.advance(PulseDevice::recoveryTicks);
+    }
+    PulseDevice fromEmpty;
+    CHECK(fromEmpty.restore(empty.snapshot()) && fromEmpty.pulse() == Pulse::Empty);
+    PulseDevice full;
+    CHECK(fromEmpty.restore(full.snapshot()) && fromEmpty.energy() == PulseDevice::capacity &&
+          fromEmpty.emitted() == 0);
+    // Invalid ranges, conflicting timers and impossible resource histories
+    // must not change even one value of the existing device.
+    const PulseDevice::Snapshot invalidSnapshots[] = {
+        {-1,0,0,0}, {7,0,0,0}, {5,13,0,1}, {5,0,55,1}, {5,1,1,1}, {6,1,0,1}, {5,0,0,0}};
+    for (const auto invalid : invalidSnapshots) {
+        CHECK(!original.restore(invalid));
+        CHECK(original.energy() == 6 && original.emitted() == 1 &&
+              original.recoveryRemaining() == 0 && original.chargeRemaining() == 0);
+    }
     std::cout << "Pulse device tests passed\n";
     return EXIT_SUCCESS;
 }

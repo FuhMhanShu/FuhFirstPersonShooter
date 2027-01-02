@@ -28,7 +28,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test device_model_test device_pose_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test device_model_test device_pose_test native_state_test && ctest --test-dir build --output-on-failure
       - name: Record actual mission room and portal graph
         run: sed -n '/Mission topology /,/Signal recovery mission tests passed/p' build/Testing/Temporary/LastTest.log
       - name: Audiofeedback im echten Player aufnehmen
@@ -179,6 +179,20 @@ jobs:
           timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:550,key:r,walk:restart-preview-anchor,wait:2 --size 960x540 --screenshot restart-after-loss.ppm 2>&1 | tee restart-after-loss.log
           python3 -c 'from PIL import Image; [Image.open("restart-"+name+".ppm").convert("RGB").save("restart-"+name+".png") for name in ("fresh","after-win","after-loss")]'
           python3 tests/check_restart_frames.py restart-fresh.log restart-after-win.log restart-after-loss.log restart-fresh.png restart-after-win.png restart-after-loss.png
+      - name: Echter F5/F9-Speicherstand mit aktivem und abgeschaltetem Wächter
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          export FUHGAME_SAVE_DIR="$RUNNER_TEMP/nachtsignal-save-active"
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,save,pointer:primary,wait:15,pointer:primary,wait:65,load,wait:2 --size 960x540 --screenshot save-active.ppm 2>&1 | tee save-active.log
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick load,walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:65 --size 960x540 --screenshot save-active-defeat.ppm 2>&1 | tee save-active-defeat.log
+          export FUHGAME_SAVE_DIR="$RUNNER_TEMP/nachtsignal-save-disabled"
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:calibration-zone,wait:2,save,walk:verification-zone,wait:2,key:r,wait:60,load,wait:2 --size 960x540 --screenshot save-disabled.ppm 2>&1 | tee save-disabled.log
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick load,walk:verification-zone,wait:2,walk:nav-central,walk:nav-service,walk:nav-lock,walk:extract-zone,wait:2 --size 960x540 --screenshot save-complete.ppm 2>&1 | tee save-complete.log
+          python3 tests/check_save_frames.py
       - name: Zentrierten KAL-6-Marker im Player prüfen
         run: python3 tests/check_reticle_frame.py smoke.png station-high.png mission-blocked.png mission-calibration.png mission-verification.png mission-clear.png
       - name: Eigenen Stationswächter im echten Player zeigen
@@ -251,6 +265,14 @@ jobs:
             restart-after-win.log
             restart-after-loss.png
             restart-after-loss.log
+            save-active.png
+            save-active.log
+            save-active-defeat.png
+            save-active-defeat.log
+            save-disabled.png
+            save-disabled.log
+            save-complete.png
+            save-complete.log
             sentry.png
             sentry.log
             sentry-high.png

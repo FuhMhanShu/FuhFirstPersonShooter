@@ -64,3 +64,8 @@ add_test(NAME device_model COMMAND device_model_test)
 add_executable(device_pose_test tests/device_pose_test.cpp)
 target_compile_features(device_pose_test PRIVATE cxx_std_17)
 add_test(NAME device_pose COMMAND device_pose_test)
+
+add_executable(native_state_test tests/native_state_test.cpp)
+target_compile_features(native_state_test PRIVATE cxx_std_17)
+target_link_libraries(native_state_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME native_state COMMAND native_state_test)
