@@ -1,8 +1,14 @@
 #include <fuhgame/project/manifest.hpp>
 #include <fuhgame/project/level.hpp>
+#include <fuhgame/project/level_world.hpp>
 #include <fuhgame/runtime/game_logic.hpp>
 
+#include <algorithm>
+#include <cmath>
 #include <filesystem>
+#include <map>
+#include <set>
+#include <vector>
 #include <iostream>
 
 /// Test the actual level rules through the shared Engine, not a second
@@ -34,6 +40,59 @@ int main(int argc, char** argv) {
     const auto check = [&](bool ok, const char* text) {
         if (!ok) { std::cerr << "FAILED: " << text << '\n'; ++failures; }
     };
+    // The real Player uses this same world generation API. Record the graph
+    // and ensure mission placements remain in connected, distinct rooms when
+    // the pinned upstream dungeon generator or authored coordinates change.
+    project::LevelDungeonContent dungeon;
+    if (!level.world || !project::generateLevelDungeon(*level.world, dungeon, error)) {
+        std::cerr << "Cannot build the mission dungeon: " << error << '\n';
+        return 1;
+    }
+    const auto& layout = dungeon.level;
+    std::cout << "Mission topology " << layout.topologyHash << " entrance " << layout.entrance
+              << " exit " << layout.exit << '\n';
+    std::map<unsigned, std::vector<unsigned>> adjacency;
+    for (const auto& room : layout.rooms) {
+        adjacency[room.id];
+        std::cout << "Room " << room.id << " centre " << room.center.x << ',' << room.center.z
+                  << " half " << room.halfInterior.x << ',' << room.halfInterior.z
+                  << " depth " << room.depth << '\n';
+    }
+    for (const auto& portal : layout.portals) {
+        check(adjacency.count(portal.roomA) && adjacency.count(portal.roomB), "portal connects existing rooms");
+        adjacency[portal.roomA].push_back(portal.roomB);
+        adjacency[portal.roomB].push_back(portal.roomA);
+        std::cout << "Portal " << portal.id << ' ' << portal.roomA << '-' << portal.roomB
+                  << " centre " << portal.position.x << ',' << portal.position.z << '\n';
+    }
+    std::set<unsigned> reached{layout.entrance};
+    std::vector<unsigned> pending{layout.entrance};
+    for (std::size_t i = 0; i < pending.size(); ++i)
+        for (const auto neighbour : adjacency[pending[i]])
+            if (reached.insert(neighbour).second) pending.push_back(neighbour);
+    check(layout.rooms.size() == 9 && reached.size() == layout.rooms.size() &&
+          reached.count(layout.exit), "all nine rooms connected to the entrance");
+    std::map<std::string, unsigned> missionRooms;
+    for (const std::string id : {"power-zone", "signal-zone", "extract-zone", "sentry-spawn"}) {
+        const auto placement = std::find_if(level.authored.begin(), level.authored.end(),
+            [&](const auto& item) { return item.id == id; });
+        if (placement == level.authored.end()) { check(false, "mission placement missing"); continue; }
+        const auto& position = placement->transform.translation;
+        const auto room = std::find_if(layout.rooms.begin(), layout.rooms.end(), [&](const auto& item) {
+            return std::abs(position[0] - item.center.x) <= item.halfInterior.x &&
+                   std::abs(position[2] - item.center.z) <= item.halfInterior.z;
+        });
+        if (room == layout.rooms.end()) { check(false, "mission placement outside room interior"); continue; }
+        missionRooms.emplace(id, room->id);
+        check(reached.count(room->id), "mission placement is in a connected room");
+        std::cout << "Mission placement " << id << " room " << room->id << '\n';
+    }
+    if (missionRooms.size() == 4) {
+        check(missionRooms.at("power-zone") == missionRooms.at("extract-zone"), "power and extraction share entry room");
+        check(missionRooms.at("signal-zone") != missionRooms.at("power-zone") &&
+              missionRooms.at("sentry-spawn") == missionRooms.at("signal-zone"), "guard in distinct relay room");
+    }
+
     logic.tick(++tick, 1.0 / 60.0, {}, requests);
     check(stage() == 0 && !logic.timerRunning("relay-time"), "briefing before clock");
     enter("extract-zone");
