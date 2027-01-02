@@ -50,3 +50,8 @@ add_executable(device_hud_text_test tests/device_hud_text_test.cpp)
 target_compile_features(device_hud_text_test PRIVATE cxx_std_17)
 target_link_libraries(device_hud_text_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME device_hud_text COMMAND device_hud_text_test "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(device_reticle_test tests/device_reticle_test.cpp)
+target_compile_features(device_reticle_test PRIVATE cxx_std_17)
+target_link_libraries(device_reticle_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME device_reticle COMMAND device_reticle_test)
