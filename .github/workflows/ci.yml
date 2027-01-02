@@ -26,7 +26,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test && ctest --test-dir build --output-on-failure
       - name: Audiofeedback im echten Player aufnehmen
         env:
           FUHGL_BACKEND: surfaceless
