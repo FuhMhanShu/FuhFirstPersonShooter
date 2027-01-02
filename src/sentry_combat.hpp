@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <optional>
 #include <vector>
 
@@ -50,6 +51,12 @@ inline SentryCombat displayedSentry(const fuhgame::entity::Registry& registry) {
     SentryCombat result;
     registry.each<SentryCombat>([&](fuhgame::entity::Entity, const SentryCombat& state) { result = state; });
     return result;
+}
+
+/// Recreate a stationary encounter using the last host-confirmed health.
+inline void requestEncounterSentry(fuhgame::entity::Registry& registry) {
+    const auto state = displayedSentry(registry);
+    if (!state.disabled) requestStationSentry(registry, state.health);
 }
 
 /// Consume only feedback concerning this game's particular actor. Other
@@ -97,7 +104,7 @@ inline void emitSentryStrike(fuhgame::entity::Registry& registry, DeviceCue cue)
         if (state.disabled) return;
         if (const auto* aim = registry.get<runtime::EyeAim>(handle)) {
             strike = acceptedStrike(cue, aim->sample);
-            if (strike) ++state.requests;
+            if (strike && state.requests < std::numeric_limits<unsigned>::max()) ++state.requests;
         }
     });
     if (strike) registry.emplace<runtime::Strike>(registry.create(), std::move(*strike));

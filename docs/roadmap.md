@@ -33,4 +33,6 @@ FPS-03C: eigenes KAL-6-Modell mit zwei Handschuhen über `HudViewModel`, keine �
 
 FPS-04A: 12 diskrete KAL-6-Modellposen (bereit, vier Impuls-/Rückkehrphasen, sechs Ladephasen, leer), direkte Auswahl aus den vorhandenen 60-Hz-Spielzuständen. Keine Skelettanimation oder Änderung des Treffer-/Kamerapfads; CPU- und echte Player-Regressionen, PR #34 gemerged; vollständige CI und Sichtabnahme bestanden.
 
-FPS-09D: [Engine-Pin und echter Missionsneustart](adr/007-engine-pin-fresh-run.md). Signalbergung als regulärer Einstieg, R nach Erfolg oder Niederlage nutzt den bestehenden Host-Neustart (während der Mission weiterhin Laden). Frische CPU-Zustände und echte Vergleichsaufnahmen nach beiden Ausgängen; Spiel-CI und Sichtabnahme ausstehend. Speicherstand, Tutorial und 15–30-Minuten-Spieldauer bleiben offen.
+FPS-09D: [Engine-Pin und echter Missionsneustart](adr/007-engine-pin-fresh-run.md). Signalbergung als regulärer Einstieg, R nach Erfolg oder Niederlage nutzt den bestehenden Host-Neustart (während der Mission weiterhin Laden). Frische CPU-Zustände und echte Vergleichsaufnahmen nach beiden Ausgängen; PR #36 gemergt; vollständige Spiel-CI und Sichtabnahme bestanden. Speicherstand, Tutorial und 15–30-Minuten-Spieldauer bleiben offen.
+
+FPS-09E: [F5/F9-Speicherstand](concepts/native-save.md) für Geräteenergie, Fix-Tick-Timer und bestätigten stationären Wächterzustand. Die Engine besitzt weiterhin Regelvariablen, Spielerposition und Speicherdatei. CI und Sichtabnahme ausstehend; levelübergreifende Begegnungen, Tutorial und längere Mission bleiben offen.

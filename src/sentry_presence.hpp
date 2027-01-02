@@ -29,7 +29,7 @@ inline bool hasSentryEncounter(const fuhgame::entity::Registry& registry) {
     return currentLevelIs(registry, sentryLabId) || currentLevelIs(registry, signalRecoveryId);
 }
 
-inline void requestStationSentry(fuhgame::entity::Registry& registry) {
+inline void requestStationSentry(fuhgame::entity::Registry& registry, float health = sentryHealth) {
     using namespace fuhgame;
     if (registry.each<SentryRequested>([](entity::Entity, const SentryRequested&) {}) ||
         !hasSentryEncounter(registry)) return;
@@ -37,7 +37,7 @@ inline void requestStationSentry(fuhgame::entity::Registry& registry) {
     request.id = sentryId;
     request.asset = "sentry-agent";
     request.at = sentryAnchor;
-    request.health = sentryHealth;
+    request.health = health;
     request.model = "station-sentry";
     request.deathModel = "station-sentry-shutdown";
     request.reportHurt = true;
