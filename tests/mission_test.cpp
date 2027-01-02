@@ -1,8 +1,14 @@
 #include <fuhgame/project/manifest.hpp>
 #include <fuhgame/project/level.hpp>
+#include <fuhgame/project/level_world.hpp>
 #include <fuhgame/runtime/game_logic.hpp>
 
+#include <algorithm>
+#include <cmath>
 #include <filesystem>
+#include <map>
+#include <set>
+#include <vector>
 #include <iostream>
 
 /// Test the actual level rules through the shared Engine, not a second
@@ -34,9 +40,75 @@ int main(int argc, char** argv) {
     const auto check = [&](bool ok, const char* text) {
         if (!ok) { std::cerr << "FAILED: " << text << '\n'; ++failures; }
     };
+    // The real Player uses this same world generation API. Record the graph
+    // and ensure mission placements remain in connected, distinct rooms when
+    // the pinned upstream dungeon generator or authored coordinates change.
+    project::LevelDungeonContent dungeon;
+    if (!level.world || !project::generateLevelDungeon(*level.world, dungeon, error)) {
+        std::cerr << "Cannot build the mission dungeon: " << error << '\n';
+        return 1;
+    }
+    const auto& layout = dungeon.level;
+    std::cout << "Mission topology " << layout.topologyHash << " entrance " << layout.entrance
+              << " exit " << layout.exit << '\n';
+    std::map<unsigned, std::vector<unsigned>> adjacency;
+    for (const auto& room : layout.rooms) {
+        adjacency[room.id];
+        std::cout << "Room " << room.id << " centre " << room.center.x << ',' << room.center.z
+                  << " half " << room.halfInterior.x << ',' << room.halfInterior.z
+                  << " depth " << room.depth << '\n';
+    }
+    for (const auto& portal : layout.portals) {
+        check(adjacency.count(portal.roomA) && adjacency.count(portal.roomB), "portal connects existing rooms");
+        adjacency[portal.roomA].push_back(portal.roomB);
+        adjacency[portal.roomB].push_back(portal.roomA);
+        std::cout << "Portal " << portal.id << ' ' << portal.roomA << '-' << portal.roomB
+                  << " centre " << portal.position.x << ',' << portal.position.z << '\n';
+    }
+    std::set<unsigned> reached{layout.entrance};
+    std::vector<unsigned> pending{layout.entrance};
+    for (std::size_t i = 0; i < pending.size(); ++i)
+        for (const auto neighbour : adjacency[pending[i]])
+            if (reached.insert(neighbour).second) pending.push_back(neighbour);
+    check(layout.rooms.size() == 9 && reached.size() == layout.rooms.size() &&
+          reached.count(layout.exit), "all nine rooms connected to the entrance");
+    check(layout.topologyHash == 18349514268705425363ULL, "pinned mission topology is unchanged");
+    std::map<std::string, unsigned> missionRooms;
+    for (const std::string id : {"power-zone", "signal-zone", "sentry-spawn", "calibration-zone",
+                                "verification-zone", "nav-central", "nav-service", "nav-lock", "extract-zone"}) {
+        const auto placement = std::find_if(level.authored.begin(), level.authored.end(),
+            [&](const auto& item) { return item.id == id; });
+        if (placement == level.authored.end()) { check(false, "mission placement missing"); continue; }
+        const auto& position = placement->transform.translation;
+        const auto room = std::find_if(layout.rooms.begin(), layout.rooms.end(), [&](const auto& item) {
+            return std::abs(position[0] - item.center.x) <= item.halfInterior.x &&
+                   std::abs(position[2] - item.center.z) <= item.halfInterior.z;
+        });
+        if (room == layout.rooms.end()) { check(false, "mission placement outside room interior"); continue; }
+        missionRooms.emplace(id, room->id);
+        check(reached.count(room->id), "mission placement is in a connected room");
+        std::cout << "Mission placement " << id << " room " << room->id << '\n';
+    }
+    if (missionRooms.size() == 9) {
+        const std::vector<std::pair<std::string, unsigned>> route{
+            {"power-zone", 0}, {"signal-zone", 1}, {"calibration-zone", 5},
+            {"verification-zone", 6}, {"nav-central", 3}, {"nav-service", 4},
+            {"nav-lock", 7}, {"extract-zone", 8}};
+        check(missionRooms.at("sentry-spawn") == missionRooms.at("signal-zone"), "guard in relay room");
+        for (std::size_t i = 0; i < route.size(); ++i) {
+            check(missionRooms.at(route[i].first) == route[i].second, "authored route stays in intended room");
+            if (i == 0) continue;
+            const auto& neighbours = adjacency[route[i-1].second];
+            check(std::find(neighbours.begin(), neighbours.end(), route[i].second) != neighbours.end(),
+                  "consecutive mission waypoints share a real portal");
+        }
+    }
+
     logic.tick(++tick, 1.0 / 60.0, {}, requests);
     check(stage() == 0 && !logic.timerRunning("relay-time"), "briefing before clock");
     enter("extract-zone");
+    enter("calibration-zone");
+    enter("verification-zone");
     enter("signal-zone");
     check(stage() == 0 && logic.outcome() == runtime::GameOutcome::Playing, "no skipping");
     enter("power-zone");
@@ -57,8 +129,19 @@ int main(int argc, char** argv) {
     logic.step(++tick, 1.0 / 60.0, staying, requests);
     check(stage() == 2, "signal captured while staying in zone after confirmed defeat");
     enter("signal-zone");
+    enter("verification-zone");
     enter("extract-zone");
-    check(stage() == 3 && logic.outcome() == runtime::GameOutcome::Won &&
+    check(stage() == 2 && logic.outcome() == runtime::GameOutcome::Playing, "no skipping calibration");
+    enter("calibration-zone");
+    check(stage() == 3, "calibration first");
+    enter("calibration-zone");
+    enter("extract-zone");
+    check(stage() == 3 && logic.outcome() == runtime::GameOutcome::Playing, "no skipping verification");
+    enter("verification-zone");
+    check(stage() == 4, "verification second");
+    enter("verification-zone");
+    enter("extract-zone");
+    check(stage() == 5 && logic.outcome() == runtime::GameOutcome::Won &&
           !logic.timerRunning("relay-time"), "mission won");
     check(logic.outcomeText() == "mission.win" && !logic.overflowed(), "win message and rule budget");
 
@@ -66,7 +149,7 @@ int main(int argc, char** argv) {
     tick = 0;
     check(logic.value("relay-unlocked") == 0.0 && stage() == 0, "fresh mission resets clearance");
     enter("power-zone");
-    for (int i = 0; i < 121; ++i) logic.tick(++tick, 1.0, {}, requests);
+    for (int i = 0; i < 241; ++i) logic.tick(++tick, 1.0, {}, requests);
     check(logic.outcome() == runtime::GameOutcome::Lost &&
           logic.outcomeText() == "mission.loss", "timer expiry");
     enter("signal-zone");
@@ -106,6 +189,8 @@ int main(int argc, char** argv) {
     for (int i = 0; i < 6; ++i) stay(1.0);
     check(integrity() == 3 && stage() == 2 && !logic.timerRunning("sentry-field"), "disabled sentry cannot damage");
     retreat();
+    enter("calibration-zone");
+    enter("verification-zone");
     enter("extract-zone");
     check(logic.outcome() == runtime::GameOutcome::Won, "survivable encounter");
 

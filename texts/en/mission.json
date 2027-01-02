@@ -1,9 +1,9 @@
 {
-  "mission.progress": "Signal stage",
+  "mission.progress": "TASK",
   "mission.time": "Time window",
   "mission.briefing": "NACHTSIGNAL: Approach the first terminal to start the scan. Disable the sentry at the relay.",
   "mission.power": "Power online. Follow the corridor. Disable the sentry with the KAL-6.",
-  "mission.signal": "Signal secured. Return to the entrance airlock!",
+  "mission.signal": "Raw signal acquired. The violet calibration terminal is beyond the sentry.",
   "mission.win": "NACHTSIGNAL secured. Mission complete.",
   "mission.loss": "Signal lost. Time window expired.",
   "mission.guard": "Sentry clearance",
@@ -12,5 +12,7 @@
   "mission.alarmActive": "Alarm field active",
   "mission.alarmTimer": "Field pulse",
   "mission.alarmHit": "Alarm pulse! Suit integrity reduced.",
-  "mission.suitLoss": "Suit failed. Mission unsuccessful."
+  "mission.suitLoss": "Suit failed. Mission unsuccessful.",
+  "mission.calibration": "Calibrated. Follow the side corridor to the turquoise verification terminal.",
+  "mission.verification": "Verified. Follow the amber-lit rooms to the green airlock."
 }

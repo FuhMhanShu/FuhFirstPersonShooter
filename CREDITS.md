@@ -17,3 +17,5 @@
 - FPS-03B: eigenes transparentes KAL-6 HUD-Bild, bestehender HudPainter und HudReticle. Keine fremden Assets, kein zusätzliches Verfahren und keine neue Bibliothek; Versionswechsel siehe [ADR-005](docs/adr/005-engine-pin-reticle.md).
 
 - FPS-05A: eigene Level-Regeln, DE/EN-Texte und selbst gezeichnetes Schutzanzug-Symbol; unveränderte GameLogic/HudPainter/HudStock-APIs und Pins, keine neue technische Methode oder Fremdinhalte.
+
+- FPS-09C: eigener Missionsfluss, Level-Platzierungen, Farblicht-Plan, HUD-Symbol und DE/EN-Texte; verwendet unverändert bestehende Engine-Trigger-, Lampen-, GameLogic- und Dungeon-APIs sowie die eigenen Stationsterminals. Kein neues technisches Verfahren, keine Fremdassets und kein Pinwechsel.

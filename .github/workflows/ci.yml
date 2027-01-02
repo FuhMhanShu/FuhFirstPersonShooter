@@ -27,6 +27,8 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
         run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test && ctest --test-dir build --output-on-failure
+      - name: Record actual mission room and portal graph
+        run: sed -n '/Mission topology /,/Signal recovery mission tests passed/p' build/Testing/Temporary/LastTest.log
       - name: Audiofeedback im echten Player aufnehmen
         env:
           FUHGL_BACKEND: surfaceless
@@ -82,6 +84,28 @@ jobs:
           grep -q 'Spawned 1, removed 0, NPCs present 1' mission-blocked.log
           grep -q 'outcome playing' mission-blocked.log
           python3 -c 'from PIL import Image; im=Image.open("mission-blocked.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-blocked.png")'
+      - name: Kalibrierstation im echten Player zeigen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 240 build/fuh_first_person_shooter . --level signal-recovery --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:calibration-zone,wait:2 --size 960x540 --screenshot mission-calibration.ppm 2>&1 | tee mission-calibration.log
+          grep -Fq 'Message: Kalibriert.' mission-calibration.log
+          grep -q 'outcome playing' mission-calibration.log
+          python3 -c 'from PIL import Image; im=Image.open("mission-calibration.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-calibration.png")'
+      - name: Prüfstation im echten Player zeigen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 240 build/fuh_first_person_shooter . --level signal-recovery --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:calibration-zone,wait:2,walk:verification-zone,wait:2 --size 960x540 --screenshot mission-verification.ppm 2>&1 | tee mission-verification.log
+          grep -Fq 'Message: Geprüft.' mission-verification.log
+          grep -q 'outcome playing' mission-verification.log
+          python3 -c 'from PIL import Image; im=Image.open("mission-verification.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-verification.png")'
       - name: Mission im echten Player abschließen
         env:
           FUHGL_BACKEND: surfaceless
@@ -89,10 +113,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 240 build/fuh_first_person_shooter . --level signal-recovery --quality standard --language en --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:extract-zone --size 960x540 --screenshot mission-clear.ppm 2>&1 | tee mission-clear.log
-          grep -q 'Station lights=5' mission-clear.log
+          timeout 240 build/fuh_first_person_shooter . --level signal-recovery --quality standard --language en --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:calibration-zone,wait:2,walk:verification-zone,wait:2,walk:nav-central,walk:nav-service,walk:nav-lock,walk:extract-zone,wait:2 --size 960x540 --screenshot mission-clear.ppm 2>&1 | tee mission-clear.log
+          grep -q 'Station lights=10' mission-clear.log
           grep -q 'Sentry requests=3 health=0 disabled=1' mission-clear.log
           grep -q 'Spawned 1, removed 1, NPCs present 0' mission-clear.log
+          grep -Fq 'Message: Calibrated.' mission-clear.log
+          grep -Fq 'Message: Verified.' mission-clear.log
           grep -q 'Game won:' mission-clear.log
           grep -q 'outcome won' mission-clear.log
           python3 -c 'from PIL import Image; im=Image.open("mission-clear.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-clear.png")'
@@ -110,7 +136,7 @@ jobs:
           python3 -c 'from PIL import Image; im=Image.open("mission-lost.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-lost.png")'
           python3 tests/check_reticle_frame.py smoke.png mission-lost.png
       - name: Zentrierten KAL-6-Marker im Player prüfen
-        run: python3 tests/check_reticle_frame.py smoke.png station-high.png mission-blocked.png mission-clear.png
+        run: python3 tests/check_reticle_frame.py smoke.png station-high.png mission-blocked.png mission-calibration.png mission-verification.png mission-clear.png
       - name: Eigenen Stationswächter im echten Player zeigen
         env:
           FUHGL_BACKEND: surfaceless
@@ -157,6 +183,10 @@ jobs:
             station-high.log
             mission-blocked.png
             mission-blocked.log
+            mission-calibration.png
+            mission-calibration.log
+            mission-verification.png
+            mission-verification.log
             mission-clear.png
             mission-clear.log
             mission-lost.png

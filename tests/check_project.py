@@ -57,7 +57,8 @@ class ProjectTests(unittest.TestCase):
             ("levels/station.json", "entry", 1, ()),
             ("levels/sentry-lab.json", "lab-portal", 1, ("lab-key", "lab-rim", "lab-alert")),
             ("levels/signal-recovery.json", "power-portal", 2,
-                ("mission-entry-key", "mission-entry-alert", "mission-relay-key", "mission-relay-fill", "mission-extract")),
+                ("mission-entry-key", "mission-entry-alert", "mission-relay-key", "mission-relay-fill",
+                 "mission-calibration", "mission-verification", "nav-central", "nav-service", "nav-lock", "mission-extract")),
         ):
             level = load(level_path)
             ids = {item["id"]: item for item in level["authored"]}
@@ -106,6 +107,11 @@ class ProjectTests(unittest.TestCase):
         for rule in level["logic"]["rules"]:
             if rule["when"]["event"] in {"zone_enter", "zone_stay", "zone_exit"}:
                 self.assertEqual(placements[rule["when"]["source"]]["prefabAsset"], "mission-zone")
+        stage = next(var for var in level["logic"]["variables"] if var["id"] == "mission-stage")
+        self.assertEqual((stage["initial"], stage["min"], stage["max"]), (0, 0, 5))
+        for name in ("power", "signal", "calibration", "verification", "extract"):
+            self.assertEqual(placements[name + "-zone"]["prefabAsset"], "mission-zone")
+            self.assertEqual(placements[name + "-terminal"]["prefabAsset"], "station-terminal")
         suit = next(var for var in level["logic"]["variables"] if var["id"] == "suit-integrity")
         self.assertEqual((suit["initial"], suit["min"], suit["max"]), (4, 0, 4))
         alarm = next(timer for timer in level["logic"]["timers"] if timer["id"] == "sentry-field")
