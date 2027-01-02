@@ -78,7 +78,7 @@ Navigations- oder Renderingmethode, keine Fremdassets.
 Der CPU-Test protokolliert den vom Player tatsächlich erzeugten Raumgraphen
 (Topology-Hash 18349514268705425363), prüft die verbindenden Portale und
 die realen Platzierungen, alle Übergänge, Überspringen und Wiederholung.
-CI zeigt zusätzlich die Kalibrierstation im Spiel. Die Zeitgrenze ist
+CI zeigt zusätzlich Kalibrier- und Prüfstation im Spiel. Die Sichtprüfung der ersten Route führte zur kürzeren Rohsignal-Meldung und einer stärkeren, weiter in den Raum reichenden Schleusenbeleuchtung, damit Zielanzeige und räumliche Orientierung besser lesbar bleiben. Die Zeitgrenze ist
 eine vorläufige Spielbalance und kein Nachweis einer 15–30-Minuten-Spielzeit.
 
 ## Offen

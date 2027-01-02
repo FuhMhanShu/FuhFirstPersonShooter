@@ -44,7 +44,7 @@ inline constexpr std::array<StationLight, 10> missionLights{{
     {"nav-central", 2.4f, {1.f, .65f, .24f}, 3.f, 6.f},
     {"nav-service", 2.45f, {1.f, .65f, .24f}, 3.5f, 7.f},
     {"nav-lock", 2.45f, {1.f, .65f, .24f}, 3.5f, 7.f},
-    {"mission-extract", 2.4f, {.52f, 1.f, .77f}, 5.f, 7.f}
+    {"mission-extract", 2.4f, {.52f, 1.f, .77f}, 6.f, 10.f}
 }};
 
 /// Native ECS state is recreated with the level. Lamps are persistent host
