@@ -1,0 +1,25 @@
+name: One-time FPS-09E screenshot review
+on:
+  push:
+    branches:
+      - ci/review-fps38-artifact
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install existing image test dependency
+        run: sudo apt-get update && sudo apt-get install -y python3-pil
+      - name: Review protocol unit tests
+        run: python3 tools/test_review_artifact_screenshots.py
+      - name: View existing successful artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_REQUESTS: '[{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["save-active.png","save-active-defeat.png","save-disabled.png","save-complete.png","restart-fresh.png","smoke.png"]},{"artifact":18474829927,"run":53323528789,"head":"39a5ffd00944589c064a9377ee4f5096691debc9","images":["station-high.png","device-charge.png","mission-clear.png","mission-lost.png"]}]'
+        run: python3 tools/review_artifact_screenshots.py
