@@ -17,6 +17,8 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(len(assets), len(manifest["assets"]))
         for asset_id, path in assets.items():
             self.assertEqual(load(path)["id"], asset_id)
+        self.assertEqual(manifest["startLevel"], "levels/signal-recovery.json")
+        self.assertEqual(set(manifest["levels"]), {"levels/station.json", "levels/sentry-lab.json"})
         level = load(manifest["startLevel"])
         self.assertEqual(level["camera"], "eyes")
         self.assertEqual(level["world"]["era"], "modern")
@@ -30,7 +32,7 @@ class ProjectTests(unittest.TestCase):
         components = prefab["entities"][0]["components"]
         model = next(component for component in components if component["type"] == "mesh.model")
         self.assertEqual(model["fields"]["mesh"], "station-terminal")
-        level = load(manifest["startLevel"])
+        level = load("levels/station.json")
         authored = {item["id"]: item for item in level["authored"]}
         self.assertNotIn("spawn", authored)  # default entrance portal direction
         self.assertEqual(authored["preview-anchor"]["prefabAsset"], "marker")
@@ -98,7 +100,7 @@ class ProjectTests(unittest.TestCase):
 
     def test_signal_recovery(self):
         manifest = load("project.json")
-        self.assertIn("levels/signal-recovery.json", manifest["levels"])
+        self.assertEqual(manifest["startLevel"], "levels/signal-recovery.json")
         level = load("levels/signal-recovery.json")
         placements = {p["id"]: p for p in level["authored"]}
         assets = {item["id"] for item in manifest["assets"]}
@@ -107,6 +109,13 @@ class ProjectTests(unittest.TestCase):
         for rule in level["logic"]["rules"]:
             if rule["when"]["event"] in {"zone_enter", "zone_stay", "zone_exit"}:
                 self.assertEqual(placements[rule["when"]["source"]]["prefabAsset"], "mission-zone")
+        # The restart screenshot waypoint must be invisible and outside all
+        # mission triggers. It is not a new game objective or spawn override.
+        restart_anchor = placements["restart-preview-anchor"]
+        self.assertEqual(restart_anchor["prefabAsset"], "marker")
+        self.assertEqual(restart_anchor["transform"]["translation"], [4.5, 0, 1.8])
+        self.assertNotIn("spawn", placements)
+        self.assertNotIn("restart-preview-anchor", [rule["when"].get("source") for rule in level["logic"]["rules"]])
         stage = next(var for var in level["logic"]["variables"] if var["id"] == "mission-stage")
         self.assertEqual((stage["initial"], stage["min"], stage["max"]), (0, 0, 5))
         for name in ("power", "signal", "calibration", "verification", "extract"):

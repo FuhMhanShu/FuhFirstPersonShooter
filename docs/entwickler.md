@@ -6,11 +6,11 @@
 bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 ctest --test-dir build --output-on-failure
 FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
-  ./build/fuh_first_person_shooter . --quality standard --pick walk:preview-anchor --size 960x540 --screenshot smoke.ppm
+  ./build/fuh_first_person_shooter . --level station --quality standard --pick walk:preview-anchor --size 960x540 --screenshot smoke.ppm
 ```
 
 Player und Editor nutzen denselben Host; Editor: `./build/fuh_first_person_shooter --editor .`.
-Linux CI führt Datenprüfungen und einen echten Render-Smoke aus. GPU-Messung, Windows/macOS und visuelle Abnahme werden separat ergänzt. Das erste Level dient ausschließlich als Integrationsprüfstand.
+Linux CI führt Datenprüfungen und einen echten Render-Smoke aus. GPU-Messung, Windows/macOS und visuelle Abnahme werden separat ergänzt. Die Mission ist der normale Einstieg; das bisherige Stations-Testlevel bleibt unter `--level station` verfügbar.
 
 ## Audio-Prüfung
 
@@ -53,3 +53,5 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FPS-03C: eigenes 3D-Instrument mit zwei Schutzhandschuhen über die bereits geprüfte Engine-Schnittstelle `HudViewModel` ([Konzept](concepts/device-view-model.md)). `device_model_test` prüft deterministische Geometrie, Indizes, Normalen, Grenzen, Farb- und Handschuhanteile sowie Budget (564 Dreiecke). `check_device_model_frame.py` vergleicht tatsächliche Standard- und High-Player-Aufnahmen mit identischen Aufnahmewegen ohne HUD; die bisherige cyanfarbene Stationsprüfung zählt weder Zielmarke noch Ego-Modell. Keine geänderte Spiellogik, Animation oder Abhängigkeit.
 
 - FPS-04A (02.01.2027): [Impuls-/Ladeposen](concepts/device-poses.md) – direkt aus `PulseDevice` abgeleitete Modellframes und FigureView-Blickwinkel. Upstream/Pins im Konzeptnachweis verglichen, bleiben unverändert. `device_pose_test` prüft alle Tickgrenzen, `device_model_test` alle 12 Frames; echte Player-CI vergleicht Impuls, Ladung und Rückkehr gegen die Standbilder aus #32. Lokaler Executor aktuell offline; finale Tests in CI.
+
+- FPS-09D (02.01.2027): [ADR-007](adr/007-engine-pin-fresh-run.md), Engine #329 vollständig grün, gezielt nachgetestetes macOS. Der Player startet eine neue Kampagne auf der regulären Manifest-Startkarte, nicht zwingend auf einer diagnostischen `--level`-Auswahl. Darum wird `signal-recovery` normaler Einstieg; die bisherigen Stationstests erhalten explizit `--level station`. `signal_recovery_mission` prüft frische Zustände/Marker, `check_restart_frames.py` echte Neustart-Logs und vollständige Framegleichheit nach Sieg bzw. Verlust. Lokaler Executor offline, finale Tests in CI.

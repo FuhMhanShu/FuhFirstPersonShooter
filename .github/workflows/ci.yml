@@ -38,7 +38,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick key:f,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,key:r,wait:60 --size 640x360 --audio device-smoke.wav 2>&1 | tee device-audio.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --pick key:f,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,wait:15,key:f,key:r,wait:60 --size 640x360 --audio device-smoke.wav 2>&1 | tee device-audio.log
           grep -q "Native HUD: Pulse energy=6 emitted=6 charging=0" device-audio.log
           grep '^Cues:' device-audio.log | grep -q 'device.pulse=6'
           grep '^Cues:' device-audio.log | grep -q 'device.charge=1'
@@ -59,7 +59,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot smoke.ppm 2>&1 | tee smoke.log
           grep -q "Native HUD: Pulse energy=6 emitted=2 charging=0" smoke.log
           grep -q "Station lights=3" smoke.log
           python3 tests/check_frame.py smoke.ppm smoke.png 960 540
@@ -71,7 +71,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 240 build/fuh_first_person_shooter . --quality high --language de --pick walk:preview-anchor --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
+          timeout 240 build/fuh_first_person_shooter . --level station --quality high --language de --pick walk:preview-anchor --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
           grep -q "Station lights=3" station-high.log
           python3 tests/check_frame.py station-high.ppm station-high.png 1280 720
       - name: Ego-Ausrüstung mit identischem Player ohne HUD vergleichen
@@ -81,8 +81,8 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --no-hud --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot device-no-hud.ppm 2>&1 | tee device-no-hud.log
-          timeout 240 build/fuh_first_person_shooter . --quality high --language de --no-hud --pick walk:preview-anchor --size 1280x720 --screenshot device-high-no-hud.ppm 2>&1 | tee device-high-no-hud.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --no-hud --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot device-no-hud.ppm 2>&1 | tee device-no-hud.log
+          timeout 240 build/fuh_first_person_shooter . --level station --quality high --language de --no-hud --pick walk:preview-anchor --size 1280x720 --screenshot device-high-no-hud.ppm 2>&1 | tee device-high-no-hud.log
           python3 -c 'from PIL import Image; Image.open("device-no-hud.ppm").convert("RGB").save("device-no-hud.png"); Image.open("device-high-no-hud.ppm").convert("RGB").save("device-high-no-hud.png")'
           python3 tests/check_device_model_frame.py smoke.png device-no-hud.png
           python3 tests/check_device_model_frame.py station-high.png device-high-no-hud.png
@@ -93,13 +93,13 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f --ticks 1 --size 960x540 --screenshot device-pulse.ppm 2>&1 | tee device-pulse.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --pick walk:preview-anchor,wait:60,key:f --ticks 1 --size 960x540 --screenshot device-pulse.ppm 2>&1 | tee device-pulse.log
           grep -q 'Native HUD: Pulse energy=5 emitted=1 charging=0' device-pulse.log
           grep -q 'Native HUD: Device pose frame=2 recovery=9 charge=0' device-pulse.log
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:20 --ticks 1 --size 960x540 --screenshot device-charge.ppm 2>&1 | tee device-charge.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:20 --ticks 1 --size 960x540 --screenshot device-charge.ppm 2>&1 | tee device-charge.log
           grep -q 'Native HUD: Pulse energy=5 emitted=1 charging=1' device-charge.log
           grep -q 'Native HUD: Device pose frame=7 recovery=0 charge=31' device-charge.log
-          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:60 --ticks 1 --size 960x540 --screenshot device-return.ppm 2>&1 | tee device-return.log
+          timeout 200 build/fuh_first_person_shooter . --level station --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:60 --ticks 1 --size 960x540 --screenshot device-return.ppm 2>&1 | tee device-return.log
           grep -q 'Native HUD: Pulse energy=6 emitted=1 charging=0' device-return.log
           grep -q 'Native HUD: Device pose frame=0 recovery=0 charge=0' device-return.log
           python3 -c 'from PIL import Image; [Image.open("device-"+name+".ppm").convert("RGB").save("device-"+name+".png") for name in ("pulse","charge","return")]'
@@ -167,6 +167,18 @@ jobs:
           grep -q 'Sentry requests=0 health=3 disabled=0' mission-lost.log
           python3 -c 'from PIL import Image; im=Image.open("mission-lost.ppm").convert("RGB"); assert im.size==(960,540); im.save("mission-lost.png")'
           python3 tests/check_reticle_frame.py smoke.png mission-lost.png
+      - name: Mission nach Sieg und Niederlage im echten Player neu starten
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:restart-preview-anchor,wait:2 --size 960x540 --screenshot restart-fresh.ppm 2>&1 | tee restart-fresh.log
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:15,pointer:primary,wait:15,pointer:primary,wait:65,walk:calibration-zone,wait:2,walk:verification-zone,wait:2,walk:nav-central,walk:nav-service,walk:nav-lock,walk:extract-zone,wait:2,key:r,walk:restart-preview-anchor,wait:2 --size 960x540 --screenshot restart-after-win.ppm 2>&1 | tee restart-after-win.log
+          timeout 240 build/fuh_first_person_shooter . --quality standard --language de --pick walk:power-zone,walk:signal-zone,pointer:primary,wait:550,key:r,walk:restart-preview-anchor,wait:2 --size 960x540 --screenshot restart-after-loss.ppm 2>&1 | tee restart-after-loss.log
+          python3 -c 'from PIL import Image; [Image.open("restart-"+name+".ppm").convert("RGB").save("restart-"+name+".png") for name in ("fresh","after-win","after-loss")]'
+          python3 tests/check_restart_frames.py restart-fresh.log restart-after-win.log restart-after-loss.log restart-fresh.png restart-after-win.png restart-after-loss.png
       - name: Zentrierten KAL-6-Marker im Player prüfen
         run: python3 tests/check_reticle_frame.py smoke.png station-high.png mission-blocked.png mission-calibration.png mission-verification.png mission-clear.png
       - name: Eigenen Stationswächter im echten Player zeigen
@@ -233,6 +245,12 @@ jobs:
             mission-clear.log
             mission-lost.png
             mission-lost.log
+            restart-fresh.png
+            restart-fresh.log
+            restart-after-win.png
+            restart-after-win.log
+            restart-after-loss.png
+            restart-after-loss.log
             sentry.png
             sentry.log
             sentry-high.png

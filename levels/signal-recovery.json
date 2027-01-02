@@ -4,6 +4,28 @@
   "mode": "authored",
   "authored": [
     {
+      "id": "restart-preview-anchor",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          1.8
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "power-zone",
       "prefabAsset": "mission-zone",
       "variantAsset": null,

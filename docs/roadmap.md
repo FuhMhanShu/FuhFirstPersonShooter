@@ -31,4 +31,6 @@ FPS-03C.1: separat geprüfter Engine-Pin für vorhandenes optionales `HudViewMod
 
 FPS-03C: eigenes KAL-6-Modell mit zwei Handschuhen über `HudViewModel`, keine Änderung an Spielphysik oder Trefferpfad; CPU-Geometrietest und Standard/High-Player-Vergleich mit/ohne HUD. PR #32 gemerged; vollständige CI und Sichtabnahme bestanden. Bewegte Posen folgen in FPS-04.
 
-FPS-04A: 12 diskrete KAL-6-Modellposen (bereit, vier Impuls-/Rückkehrphasen, sechs Ladephasen, leer), direkte Auswahl aus den vorhandenen 60-Hz-Spielzuständen. Keine Skelettanimation oder Änderung des Treffer-/Kamerapfads; CPU- und echte Player-Regressionen, Sichtabnahme ausstehend. 
+FPS-04A: 12 diskrete KAL-6-Modellposen (bereit, vier Impuls-/Rückkehrphasen, sechs Ladephasen, leer), direkte Auswahl aus den vorhandenen 60-Hz-Spielzuständen. Keine Skelettanimation oder Änderung des Treffer-/Kamerapfads; CPU- und echte Player-Regressionen, PR #34 gemerged; vollständige CI und Sichtabnahme bestanden.
+
+FPS-09D: [Engine-Pin und echter Missionsneustart](adr/007-engine-pin-fresh-run.md). Signalbergung als regulärer Einstieg, R nach Erfolg oder Niederlage nutzt den bestehenden Host-Neustart (während der Mission weiterhin Laden). Frische CPU-Zustände und echte Vergleichsaufnahmen nach beiden Ausgängen; Spiel-CI und Sichtabnahme ausstehend. Speicherstand, Tutorial und 15–30-Minuten-Spieldauer bleiben offen.

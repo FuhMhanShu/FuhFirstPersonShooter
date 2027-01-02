@@ -1,7 +1,7 @@
 # Herkunft und Lizenzen
 
 - Eigene Spielinhalte und Spielcode: FuhMhanShu, [LICENSE](LICENSE).
-- FuhGameEngine: [13c1b44](https://github.com/FuhMhanShu/FuhGameEngine/commit/13c1b44574579a39881955c5d171e7dd0135bc2f), siehe deren LICENSE, LICENSING.md und THIRD_PARTY.md. Von ihr gepinnte FuhGlGraphics-Revision: 3582e34931be942a9a5654fa630e921840695650, FuhGLCore-Revision: a7428f9b7cf1cc8dcf412f45c2d5363f4de193c7. Engine und Grafikbibliotheken verwenden laut deren Dokumentation PolyForm Noncommercial 1.0.0.
+- FuhGameEngine: [7081ab4](https://github.com/FuhMhanShu/FuhGameEngine/commit/7081ab4134a3ad0b6bb3b5dbb0dbae43e2e52a57), siehe deren LICENSE, LICENSING.md und THIRD_PARTY.md. Von ihr gepinnte FuhGlGraphics-Revision: 3582e34931be942a9a5654fa630e921840695650, FuhGLCore-Revision: a7428f9b7cf1cc8dcf412f45c2d5363f4de193c7. Engine und Grafikbibliotheken verwenden laut deren Dokumentation PolyForm Noncommercial 1.0.0.
 - FPS-00: Levelparameter selbst erstellt, keine externen Spielassets. Schon vorhandene, separat lizenzierte Engine-Generatoren und deren Abhängigkeiten werden unverändert für Entwicklungs-CI verwendet.
 - FPS-02A.2: vier eigenständige Soundeffekt-Rezepte aus konkreten Synthese-Parametern; vorhandene Engine-Audio-API und Synthese unverändert. Keine Samples, Sprachaufnahmen oder Musik.
 - FPS-07A: eigenes Terminal- und Paneel-Design, Geometrie aus unveränderten CSG-/Box-APIs der gepinnten Bibliothek, keine fremden Spielassets oder neuen Abhängigkeiten.
@@ -25,3 +25,5 @@
 - FPS-03C: eigenes industrielles KAL-6-Instrument und zwei modellierte Schutzhandschuhe. Geometrie aus der vorhandenen `shapes::boxData`-API und denselben CPU-Mesh-/Materialregeln wie Stationsmodelle; die vorhandene FigureView-/HudViewModel-Schnittstelle rendert das Modell. Keine fremden Assets, kein neuer Renderer, keine neue technische Methode und keine Änderung der Pins.
 
 - FPS-04A: eigene starre KAL-6-Posen aus dem vorhandenen Modell #32, unveränderte Standard-Rotation und FigureView-Frameauswahl des Pins. Keine fremden Assets, Bibliotheken, Pins oder neuen technischen Verfahren; [Nachweis](docs/concepts/device-poses.md). Keine kommerzielle Freigabe.
+
+- FPS-09D: [ADR-007](docs/adr/007-engine-pin-fresh-run.md), geprüfte Engine-Neustartkorrektur, Grafik-/Core-/Bullet-Pins unverändert. Das geänderte Engine-Herkunftsinventar vermerkt zusätzlich einen aktualisierten MakeHuman-Datensatz (CC0-1.0, exakt geprüfte Upstream-Lizenzdatei); NACHTSIGNAL referenziert oder übernimmt dieses Modell nicht. Kein neues Spielasset oder eigenes technisches Verfahren. Ursprüngliches Stations-Testlevel bleibt separat, die eigene Mission ist regulärer Einstieg. Keine kommerzielle Freigabe.
