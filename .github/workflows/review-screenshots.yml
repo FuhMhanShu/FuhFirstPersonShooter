@@ -1,5 +1,7 @@
 name: Review existing Player screenshots
 on:
+  push:
+    branches: [ci/review-fps-29-artifact]
   pull_request:
     paths:
       - .github/workflows/review-screenshots.yml
@@ -18,7 +20,7 @@ permissions:
   actions: read
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,8 +32,8 @@ jobs:
       - name: Review protocol unit tests
         run: python3 tools/test_review_artifact_screenshots.py
       - name: View existing successful artifacts
-        if: github.event_name == 'workflow_dispatch' || github.head_ref == 'ci/review-artifact-screenshots'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.head_ref == 'ci/review-artifact-screenshots'
         env:
           GH_TOKEN: ${{ github.token }}
-          REVIEW_REQUESTS: ${{ inputs.requests || '[{"artifact":18454575382,"run":53268754508,"head":"fe6bf3d353aca07400ad424eabb1f2774ab7f7fe","images":["smoke.png","station-high.png","sentry.png","sentry-disabled.png","mission-clear.png"]},{"artifact":18454598335,"run":53271565911,"head":"50313cbe541cbedee652023b03981eab9bb06db6","images":["mission-blocked.png","mission-clear.png"]}]' }}
+          REVIEW_REQUESTS: ${{ inputs.requests || '[{"artifact":18461087839,"run":53287045667,"head":"a2231fb702320cbbb69d07a5e1cacf975416a27d","images":["mission-blocked.png","mission-calibration.png","mission-clear.png","mission-lost.png","smoke.png","station-high.png"]}]' }}
         run: python3 tools/review_artifact_screenshots.py
