@@ -32,12 +32,19 @@ inline constexpr std::array<StationLight, 3> labLights{{
     {"lab-alert", 2.35f, {1.f, .50f, .20f}, 2.7f, 5.f}
 }};
 
-inline constexpr std::array<StationLight, 5> missionLights{{
+inline constexpr std::array<StationLight, 10> missionLights{{
     {"mission-entry-key", 2.45f, {.76f, .88f, 1.f}, 3.8f, 6.f},
     {"mission-entry-alert", 2.35f, {1.f, .45f, .16f}, 2.5f, 5.f},
     {"mission-relay-key", 2.45f, {.27f, .78f, 1.f}, 4.f, 6.f},
     {"mission-relay-fill", 2.5f, {.77f, .87f, 1.f}, 3.f, 5.5f},
-    {"mission-extract", 2.4f, {.52f, 1.f, .77f}, 2.5f, 5.f}
+    // Route cues use the same persistent Lamp API. Objective rooms
+    // have violet, turquoise and green keys; the service hall is amber.
+    {"mission-calibration", 2.45f, {.64f, .29f, 1.f}, 5.f, 7.f},
+    {"mission-verification", 2.45f, {.10f, .86f, .81f}, 5.f, 6.f},
+    {"nav-central", 2.4f, {1.f, .65f, .24f}, 3.f, 6.f},
+    {"nav-service", 2.45f, {1.f, .65f, .24f}, 3.5f, 7.f},
+    {"nav-lock", 2.45f, {1.f, .65f, .24f}, 3.5f, 7.f},
+    {"mission-extract", 2.4f, {.52f, 1.f, .77f}, 5.f, 7.f}
 }};
 
 /// Native ECS state is recreated with the level. Lamps are persistent host

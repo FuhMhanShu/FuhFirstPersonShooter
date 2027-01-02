@@ -1,9 +1,9 @@
 {
-  "mission.progress": "Signalphase",
+  "mission.progress": "ZIEL",
   "mission.time": "Zeitfenster",
   "mission.briefing": "NACHTSIGNAL: Gehe zum ersten Terminal. Der Nahbereich startet den Scan. Deaktiviere den Wächter am Signalterminal.",
   "mission.power": "Energie online. Folge dem Gang. Deaktiviere den Wächter mit dem KAL-6.",
-  "mission.signal": "Signal gesichert. Kehre zur Eingangsschleuse zurück!",
+  "mission.signal": "Rohsignal erfasst. Durchgang hinter dem Wächter: Kalibrierung am violetten Terminal.",
   "mission.win": "NACHTSIGNAL gesichert. Mission abgeschlossen.",
   "mission.loss": "Signal verloren. Zeitfenster abgelaufen.",
   "mission.guard": "Wächterfreigabe",
@@ -12,5 +12,7 @@
   "mission.alarmActive": "Alarmfeld aktiv",
   "mission.alarmTimer": "Feldimpuls",
   "mission.alarmHit": "Alarmimpuls! Schutzanzug beschädigt.",
-  "mission.suitLoss": "Schutzanzug ausgefallen. Mission fehlgeschlagen."
+  "mission.suitLoss": "Schutzanzug ausgefallen. Mission fehlgeschlagen.",
+  "mission.calibration": "Kalibriert. Folge dem Seitengang zum türkisen Prüfterminal.",
+  "mission.verification": "Geprüft. Folge den bernsteinbeleuchteten Räumen bis zur grünen Schleuse."
 }

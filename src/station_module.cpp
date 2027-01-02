@@ -115,9 +115,14 @@ fuhgame::project::NativeModule stationModule() {
         display.reticle = deviceReticle();
         // The level rule owns suit integrity; resolveHud reads that variable
         // directly, never a second prediction in the native module.
-        if (currentLevelIs(registry, signalRecoveryId))
+        if (currentLevelIs(registry, signalRecoveryId)) {
             display.stocks.push_back({"suit-integrity", 4.0, {{0.0, "suit-shield"}},
                 "/4 " + runtime::text("mission.suit")});
+            // Persistent mission progress is resolved from the actual level
+            // variable, not a second counter in the module.
+            display.stocks.push_back({"mission-stage", 0.0, {{0.0, "signal-task"}},
+                "/5 " + runtime::text("mission.progress")});
+        }
         display.style.panel = {.025f, .05f, .07f, .9f};
         display.style.highlight = {.19f, .72f, .78f, 1.f};
         display.meters.push_back({"cell", runtime::text("device.energy"),
@@ -139,7 +144,11 @@ fuhgame::project::NativeModule stationModule() {
                 .polygon({{.18f,.18f},{.50f,.08f},{.82f,.18f},{.78f,.62f},{.50f,.88f},{.22f,.62f}},
                          {.21f,.54f,.56f},.035f)
                 .polygon({{.32f,.29f},{.68f,.29f},{.68f,.47f},{.50f,.68f},{.32f,.47f}},
-                         {.68f,.93f,.86f},.015f).picture("suit-shield")};
+                         {.68f,.93f,.86f},.015f).picture("suit-shield"),
+            hud::HudPainter()
+                .polygon({{.5f,.08f},{.88f,.5f},{.5f,.92f},{.12f,.5f}}, {.28f,.47f,.52f},.035f)
+                .polygon({{.5f,.25f},{.75f,.5f},{.5f,.75f},{.25f,.5f}}, {.68f,.93f,.86f},.015f)
+                .stroke({.5f,.35f},{.5f,.65f},.08f,{.12f,.30f,.32f}).picture("signal-task")};
     };
     return module;
 }

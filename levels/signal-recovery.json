@@ -97,9 +97,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          4.5,
+          22.5,
           0,
-          2
+          -22.1
         ],
         "rotation-degrees": [
           0,
@@ -119,9 +119,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          5.8,
+          22.5,
           0,
-          2
+          -24.3
         ],
         "rotation-degrees": [
           0,
@@ -361,9 +361,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          5.5,
+          22.5,
           0,
-          2.8
+          -22.8
         ],
         "rotation-degrees": [
           0,
@@ -390,6 +390,336 @@
         "rotation-degrees": [
           0,
           0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "calibration-zone",
+      "prefabAsset": "mission-zone",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          22.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "calibration-terminal",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          24.7
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "calibration-panel-left",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          2.45,
+          0,
+          25.15
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "calibration-panel-right",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6.55,
+          0,
+          25.15
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-calibration",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          23.2
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "verification-zone",
+      "prefabAsset": "mission-zone",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          23.7,
+          0,
+          22.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "verification-terminal",
+      "prefabAsset": "station-terminal",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          24.6,
+          0,
+          22.5
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "verification-panel-left",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          25.15,
+          0,
+          20.45
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "verification-panel-right",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          25.15,
+          0,
+          24.55
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mission-verification",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          23.3,
+          0,
+          22.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "nav-central",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          22.5,
+          0,
+          13.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "nav-service",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          22.5,
+          0,
+          4.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "nav-lock",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          22.5,
+          0,
+          -4.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "extract-panel-left",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          20.45,
+          0,
+          -25.15
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "extract-panel-right",
+      "prefabAsset": "station-bulkhead",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          24.55,
+          0,
+          -25.15
+        ],
+        "rotation-degrees": [
+          0,
+          180,
           0
         ],
         "scale": [
@@ -425,7 +755,7 @@
         "id": "mission-stage",
         "initial": 0,
         "min": 0,
-        "max": 3,
+        "max": 5,
         "hud": true,
         "label": "mission.progress"
       },
@@ -457,7 +787,7 @@
     "timers": [
       {
         "id": "relay-time",
-        "seconds": 120,
+        "seconds": 240,
         "autostart": false,
         "repeat": false,
         "hud": true,
@@ -697,10 +1027,10 @@
         ]
       },
       {
-        "id": "extract",
+        "id": "calibrate-signal",
         "when": {
-          "event": "zone_enter",
-          "source": "extract-zone"
+          "event": "zone_stay",
+          "source": "calibration-zone"
         },
         "if": [
           {
@@ -714,6 +1044,56 @@
             "do": "set",
             "target": "mission-stage",
             "value": 3
+          },
+          {
+            "do": "message",
+            "text": "mission.calibration"
+          }
+        ]
+      },
+      {
+        "id": "verify-signal",
+        "when": {
+          "event": "zone_stay",
+          "source": "verification-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 3
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "mission-stage",
+            "value": 4
+          },
+          {
+            "do": "message",
+            "text": "mission.verification"
+          }
+        ]
+      },
+      {
+        "id": "extract",
+        "when": {
+          "event": "zone_stay",
+          "source": "extract-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 4
+          }
+        ],
+        "then": [
+          {
+            "do": "set",
+            "target": "mission-stage",
+            "value": 5
           },
           {
             "do": "timer_stop",
