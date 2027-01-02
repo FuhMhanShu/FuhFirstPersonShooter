@@ -146,7 +146,12 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual((clearance["initial"], clearance["min"], clearance["max"]), (0, 0, 1))
 
     def test_pin(self):
-        self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")
+        revision = (ROOT / "engine.commit").read_text().strip()
+        self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        # The human-readable inventory must point at the actual build revision.
+        credits = (ROOT / "CREDITS.md").read_text(encoding="utf-8")
+        engine_links = re.findall(r"https://github\.com/FuhMhanShu/FuhGameEngine/commit/([0-9a-f]{40})", credits)
+        self.assertEqual(engine_links, [revision])
 
     def test_doc_links(self):
         for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
