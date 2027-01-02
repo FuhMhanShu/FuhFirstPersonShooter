@@ -14,6 +14,8 @@ jobs:
       - run: python3 tests/check_project.py
       - name: Spiel-Zustandsmaschine ohne Engine
         run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror tests/pulse_device_test.cpp -o /tmp/pulse_device_test && /tmp/pulse_device_test
+      - name: Posenwahl ohne Engine
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror tests/device_pose_test.cpp -o /tmp/device_pose_test && /tmp/device_pose_test
   engine-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -26,7 +28,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test device_model_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test device_model_test device_pose_test && ctest --test-dir build --output-on-failure
       - name: Record actual mission room and portal graph
         run: sed -n '/Mission topology /,/Signal recovery mission tests passed/p' build/Testing/Temporary/LastTest.log
       - name: Audiofeedback im echten Player aufnehmen
@@ -84,6 +86,24 @@ jobs:
           python3 -c 'from PIL import Image; Image.open("device-no-hud.ppm").convert("RGB").save("device-no-hud.png"); Image.open("device-high-no-hud.ppm").convert("RGB").save("device-high-no-hud.png")'
           python3 tests/check_device_model_frame.py smoke.png device-no-hud.png
           python3 tests/check_device_model_frame.py station-high.png device-high-no-hud.png
+      - name: Echte Player-Posen für Impuls, Ladung und Rückkehr
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f --ticks 1 --size 960x540 --screenshot device-pulse.ppm 2>&1 | tee device-pulse.log
+          grep -q 'Native HUD: Pulse energy=5 emitted=1 charging=0' device-pulse.log
+          grep -q 'Native HUD: Device pose frame=2 recovery=9 charge=0' device-pulse.log
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:20 --ticks 1 --size 960x540 --screenshot device-charge.ppm 2>&1 | tee device-charge.log
+          grep -q 'Native HUD: Pulse energy=5 emitted=1 charging=1' device-charge.log
+          grep -q 'Native HUD: Device pose frame=7 recovery=0 charge=31' device-charge.log
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --pick walk:preview-anchor,wait:60,key:f,wait:15,key:r,wait:60 --ticks 1 --size 960x540 --screenshot device-return.ppm 2>&1 | tee device-return.log
+          grep -q 'Native HUD: Pulse energy=6 emitted=1 charging=0' device-return.log
+          grep -q 'Native HUD: Device pose frame=0 recovery=0 charge=0' device-return.log
+          python3 -c 'from PIL import Image; [Image.open("device-"+name+".ppm").convert("RGB").save("device-"+name+".png") for name in ("pulse","charge","return")]'
+          python3 tests/check_device_pose_frames.py smoke.png device-no-hud.png device-pulse.png device-charge.png device-return.png
       - name: Aktiver Wächter blockiert das Signalterminal
         env:
           FUHGL_BACKEND: surfaceless
@@ -197,6 +217,12 @@ jobs:
             device-no-hud.log
             device-high-no-hud.png
             device-high-no-hud.log
+            device-pulse.png
+            device-pulse.log
+            device-charge.png
+            device-charge.log
+            device-return.png
+            device-return.log
             mission-blocked.png
             mission-blocked.log
             mission-calibration.png

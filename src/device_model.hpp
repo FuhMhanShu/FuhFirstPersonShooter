@@ -1,6 +1,7 @@
 #pragma once
 
 #include "station_models.hpp"
+#include "device_pose.hpp"
 
 #include <fuhgame/hud/game_hud.hpp>
 
@@ -77,7 +78,24 @@ inline fuhgame::project::ModelMesh deviceModel() {
 
     fuhgame::project::ModelMesh model;
     model.name = deviceModelName;
+    // Keep the first authored geometry byte-for-byte identical. The existing
+    // mesh-frame catalogue stores each small rigid pose; normals are rotated
+    // along with positions, while colour/UV/index topology remain unchanged.
     model.frames.push_back(std::move(mesh));
+    for (std::size_t frame = 1; frame < devicePoses.size(); ++frame) {
+        auto posed = model.frames.front();
+        const auto& pose = devicePoses[frame];
+        const auto rotation = fuhgl::math::rotateZ(pose.roll);
+        constexpr float centreY = .30f;
+        for (std::size_t i = 0; i < posed.vertices.size(); i += MeshData::kFloatsPerVertex) {
+            auto* vertex = posed.vertices.data() + i;
+            const auto point = rotation * Vec4{vertex[0], vertex[1] - centreY, vertex[2], 1.f};
+            const auto normal = rotation * Vec4{vertex[3], vertex[4], vertex[5], 0.f};
+            vertex[0] = point.x; vertex[1] = point.y + centreY + pose.lift; vertex[2] = point.z;
+            vertex[3] = normal.x; vertex[4] = normal.y; vertex[5] = normal.z;
+        }
+        model.frames.push_back(std::move(posed));
+    }
     model.materials = {{{shell.x,shell.y,shell.z},"iron"},
                        {{metal.x,metal.y,metal.z},"iron"},
                        {{safety.x,safety.y,safety.z},"plain"},
@@ -89,9 +107,10 @@ inline fuhgame::project::ModelMesh deviceModel() {
 
 /// Engine-owned presentation only. The existing bounded Ego HUD viewport
 /// excludes the centre and suppresses itself during modal/end states. The
-/// rigid authored pose is intentionally independent of the pulse state.
-inline fuhgame::hud::HudViewModel deviceViewModel() {
-    return {deviceModelName, 0, .38f, .82f, .43f, 1.65f};
+/// model frame and yaw come from the same authoritative fixed-tick state.
+inline fuhgame::hud::HudViewModel deviceViewModel(const PulseDevice& device) {
+    const auto frame = devicePoseFrame(device);
+    return {deviceModelName, frame, devicePoses[frame].turn, .82f, .43f, 1.65f};
 }
 
 } // namespace nachtsignal
