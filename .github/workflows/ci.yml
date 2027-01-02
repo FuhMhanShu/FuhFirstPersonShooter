@@ -26,7 +26,7 @@ jobs:
       - name: Gepinnte Engine und Spiel bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" bash tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
       - name: Tests
-        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test && ctest --test-dir build --output-on-failure
+        run: cmake --build build --target pulse_device_test station_models_test device_audio_test station_lighting_test mission_test sentry_test sentry_combat_test device_hud_text_test device_reticle_test device_model_test && ctest --test-dir build --output-on-failure
       - name: Record actual mission room and portal graph
         run: sed -n '/Mission topology /,/Signal recovery mission tests passed/p' build/Testing/Temporary/LastTest.log
       - name: Audiofeedback im echten Player aufnehmen
@@ -72,6 +72,18 @@ jobs:
           timeout 240 build/fuh_first_person_shooter . --quality high --language de --pick walk:preview-anchor --size 1280x720 --screenshot station-high.ppm 2>&1 | tee station-high.log
           grep -q "Station lights=3" station-high.log
           python3 tests/check_frame.py station-high.ppm station-high.png 1280 720
+      - name: Ego-Ausrüstung mit identischem Player ohne HUD vergleichen
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          timeout 200 build/fuh_first_person_shooter . --quality standard --language de --no-hud --pick walk:preview-anchor,key:f,wait:15,key:f,wait:15,key:r,wait:60 --size 960x540 --screenshot device-no-hud.ppm 2>&1 | tee device-no-hud.log
+          timeout 240 build/fuh_first_person_shooter . --quality high --language de --no-hud --pick walk:preview-anchor --size 1280x720 --screenshot device-high-no-hud.ppm 2>&1 | tee device-high-no-hud.log
+          python3 -c 'from PIL import Image; Image.open("device-no-hud.ppm").convert("RGB").save("device-no-hud.png"); Image.open("device-high-no-hud.ppm").convert("RGB").save("device-high-no-hud.png")'
+          python3 tests/check_device_model_frame.py smoke.png device-no-hud.png
+          python3 tests/check_device_model_frame.py station-high.png device-high-no-hud.png
       - name: Aktiver Wächter blockiert das Signalterminal
         env:
           FUHGL_BACKEND: surfaceless
@@ -181,6 +193,10 @@ jobs:
             smoke.log
             station-high.png
             station-high.log
+            device-no-hud.png
+            device-no-hud.log
+            device-high-no-hud.png
+            device-high-no-hud.log
             mission-blocked.png
             mission-blocked.log
             mission-calibration.png
