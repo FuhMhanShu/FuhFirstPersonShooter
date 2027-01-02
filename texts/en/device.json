@@ -2,9 +2,9 @@
   "device.name": "KAL-6",
   "device.energy": "ENERGY",
   "device.ready": "Ready",
-  "device.charging": "Charging",
-  "device.recovering": "Recovering",
-  "device.empty": "Energy depleted",
-  "device.sentry-disabled": "Sentry disabled",
-  "device.controls": "Left click / F: Pulse · R: Charge"
+  "device.charging": "Charge",
+  "device.recovering": "Wait",
+  "device.empty": "Empty",
+  "device.sentry-disabled": "Sentry off",
+  "device.controls": "Left click/F R:Charge"
 }

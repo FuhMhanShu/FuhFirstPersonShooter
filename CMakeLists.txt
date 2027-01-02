@@ -45,3 +45,8 @@ add_executable(sentry_combat_test tests/sentry_combat_test.cpp)
 target_compile_features(sentry_combat_test PRIVATE cxx_std_17)
 target_link_libraries(sentry_combat_test PRIVATE FuhGameEngine::fuhgameengine)
 add_test(NAME sentry_combat COMMAND sentry_combat_test)
+
+add_executable(device_hud_text_test tests/device_hud_text_test.cpp)
+target_compile_features(device_hud_text_test PRIVATE cxx_std_17)
+target_link_libraries(device_hud_text_test PRIVATE FuhGameEngine::fuhgameengine)
+add_test(NAME device_hud_text COMMAND device_hud_text_test "${CMAKE_CURRENT_SOURCE_DIR}")

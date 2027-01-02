@@ -9,3 +9,5 @@ Die vorhandene Engine-Komponente `runtime::PointerCommands` aktiviert `pointer.p
 ## Nachweis
 
 `tests/pulse_device_test.cpp` prüft Zustand ohne Engine/GL. Der Player-Smoke sendet zwei Impulse, wartet auf Aufladen und prüft das Ergebnis im nativen Readout. Keine neue Rendering-/Physikmethode oder Fremdassets; reine Spielzustandslogik.
+
+Die kompakte Anzeige verwendet kurze, zweizeilige DE/EN-Steuerhinweise und kurze Zustandsnamen ohne Glyphen außerhalb der Engine-Pixelschrift. `device_hud_text` prüft alle echten Übersetzungen mit `pixelHudFont` und dem kompakten HUD-Layout in 640 × 360, 960 × 540 und 1280 × 720, einschließlich sichtbarer R-Ladeaktion und passender Titel. Die Korrektur beruht auf der tatsächlichen Sichtprüfung der Player-Aufnahmen von #18.

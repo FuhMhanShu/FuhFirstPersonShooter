@@ -2,9 +2,9 @@
   "device.name": "KAL-6",
   "device.energy": "ENERGIE",
   "device.ready": "Bereit",
-  "device.charging": "Lädt auf",
-  "device.recovering": "Regeneriert",
-  "device.empty": "Energie leer",
-  "device.sentry-disabled": "Wächter deaktiviert",
-  "device.controls": "Maus links / F: Impuls · R: Laden"
+  "device.charging": "Lädt",
+  "device.recovering": "Warten",
+  "device.empty": "Leer",
+  "device.sentry-disabled": "Wächter aus",
+  "device.controls": "Linksklick/F R:Laden"
 }
