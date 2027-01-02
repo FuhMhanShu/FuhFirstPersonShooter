@@ -75,7 +75,8 @@ int main(int argc, char** argv) {
     check(layout.topologyHash == 18349514268705425363ULL, "pinned mission topology is unchanged");
     std::map<std::string, unsigned> missionRooms;
     for (const std::string id : {"power-zone", "signal-zone", "sentry-spawn", "calibration-zone",
-                                "verification-zone", "nav-central", "nav-service", "nav-lock", "extract-zone"}) {
+                                "verification-zone", "nav-central", "nav-service", "nav-lock", "extract-zone",
+                                "restart-preview-anchor"}) {
         const auto placement = std::find_if(level.authored.begin(), level.authored.end(),
             [&](const auto& item) { return item.id == id; });
         if (placement == level.authored.end()) { check(false, "mission placement missing"); continue; }
@@ -89,7 +90,9 @@ int main(int argc, char** argv) {
         check(reached.count(room->id), "mission placement is in a connected room");
         std::cout << "Mission placement " << id << " room " << room->id << '\n';
     }
-    if (missionRooms.size() == 9) {
+    if (missionRooms.size() == 10) {
+        check(missionRooms.at("restart-preview-anchor") == layout.entrance,
+              "fresh-run screenshot waypoint remains inside the entrance room");
         const std::vector<std::pair<std::string, unsigned>> route{
             {"power-zone", 0}, {"signal-zone", 1}, {"calibration-zone", 5},
             {"verification-zone", 6}, {"nav-central", 3}, {"nav-service", 4},
@@ -147,7 +150,10 @@ int main(int argc, char** argv) {
 
     logic.build(level.logic); // fresh level, independent of the prior run
     tick = 0;
-    check(logic.value("relay-unlocked") == 0.0 && stage() == 0, "fresh mission resets clearance");
+    check(logic.value("relay-unlocked") == 0.0 && stage() == 0 &&
+          logic.value("suit-integrity") == 4.0 && logic.outcome() == runtime::GameOutcome::Playing &&
+          !logic.timerRunning("relay-time") && !logic.timerRunning("sentry-field"),
+          "fresh mission after victory resets clearance, suit, outcome and clocks");
     enter("power-zone");
     for (int i = 0; i < 241; ++i) logic.tick(++tick, 1.0, {}, requests);
     check(logic.outcome() == runtime::GameOutcome::Lost &&
@@ -204,6 +210,12 @@ int main(int argc, char** argv) {
           logic.outcomeText() == "mission.suitLoss", "suit depletion loses rather than timer expiry");
     check(!logic.timerRunning("relay-time") && !logic.timerRunning("sentry-field"), "loss stops both clocks");
     check(!logic.overflowed(), "alarm rules remain within budget");
+    logic.build(level.logic);
+    tick = 0;
+    logic.tick(++tick, 1.0 / 60.0, {}, requests);
+    check(stage() == 0 && integrity() == 4 && logic.value("relay-unlocked") == 0.0 &&
+          logic.outcome() == runtime::GameOutcome::Playing && !logic.timerRunning("relay-time") &&
+          !logic.timerRunning("sentry-field"), "fresh mission after suit loss");
     if (failures == 0) std::cout << "Signal recovery mission tests passed\n";
     return failures ? 1 : 0;
 }

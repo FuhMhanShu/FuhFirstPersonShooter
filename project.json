@@ -4,7 +4,7 @@
   "name": "NACHTSIGNAL",
   "engineVersion": "0.1.0",
   "audio": "audio.json",
-  "startLevel": "levels/station.json",
+  "startLevel": "levels/signal-recovery.json",
   "modules": [
     "native.nachtsignal"
   ],
@@ -35,7 +35,7 @@
     }
   ],
   "levels": [
-    "levels/signal-recovery.json",
+    "levels/station.json",
     "levels/sentry-lab.json"
   ]
 }

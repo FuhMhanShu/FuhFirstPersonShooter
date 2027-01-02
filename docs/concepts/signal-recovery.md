@@ -25,12 +25,12 @@ Implementierung: `levels/signal-recovery.json` verwendet die bereits
 geprüften Engine-Spiellogik-Regeln, Trigger-Prefabs und den bekannten
 Dungeon-Seed 173 (Eingang 4,5 / 4,5, benachbarter Raum 4,5 / 13,5,
 Portal +Z). Der echte Engine-Raumgraph hat neun Räume und zehn Portale. Der neue Weg nutzt die zusammenhängende Sequenz 0–1–5–6–3–4–7–8; die Testanker entsprechen realen Räumen. Eigene Daten und Texte, keine neue Technik, keine fremden
-Spielassets. Das technische Startlevel bleibt vorerst unverändert.
+Spielassets. Das technische Stations-Testlevel bleibt separat (`--level station`); seit FPS-09D ist die Signalbergung regulärer Einstieg.
 
 ## Reproduzieren
 
 ```sh
-./build/fuh_first_person_shooter . --level signal-recovery
+./build/fuh_first_person_shooter .
 ```
 
 Der CPU-Test `signal_recovery_mission` lädt exakt dieses Level über die
@@ -63,8 +63,7 @@ NPC-Sichtstrahl oder physikalischer Gegnerangriff. Direkte Angriffe folgen separ
 CI: echte Verlustaufnahme via
 `--pick walk:power-zone,walk:signal-zone,wait:550`. Der CPU-Test prüft
 Warnintervall, Rückzug, Wiedereintritt, Abschaltung, Gewinn, Verlust und
-frischen Zustand. Den tatsächlichen R-Neustart nach Spielende bearbeitet
-[Engine #328](https://github.com/FuhMhanShu/FuhGameEngine/issues/328) getrennt.
+frischen Zustand. Die Engine-Neustartkorrektur aus [#329](https://github.com/FuhMhanShu/FuhGameEngine/pull/329) wird in FPS-09D übernommen.
 
 ## FPS-09C: Bergungsroute
 
@@ -80,6 +79,22 @@ Der CPU-Test protokolliert den vom Player tatsächlich erzeugten Raumgraphen
 die realen Platzierungen, alle Übergänge, Überspringen und Wiederholung.
 CI zeigt zusätzlich Kalibrier- und Prüfstation im Spiel. Die Sichtprüfung der ersten Route führte zur kürzeren Rohsignal-Meldung und einer stärkeren, weiter in den Raum reichenden Schleusenbeleuchtung, damit Zielanzeige und räumliche Orientierung besser lesbar bleiben. Die Zeitgrenze ist
 eine vorläufige Spielbalance und kein Nachweis einer 15–30-Minuten-Spielzeit.
+
+## FPS-09D: echter Missionsneustart
+
+Die reguläre Startkarte ist jetzt Signalbergung, anstatt beim regulären
+Start das technische Stationslevel zu öffnen. Die vorhandene
+Engine-Neustart-Policy beginnt nach Sieg oder Niederlage eine frische
+Kampagne auf der Manifest-Startkarte; R während der Mission bleibt
+unverändert der Ladebefehl. Keine zusätzliche Spielzustandsmaschine.
+Das unsichtbare `restart-preview-anchor` liegt im Eingangsraum hinter dem
+Startpunkt, außerhalb der Zielzone. Es dient ausschließlich identischen
+Player-Aufnahmen nach frischem Start bzw. R nach Sieg/Verlust. Die
+CI verlangt den tatsächlichen Endzustand, genau einen Host-Restart,
+vollen Energie-/NPC-Zustand, aktiven Spielzustand und pixelidentische
+vollständige Frischstart-Bilder inklusive 4/4 Schutzanzug und 0/5 Ziele.
+Die CPU-Regression prüft zusätzlich die Regelvariablen und abgeschalteten
+Timer nach neuem Spiel. Siehe [ADR-007](../adr/007-engine-pin-fresh-run.md).
 
 ## Offen
 
