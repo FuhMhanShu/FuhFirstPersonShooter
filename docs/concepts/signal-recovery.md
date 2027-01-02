@@ -40,9 +40,33 @@ die vorhandene Blickabfrage und die Primäraktion:
 fordert drei bestätigte Treffer, Entfernung des NPCs und `outcome won`.
 Beide Durchläufe erzeugen echte Player-Aufnahmen.
 
+## FPS-05A: aktives Alarmfeld und Schutzanzug
+
+Solange der Wächter aktiv ist, speist er ein räumlich begrenztes Alarmfeld
+im Signalterminalbereich. Eintritt nach der Stromaktivierung warnt und
+startet einen 2-Sekunden-Takt; vier Schutzpunkte reichen für vier Impulse.
+Wer zurückweicht, unterbricht das Feld. Erneuter Eintritt beginnt ein neues
+Warnintervall; doppelter Eintritt ohne Austritt setzt es nicht zurück.
+Die bestätigte Wächterabschaltung stoppt das Feld dauerhaft, der Scan bleibt
+wie zuvor freigeschaltet. Bei Schutzpunkt 0 gehen beide Timer aus und das
+Spiel meldet den Verlust. Die ursprüngliche Zeitlimit-Niederlage bleibt.
+
+Die Spielregel ist die einzige Wahrheit für die Schutzanzeige: `HudStock`
+liest `suit-integrity` über `resolveHud`; kein duplizierter Schadenszustand.
+Nur Mission 01 nutzt das Feld, die getrennten Testlevel bleiben unverändert.
+Eigene Regel-/HUD-Daten, bestehende Zonen-/Timer-/Variablenereignisse.
+Das ist ein ortsgebundener fiktiver Wächtereffekt, kein behaupteter
+NPC-Sichtstrahl oder physikalischer Gegnerangriff. Direkte Angriffe folgen separat.
+
+CI: echte Verlustaufnahme via
+`--pick walk:power-zone,walk:signal-zone,wait:550`. Der CPU-Test prüft
+Warnintervall, Rückzug, Wiedereintritt, Abschaltung, Gewinn, Verlust und
+frischen Zustand. Den tatsächlichen R-Neustart nach Spielende bearbeitet
+[Engine #328](https://github.com/FuhMhanShu/FuhGameEngine/issues/328) getrennt.
+
 ## Offen
 
-Zielmarkierungen, sichtbare VFX-Inszenierung, Gegnerangriff und Spielerschaden,
+Sichtbare VFX-Inszenierung, direkte NPC-Angriffe und Schadensreaktionen,
 längere unabhängige Missionsräume,
 Tutorial, Speichern und Laden, physische Eingabe- und Grafikabnahme.
 Die kommerzielle Rechteprüfung der auszuliefernden Version bleibt offen.

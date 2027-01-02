@@ -104,8 +104,12 @@ class ProjectTests(unittest.TestCase):
         for placement in placements.values():
             self.assertIn(placement["prefabAsset"], assets)
         for rule in level["logic"]["rules"]:
-            if rule["when"]["event"] in {"zone_enter", "zone_stay"}:
+            if rule["when"]["event"] in {"zone_enter", "zone_stay", "zone_exit"}:
                 self.assertEqual(placements[rule["when"]["source"]]["prefabAsset"], "mission-zone")
+        suit = next(var for var in level["logic"]["variables"] if var["id"] == "suit-integrity")
+        self.assertEqual((suit["initial"], suit["min"], suit["max"]), (4, 0, 4))
+        alarm = next(timer for timer in level["logic"]["timers"] if timer["id"] == "sentry-field")
+        self.assertEqual((alarm["seconds"], alarm["autostart"], alarm["repeat"]), (2, False, True))
         messages = {action["text"] for rule in level["logic"]["rules"]
                     for action in rule["then"] if "text" in action}
         messages.update(variable["label"] for variable in level["logic"]["variables"])

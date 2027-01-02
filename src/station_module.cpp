@@ -113,6 +113,11 @@ fuhgame::project::NativeModule stationModule() {
         display.accent = {.28f, .82f, .90f};
         display.style.compact = true;
         display.reticle = deviceReticle();
+        // The level rule owns suit integrity; resolveHud reads that variable
+        // directly, never a second prediction in the native module.
+        if (currentLevelIs(registry, signalRecoveryId))
+            display.stocks.push_back({"suit-integrity", 4.0, {{0.0, "suit-shield"}},
+                "/4 " + runtime::text("mission.suit")});
         display.style.panel = {.025f, .05f, .07f, .9f};
         display.style.highlight = {.19f, .72f, .78f, 1.f};
         display.meters.push_back({"cell", runtime::text("device.energy"),
@@ -129,7 +134,12 @@ fuhgame::project::NativeModule stationModule() {
             .polygon({{.24f,.20f},{.76f,.20f},{.76f,.82f},{.24f,.82f}}, {.28f,.47f,.52f},.05f)
             .polygon({{.36f,.28f},{.64f,.28f},{.64f,.73f},{.36f,.73f}}, {.24f,.84f,.85f},.02f)
             .stroke({.5f,.07f},{.5f,.2f},.08f,{.6f,.7f,.72f}).picture("cell"),
-            deviceReticlePicture()};
+            deviceReticlePicture(),
+            hud::HudPainter()
+                .polygon({{.18f,.18f},{.50f,.08f},{.82f,.18f},{.78f,.62f},{.50f,.88f},{.22f,.62f}},
+                         {.21f,.54f,.56f},.035f)
+                .polygon({{.32f,.29f},{.68f,.29f},{.68f,.47f},{.50f,.68f},{.32f,.47f}},
+                         {.68f,.93f,.86f},.015f).picture("suit-shield")};
     };
     return module;
 }
