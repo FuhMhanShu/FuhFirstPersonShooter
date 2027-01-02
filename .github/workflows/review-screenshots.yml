@@ -1,0 +1,37 @@
+name: Review existing Player screenshots
+on:
+  pull_request:
+    paths:
+      - .github/workflows/review-screenshots.yml
+      - tools/review_artifact_screenshots.py
+      - tools/test_review_artifact_screenshots.py
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: JSON list of artifact, run, exact head and screenshot basenames
+        required: true
+        type: string
+
+# Read the existing artifacts, never write repository state or rerun their builds.
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install existing image test dependency
+        run: sudo apt-get update && sudo apt-get install -y python3-pil
+      - name: Review protocol unit tests
+        run: python3 tools/test_review_artifact_screenshots.py
+      - name: View existing successful artifacts
+        if: github.event_name == 'workflow_dispatch' || github.head_ref == 'ci/review-artifact-screenshots'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_REQUESTS: ${{ inputs.requests || '[{"artifact":18454575382,"run":53268754508,"head":"fe6bf3d353aca07400ad424eabb1f2774ab7f7fe","images":["smoke.png","station-high.png","sentry.png","sentry-disabled.png","mission-clear.png"]},{"artifact":18454598335,"run":53271565911,"head":"50313cbe541cbedee652023b03981eab9bb06db6","images":["mission-blocked.png","mission-clear.png"]}]' }}
+        run: python3 tools/review_artifact_screenshots.py
