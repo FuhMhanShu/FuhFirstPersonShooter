@@ -7,6 +7,7 @@
 #include "sentry_combat.hpp"
 
 #include "device_feedback.hpp"
+#include "device_reticle.hpp"
 
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/game_sounds.hpp>
@@ -111,6 +112,7 @@ fuhgame::project::NativeModule stationModule() {
         hud::GameHud display;
         display.accent = {.28f, .82f, .90f};
         display.style.compact = true;
+        display.reticle = deviceReticle();
         display.style.panel = {.025f, .05f, .07f, .9f};
         display.style.highlight = {.19f, .72f, .78f, 1.f};
         display.meters.push_back({"cell", runtime::text("device.energy"),
@@ -126,7 +128,8 @@ fuhgame::project::NativeModule stationModule() {
         return std::vector<hud::HudPicture>{hud::HudPainter()
             .polygon({{.24f,.20f},{.76f,.20f},{.76f,.82f},{.24f,.82f}}, {.28f,.47f,.52f},.05f)
             .polygon({{.36f,.28f},{.64f,.28f},{.64f,.73f},{.36f,.73f}}, {.24f,.84f,.85f},.02f)
-            .stroke({.5f,.07f},{.5f,.2f},.08f,{.6f,.7f,.72f}).picture("cell")};
+            .stroke({.5f,.07f},{.5f,.2f},.08f,{.6f,.7f,.72f}).picture("cell"),
+            deviceReticlePicture()};
     };
     return module;
 }
