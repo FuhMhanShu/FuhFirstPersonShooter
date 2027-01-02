@@ -8,6 +8,7 @@
 
 #include "device_feedback.hpp"
 #include "device_reticle.hpp"
+#include "device_model.hpp"
 
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/game_sounds.hpp>
@@ -74,7 +75,10 @@ fuhgame::project::NativeModule stationModule() {
     using namespace fuhgame;
     project::NativeModule module;
     module.id = "native.nachtsignal";
-    module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry(), stationSentryShutdown(), stationPortalHeader()}; };
+    module.models = [] {
+        return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry(),
+            stationSentryShutdown(), stationPortalHeader(), deviceModel()};
+    };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
          entity::ComponentAccess::write<runtime::PointerCommands>(),
@@ -113,6 +117,7 @@ fuhgame::project::NativeModule stationModule() {
         display.accent = {.28f, .82f, .90f};
         display.style.compact = true;
         display.reticle = deviceReticle();
+        display.viewModel = deviceViewModel();
         // The level rule owns suit integrity; resolveHud reads that variable
         // directly, never a second prediction in the native module.
         if (currentLevelIs(registry, signalRecoveryId)) {
