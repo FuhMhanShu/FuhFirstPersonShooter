@@ -107,6 +107,8 @@ fuhgame::project::NativeModule stationModule() {
         registry.each<runtime::Lamp>([&](entity::Entity, const runtime::Lamp&) { ++lights; });
         return std::vector<std::string>{"Pulse energy=" + std::to_string(device.energy()) +
             " emitted=" + std::to_string(device.emitted()) + " charging=" + std::to_string(device.chargeRemaining() > 0),
+            "Device pose frame=" + std::to_string(devicePoseFrame(device)) +
+            " recovery=" + std::to_string(device.recoveryRemaining()) + " charge=" + std::to_string(device.chargeRemaining()),
             "Station lights=" + std::to_string(lights),
             "Sentry requests=" + std::to_string(sentry.requests) + " health=" +
             std::to_string(static_cast<int>(sentry.health)) + " disabled=" + std::to_string(sentry.disabled)};
@@ -117,7 +119,7 @@ fuhgame::project::NativeModule stationModule() {
         display.accent = {.28f, .82f, .90f};
         display.style.compact = true;
         display.reticle = deviceReticle();
-        display.viewModel = deviceViewModel();
+        display.viewModel = deviceViewModel(device);
         // The level rule owns suit integrity; resolveHud reads that variable
         // directly, never a second prediction in the native module.
         if (currentLevelIs(registry, signalRecoveryId)) {

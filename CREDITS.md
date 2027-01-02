@@ -23,3 +23,5 @@
 - FPS-03C.1: [ADR-006](docs/adr/006-engine-pin-view-model.md), vorhandene optionale FigureView-Schnittstelle; Grafik-/Core-/Bullet-Pins sowie Engine-Lizenz-/Inventarblobs unverändert. Keine neuen Spielassets oder aktivierten Renderingverfahren.
 
 - FPS-03C: eigenes industrielles KAL-6-Instrument und zwei modellierte Schutzhandschuhe. Geometrie aus der vorhandenen `shapes::boxData`-API und denselben CPU-Mesh-/Materialregeln wie Stationsmodelle; die vorhandene FigureView-/HudViewModel-Schnittstelle rendert das Modell. Keine fremden Assets, kein neuer Renderer, keine neue technische Methode und keine Änderung der Pins.
+
+- FPS-04A: eigene starre KAL-6-Posen aus dem vorhandenen Modell #32, unveränderte Standard-Rotation und FigureView-Frameauswahl des Pins. Keine fremden Assets, Bibliotheken, Pins oder neuen technischen Verfahren; [Nachweis](docs/concepts/device-poses.md). Keine kommerzielle Freigabe.

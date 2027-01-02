@@ -9,9 +9,9 @@ int main() {
     using namespace nachtsignal;
     const auto first = deviceModel();
     const auto second = deviceModel();
-    const auto shown = deviceViewModel();
+    const auto shown = deviceViewModel(PulseDevice{});
     if (first.name != shown.model || first.name != second.name ||
-        first.frames.size() != 1 || second.frames.size() != 1 ||
+        first.frames.size() != devicePoses.size() || second.frames.size() != devicePoses.size() ||
         first.solid != fuhgame::project::ModelSolid::No || !first.surface.vertices.empty() ||
         shown.frame != 0 || shown.height <= 0.f || shown.height > .45f) return 1;
     const auto& mesh = first.frames.front();
@@ -47,6 +47,40 @@ int main() {
         minY > 0.f || minY < -.15f || maxY < .55f || maxY > .75f ||
         minZ < -.35f || maxZ > .55f || maxZ < .4f ||
         signalVertices < 96 || safetyVertices < 48 || leftGlove < 96 || rightGlove < 96) return 1;
+    // Every authored pose shares exactly the same topology and vertex
+    // colours. Rigid transforms preserve normalized normals and bounded
+    // geometry; duplicate/corrupt poses cannot silently pass.
+    for (std::size_t frame = 1; frame < first.frames.size(); ++frame) {
+        const auto& posed = first.frames[frame];
+        if (posed.vertices.size() != mesh.vertices.size() || posed.indices != mesh.indices ||
+            posed.vertices != second.frames[frame].vertices || posed.vertices == mesh.vertices ||
+            posed.vertices == first.frames[frame-1].vertices) return 1;
+        for (std::size_t i = 0; i < posed.vertices.size(); i += mesh.kFloatsPerVertex) {
+            const auto* v = posed.vertices.data() + i;
+            const auto* original = mesh.vertices.data() + i;
+            for (int j = 0; j < mesh.kFloatsPerVertex; ++j) {
+                if (!std::isfinite(v[j]) || (j >= 6 && v[j] != original[j])) return 1;
+            }
+            const float lengthSquared = v[3]*v[3] + v[4]*v[4] + v[5]*v[5];
+            if (std::abs(lengthSquared - 1.f) > .001f ||
+                std::abs(v[0]) > .75f || v[1] < -.25f || v[1] > .85f || v[2] != original[2]) return 1;
+        }
+    }
+    PulseDevice device;
+    const auto viewportUnchanged = [&](const fuhgame::hud::HudViewModel& view) {
+        return view.model == shown.model && view.frame < first.frames.size() &&
+            view.height == shown.height && view.aspect == shown.aspect && view.tall == shown.tall &&
+            view.turn == devicePoses[view.frame].turn;
+    };
+    if (device.pulse() != PulseDevice::PulseResult::Emitted) return 1;
+    const auto recovery = deviceViewModel(device);
+    if (!viewportUnchanged(recovery) || recovery.frame != recoveryFirstPose) return 1;
+    device.advance(PulseDevice::recoveryTicks);
+    if (device.beginCharge() != PulseDevice::ChargeResult::Started) return 1;
+    const auto charge = deviceViewModel(device);
+    if (!viewportUnchanged(charge) || charge.frame != chargeFirstPose) return 1;
+    device.advance(PulseDevice::chargeTicks);
+    if (!viewportUnchanged(deviceViewModel(device)) || deviceViewModel(device).frame != readyPose) return 1;
     std::cout << first.name << ": " << mesh.vertexCount() << " vertices, "
               << mesh.indices.size() / 3 << " triangles; paired gloves, bounds, normals, colour and determinism passed\n";
     return 0;

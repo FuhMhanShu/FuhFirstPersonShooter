@@ -8,7 +8,7 @@ Ziel: eigenständiger atmosphärischer Einzelspieler-Shooter als grafisch hochwe
 | FPS-01 | Ego-Steuerung | flüssige Bewegung, Kollision, Sprint/Ducken, Input-Tests |
 | FPS-02 | Fiktive Waffen und Treffer ([02A: Impulsgerät-Zustand und HUD](concepts/pulse-device.md), [02A.2 Audiofeedback](concepts/device-audio.md), 02B Treffer, [02C Primäraktion](adr/004-engine-pin-primary.md)) | deterministisches Spielzustandsmodell, Treffer/Fehlschlag, Nachladen, Tests |
 | FPS-03 | Ego-Ansicht und HUD ([03B: KAL-6-Fadenkreuz](concepts/device-reticle.md), [03C: Ego-Ausrüstung](concepts/device-view-model.md)) | sichtbare Hände/Ausrüstung, Fadenkreuz, HUD, reproduzierbarer Screenshot |
-| FPS-04 | Animation | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
+| FPS-04 | Animation ([04A: Impuls- und Ladeposen](concepts/device-poses.md)) | nachvollziehbare Übergänge, Marker und visuelle Abnahme, vorhandene APIs zuerst |
 | FPS-05 | Gegner ([05A: Wächter-Alarmfeld und Schutzanzug](concepts/signal-recovery.md#fps-05a-aktives-alarmfeld-und-schutzanzug)) | Navigation, Zustände, fiktive Angriffe, Gewinn/Verlust per automatisiertem Playthrough |
 | FPS-06 | Trefferreaktion/Physik ([06A: sichtbare Abschaltung](concepts/sentry-combat.md#fps-06a-sichtbare-abschaltung)) | wiederverwendbare Schnittstellen, reproduzierbarer Test |
 | FPS-07 | Visuelles Level und Audio ([07A/B/C: Terminal, Paneele, Portalrahmen und Beleuchtung](concepts/station-design.md)) | konsistente Materialien, Licht, Nebel, Klänge, Mission und Screenshot-Serie |
@@ -29,4 +29,6 @@ FPS-09C: Bergungsroute mit zwei neuen Stationen, persistentem 0–5-Fortschritt 
 
 FPS-03C.1: separat geprüfter Engine-Pin für vorhandenes optionales `HudViewModel` ([ADR-006](adr/006-engine-pin-view-model.md)); PR #31 gemerged; vollständige Spiel-CI und visuelle Regression bestanden (alle zehn Aufnahmen pixelidentisch zu #29). Eigene sichtbare Ausrüstung und Handschuhe folgen in #24.
 
-FPS-03C: eigenes KAL-6-Modell mit zwei Handschuhen über `HudViewModel`, keine Änderung an Spielphysik oder Trefferpfad; CPU-Geometrietest und Standard/High-Player-Vergleich mit/ohne HUD. Sichtabnahme ausstehend, bewegte Posen folgen in FPS-04.
+FPS-03C: eigenes KAL-6-Modell mit zwei Handschuhen über `HudViewModel`, keine Änderung an Spielphysik oder Trefferpfad; CPU-Geometrietest und Standard/High-Player-Vergleich mit/ohne HUD. PR #32 gemerged; vollständige CI und Sichtabnahme bestanden. Bewegte Posen folgen in FPS-04.
+
+FPS-04A: 12 diskrete KAL-6-Modellposen (bereit, vier Impuls-/Rückkehrphasen, sechs Ladephasen, leer), direkte Auswahl aus den vorhandenen 60-Hz-Spielzuständen. Keine Skelettanimation oder Änderung des Treffer-/Kamerapfads; CPU- und echte Player-Regressionen, Sichtabnahme ausstehend. 
