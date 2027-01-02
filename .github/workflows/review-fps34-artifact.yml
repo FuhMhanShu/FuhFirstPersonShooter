@@ -1,0 +1,25 @@
+name: One-time FPS-04A screenshot review
+on:
+  push:
+    branches:
+      - ci/review-fps34-artifact
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install existing image test dependency
+        run: sudo apt-get update && sudo apt-get install -y python3-pil
+      - name: Review protocol unit tests
+        run: python3 tools/test_review_artifact_screenshots.py
+      - name: View existing successful artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_REQUESTS: '[{"artifact":18473019557,"run":53316238420,"head":"e18d4932e3fb75c6b3b0121e6b584f8690393b17","images":["smoke.png","device-pulse.png","device-charge.png","device-return.png","station-high.png"]}]'
+        run: python3 tools/review_artifact_screenshots.py
