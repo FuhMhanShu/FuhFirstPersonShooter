@@ -104,7 +104,7 @@ class ProjectTests(unittest.TestCase):
         for placement in placements.values():
             self.assertIn(placement["prefabAsset"], assets)
         for rule in level["logic"]["rules"]:
-            if rule["when"]["event"] == "zone_enter":
+            if rule["when"]["event"] in {"zone_enter", "zone_stay"}:
                 self.assertEqual(placements[rule["when"]["source"]]["prefabAsset"], "mission-zone")
         messages = {action["text"] for rule in level["logic"]["rules"]
                     for action in rule["then"] if "text" in action}
@@ -128,7 +128,12 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(agent["fields"]["behavior"], "guard")
         self.assertEqual(agent["fields"]["radius"], .58)
         self.assertEqual(agent["fields"]["height"], 1.82)
-        self.assertNotIn("sentry-spawn", {item["id"] for item in load("levels/signal-recovery.json")["authored"]})
+        mission = load("levels/signal-recovery.json")
+        mission_placements = {item["id"]: item for item in mission["authored"]}
+        self.assertEqual(mission_placements["sentry-spawn"]["prefabAsset"], "marker")
+        self.assertNotIn("sentry-spawn", {item["id"] for item in load("levels/station.json")["authored"]})
+        clearance = next(var for var in mission["logic"]["variables"] if var["id"] == "relay-unlocked")
+        self.assertEqual((clearance["initial"], clearance["min"], clearance["max"]), (0, 0, 1))
 
     def test_pin(self):
         self.assertRegex((ROOT / "engine.commit").read_text().strip(), r"^[0-9a-f]{40}$")

@@ -24,7 +24,10 @@ int main(int argc, char** argv) {
     runtime::LogicRequests requests;
     std::uint64_t tick = 0;
     const auto enter = [&](const char* zone) {
-        logic.tick(++tick, 1.0 / 60.0, {{zone, true, false}}, requests);
+        runtime::LogicInput input;
+        input.zones.push_back({zone, true, false});
+        input.inside.push_back(zone);
+        logic.step(++tick, 1.0 / 60.0, input, requests);
     };
     const auto stage = [&] { return logic.value("mission-stage").value_or(-1); };
     int failures = 0;
@@ -44,7 +47,15 @@ int main(int argc, char** argv) {
     enter("extract-zone");
     check(stage() == 1 && logic.outcome() == runtime::GameOutcome::Playing, "no early extraction");
     enter("signal-zone");
-    check(stage() == 2, "signal captured");
+    check(stage() == 1 && logic.value("relay-unlocked") == 0.0, "active sentry blocks signal");
+    enter("extract-zone");
+    check(stage() == 1 && logic.outcome() == runtime::GameOutcome::Playing, "locked signal blocks extraction");
+    enter("signal-zone");
+    check(logic.addLater("relay-unlocked", 1.0), "host delta targets the authored variable");
+    runtime::LogicInput staying;
+    staying.inside.push_back("signal-zone");
+    logic.step(++tick, 1.0 / 60.0, staying, requests);
+    check(stage() == 2, "signal captured while staying in zone after confirmed defeat");
     enter("signal-zone");
     enter("extract-zone");
     check(stage() == 3 && logic.outcome() == runtime::GameOutcome::Won &&
@@ -53,6 +64,7 @@ int main(int argc, char** argv) {
 
     logic.build(level.logic); // fresh level, independent of the prior run
     tick = 0;
+    check(logic.value("relay-unlocked") == 0.0 && stage() == 0, "fresh mission resets clearance");
     enter("power-zone");
     for (int i = 0; i < 121; ++i) logic.tick(++tick, 1.0, {}, requests);
     check(logic.outcome() == runtime::GameOutcome::Lost &&

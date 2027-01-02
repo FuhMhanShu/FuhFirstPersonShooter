@@ -39,3 +39,5 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FPS-07C: Portalaufsatz-Mesh und unabhängige Lichtpläne für Station, Signalbergung und Wächterlabor. Echte Standard-/High-Aufnahmen plus Mission-/Treffer-Smoke sichern die Integration.
 
 - FPS-02C (02.01.2027): [ADR-004](adr/004-engine-pin-primary.md). Die neue Engine-Primäraktion nutzt dieselbe Zustandsmaschine wie F; die CI kombiniert beide Eingaben im Wächterlabor. Physischer Mausfang bleibt eine Hardwareabnahme.
+
+- FPS-09B (02.01.2027): [Signalbergung mit Wächter](concepts/signal-recovery.md). Vorprüfung: Engine main `0fc4f170990e137682b889d6464b546ebcbcf41f`, Graphics main `3582e34931be942a9a5654fa630e921840695650`, Core main `a7428f9b7cf1cc8dcf412f45c2d5363f4de193c7`. Der separat geprüfte #18-Pin `7969520d3776308eb6061986e6a69cf9208c4154` enthält bereits alle benötigten APIs (VariableRequest, EyeAim, zone_stay); keine Grafik-/Core-/Bullet-Übernahme. CI prüft die tatsächliche Blockade und den Missionsabschluss. Die lokale Entwicklungsumgebung war bei Implementierung nicht verfügbar; vollständige Tests und Player-Renderings laufen in CI, visuelle Abnahme separat.

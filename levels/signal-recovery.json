@@ -376,6 +376,28 @@
           1
         ]
       }
+    },
+    {
+      "id": "sentry-spawn",
+      "prefabAsset": "marker",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.5,
+          0,
+          15.65
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,
@@ -406,6 +428,14 @@
         "max": 3,
         "hud": true,
         "label": "mission.progress"
+      },
+      {
+        "id": "relay-unlocked",
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "hud": false,
+        "label": "mission.guard"
       }
     ],
     "timers": [
@@ -461,7 +491,7 @@
         ]
       },
       {
-        "id": "signal-found",
+        "id": "signal-blocked",
         "when": {
           "event": "zone_enter",
           "source": "signal-zone"
@@ -469,6 +499,36 @@
         "if": [
           {
             "variable": "mission-stage",
+            "compare": "==",
+            "value": 1
+          },
+          {
+            "variable": "relay-unlocked",
+            "compare": "==",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "message",
+            "text": "mission.blocked"
+          }
+        ]
+      },
+      {
+        "id": "signal-found",
+        "when": {
+          "event": "zone_stay",
+          "source": "signal-zone"
+        },
+        "if": [
+          {
+            "variable": "mission-stage",
+            "compare": "==",
+            "value": 1
+          },
+          {
+            "variable": "relay-unlocked",
             "compare": "==",
             "value": 1
           }

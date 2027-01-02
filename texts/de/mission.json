@@ -1,9 +1,11 @@
 {
   "mission.progress": "Signalphase",
   "mission.time": "Zeitfenster",
-  "mission.briefing": "NACHTSIGNAL: Gehe zum ersten Terminal. Der Nahbereich startet den Scan.",
-  "mission.power": "Energie online. Folge dem Gang zum Signalterminal.",
+  "mission.briefing": "NACHTSIGNAL: Gehe zum ersten Terminal. Der Nahbereich startet den Scan. Deaktiviere den Wächter am Signalterminal.",
+  "mission.power": "Energie online. Folge dem Gang. Deaktiviere den Wächter mit dem KAL-6.",
   "mission.signal": "Signal gesichert. Kehre zur Eingangsschleuse zurück!",
   "mission.win": "NACHTSIGNAL gesichert. Mission abgeschlossen.",
-  "mission.loss": "Signal verloren. Zeitfenster abgelaufen."
+  "mission.loss": "Signal verloren. Zeitfenster abgelaufen.",
+  "mission.guard": "Wächterfreigabe",
+  "mission.blocked": "Signalterminal gesperrt: Wächter aktiv. Ziele auf den Sensorwächter, Linksklick oder F."
 }

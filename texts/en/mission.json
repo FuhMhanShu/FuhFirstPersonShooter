@@ -1,9 +1,11 @@
 {
   "mission.progress": "Signal stage",
   "mission.time": "Time window",
-  "mission.briefing": "NACHTSIGNAL: Approach the first terminal to start the proximity scan.",
-  "mission.power": "Power online. Follow the corridor to the signal terminal.",
+  "mission.briefing": "NACHTSIGNAL: Approach the first terminal to start the scan. Disable the sentry at the relay.",
+  "mission.power": "Power online. Follow the corridor. Disable the sentry with the KAL-6.",
   "mission.signal": "Signal secured. Return to the entrance airlock!",
   "mission.win": "NACHTSIGNAL secured. Mission complete.",
-  "mission.loss": "Signal lost. Time window expired."
+  "mission.loss": "Signal lost. Time window expired.",
+  "mission.guard": "Sentry clearance",
+  "mission.blocked": "Relay locked: sentry active. Aim at the sentry, left-click or F."
 }
