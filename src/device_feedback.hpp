@@ -2,6 +2,8 @@
 
 #include "pulse_device.hpp"
 
+#include <string_view>
+
 namespace nachtsignal {
 
 /// Game-owned feedback events, independent of sound playback or rendering.
@@ -28,6 +30,13 @@ inline DeviceCue requestPulse(PulseDevice& device) noexcept {
 
 inline DeviceCue requestCharge(PulseDevice& device) noexcept {
     return device.beginCharge() == PulseDevice::ChargeResult::Started ? DeviceCue::Charge : DeviceCue::None;
+}
+
+/// Both first-person primary actions use the same resource/cooldown path.
+inline DeviceCue requestDeviceCommand(PulseDevice& device, std::string_view command) noexcept {
+    if (command == "pointer.primary" || command == "key.f") return requestPulse(device);
+    if (command == "key.r") return requestCharge(device);
+    return DeviceCue::None;
 }
 
 /// Emit ready only at the actual charging boundary, never on an idle tick.

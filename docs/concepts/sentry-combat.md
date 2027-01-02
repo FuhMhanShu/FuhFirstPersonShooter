@@ -12,8 +12,7 @@ Die rein fiktiven Werte sind drei Energiepunkte für den Wächter, ein Punkt
 pro Impuls und zwölf Meter Reichweite im Testlevel. Der Host besitzt den
 Akteur und ändert seine Lebenspunkte. Das Modul erhält `Hurt` und
 `Defeated` und zählt bestätigte Deaktivierung; es schätzt sie nicht aus
-Schusszählung. Der Befehl bleibt vorübergehend F, Linksklick folgt nach
-Engine-Integration. Kein Gegnerangriff oder Spieler-Schaden, keine
+Schusszählung. Linksklick bei eingefangener Maus und alternativ F nutzen über FPS-02C dieselbe Gerätezustandsmaschine. Kein Gegnerangriff oder Spieler-Schaden, keine
 neue Grafik- oder Physikmethode.
 
 `sentry_combat` prüft die akzeptierten und abgelehnten Fälle,
