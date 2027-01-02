@@ -63,6 +63,7 @@ inline void consumeSentryFeedback(fuhgame::entity::Registry& registry) {
     entity::Entity owner{};
     if (!registry.each<SentryCombat>([&](entity::Entity handle, const SentryCombat&) { owner = handle; })) return;
     std::vector<entity::Entity> consumed;
+    bool requestRemoval = false;
     auto* state = registry.get<SentryCombat>(owner);
     registry.each<runtime::Hurt>([&](entity::Entity handle, const runtime::Hurt& event) {
         if (event.id != sentryId) return;
@@ -72,11 +73,16 @@ inline void consumeSentryFeedback(fuhgame::entity::Registry& registry) {
     });
     registry.each<runtime::Defeated>([&](entity::Entity handle, const runtime::Defeated& event) {
         if (event.id != sentryId) return;
+        if (!state->disabled) requestRemoval = true;
         state->disabled = true;
         state->health = 0.f;
         consumed.push_back(handle);
     });
     for (const auto handle : consumed) registry.destroy(handle);
+    // Defeated stops the actor; explicit removal lets the host play its
+    // authored shutdown clip. Only the first confirmation can request it.
+    if (requestRemoval)
+        registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{sentryId});
 }
 
 /// Dispatch at most one strike per accepted pulse. The Engine owns health,

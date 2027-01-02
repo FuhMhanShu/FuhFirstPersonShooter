@@ -20,3 +20,18 @@ neue Grafik- oder Physikmethode.
 ECS-Anforderung, keine doppelten Impulse, bestätigten Zustand und
 Fremdereignisse. Der reale Player-Script-Smoke deaktiviert genau einen
 Wächter mit drei Impulsen und schreibt eine zweite Screenshot-Datei.
+
+## FPS-06A: sichtbare Abschaltung
+
+Nur die erste bestätigte `Defeated`-Meldung erzeugt einen `DespawnRequest`.
+Der Host entfernt den Akteur und spielt das vorhandene `deathModel`-Modell
+`station-sentry-shutdown` einmal ab. Zehn eigene, starre Mesh-Posen lassen
+Sensoren erlöschen und das Gehäuse nach hinten auf den Boden kippen.
+Die bestehende Frame-Animation der Engine bleibt unverändert. Das HUD
+meldet die Abschaltung; weitere Ereignisse erzeugen keine zweite Entfernung.
+
+CPU-Tests prüfen gleiche Topologie, endliche Normalen, Bodenhöhe,
+keine leuchtenden Sensoren und genau einen Despawn trotz wiederholter
+Bestätigung. CI wartet auf die letzte Pose, prüft 0 aktive NPCs und den
+Unterschied der tatsächlichen Sensorpixel im Vorher/Nachher-Bild.
+Die visuelle Abnahme erfolgt separat. Noch kein Gegnerangriff oder Spielerschaden.

@@ -57,10 +57,24 @@ int main() {
     });
     if (remaining != 1) return 12;
     registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{sentryId, {}});
+    registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{sentryId, {}});
+    registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{"other", {}});
     consumeSentryFeedback(registry);
     emitSentryStrike(registry, DeviceCue::Pulse);
     if (!displayedSentry(registry).disabled || displayedSentry(registry).health != 0.f ||
         displayedSentry(registry).requests != 1) return 13;
+    std::vector<runtime::SpawnRequest> spawns;
+    std::vector<runtime::DespawnRequest> despawns;
+    std::vector<runtime::VariableRequest> variables;
+    runtime::takeSpawnRequests(registry, spawns, despawns, variables);
+    if (despawns.size() != 1 || despawns.front().id != sentryId) return 14;
+    registry.emplace<runtime::Defeated>(registry.create(), runtime::Defeated{sentryId, {}});
+    consumeSentryFeedback(registry);
+    runtime::takeSpawnRequests(registry, spawns, despawns, variables);
+    if (!despawns.empty()) return 15;
+    unsigned otherDefeats = 0;
+    registry.each<runtime::Defeated>([&](entity::Entity, const runtime::Defeated& event) { if (event.id == "other") ++otherDefeats; });
+    if (otherDefeats != 1) return 16;
     std::cout << "Sentry combat: accepted pulse, rejected occlusion/cooldown and host-confirmed state passed\n";
     return 0;
 }

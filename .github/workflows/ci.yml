@@ -112,10 +112,11 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --level sentry-lab --quality standard --language de --pick walk:preview-anchor,key:f,key:f,wait:15,key:f,wait:15,key:f,wait:15 --size 960x540 --screenshot sentry-disabled.ppm 2>&1 | tee sentry-disabled.log
+          timeout 200 build/fuh_first_person_shooter . --level sentry-lab --quality standard --language de --pick walk:preview-anchor,key:f,key:f,wait:15,key:f,wait:15,key:f,wait:65 --size 960x540 --screenshot sentry-disabled.ppm 2>&1 | tee sentry-disabled.log
           grep -q 'Native HUD: Pulse energy=3 emitted=3 charging=0' sentry-disabled.log
           grep -q 'Sentry requests=3 health=0 disabled=1' sentry-disabled.log
-          python3 -c 'from PIL import Image; im=Image.open("sentry-disabled.ppm").convert("RGB"); assert im.size==(960,540); im.save("sentry-disabled.png")'
+          grep -q 'Spawned 1, removed 1, NPCs present 0' sentry-disabled.log
+          python3 tests/check_shutdown_frame.py sentry.png sentry-disabled.ppm sentry-disabled.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:

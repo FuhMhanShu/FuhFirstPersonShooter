@@ -2,6 +2,10 @@
 
 #include "station_models.hpp"
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
 namespace nachtsignal {
 
 /// Original maintenance-security automaton. Low, wide, visibly mechanical:
@@ -48,6 +52,43 @@ inline fuhgame::project::ModelMesh stationSentry() {
     model.materials = {{{shell.x,shell.y,shell.z}, "iron"},
                        {{metal.x,metal.y,metal.z}, "iron"},
                        {{alert.x,alert.y,alert.z}, "glow"}};
+    return model;
+}
+
+/** Original shutdown clip: the sensor goes dark immediately and the chassis
+ * tips backwards onto its housing. Each pose is a rigid, authored frame of
+ * the existing mesh; the host plays the frames once using deathModel.
+ * Geometry is lifted to the floor plane at each pose, never below it.
+ */
+inline fuhgame::project::ModelMesh stationSentryShutdown() {
+    auto model = stationSentry();
+    const auto standing = model.frames.front();
+    model.name = "station-sentry-shutdown";
+    model.frames.clear();
+    // Unpowered sensors are neutral graphite, not an emissive atlas material.
+    model.materials.erase(std::remove_if(model.materials.begin(), model.materials.end(),
+        [](const auto& rule) { return rule.material == "glow"; }), model.materials.end());
+    model.materials.push_back({{.045f,.065f,.08f}, "plain"});
+    constexpr float angles[] = {0.f, 4.f, 10.f, 19.f, 31.f, 46.f, 64.f, 80.f, 90.f, 90.f};
+    for (float degrees : angles) {
+        auto frame = standing;
+        const float radians = degrees * 0.01745329252f;
+        const float c = std::cos(radians), s = std::sin(radians);
+        float floor = std::numeric_limits<float>::max();
+        for (std::size_t offset = 0; offset < frame.vertices.size(); offset += frame.kFloatsPerVertex) {
+            float* v = frame.vertices.data() + offset;
+            const float y = v[1], z = v[2], ny = v[4], nz = v[5];
+            v[1] = y*c - z*s; v[2] = y*s + z*c;
+            v[4] = ny*c - nz*s; v[5] = ny*s + nz*c;
+            floor = std::min(floor, v[1]);
+            if (v[6] > .9f && v[7] < .4f && v[8] < .1f) {
+                v[6] = .045f; v[7] = .065f; v[8] = .08f;
+            }
+        }
+        for (std::size_t offset = 1; offset < frame.vertices.size(); offset += frame.kFloatsPerVertex)
+            frame.vertices[offset] -= floor;
+        model.frames.push_back(std::move(frame));
+    }
     return model;
 }
 

@@ -28,6 +28,7 @@ inline void requestLabSentry(fuhgame::entity::Registry& registry) {
     request.at = sentryAnchor;
     request.health = sentryHealth;
     request.model = "station-sentry";
+    request.deathModel = "station-sentry-shutdown";
     request.reportHurt = true;
     registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(request));
     registry.emplace<SentryRequested>(registry.create(), SentryRequested{});

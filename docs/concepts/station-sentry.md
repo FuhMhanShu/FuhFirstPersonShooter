@@ -11,8 +11,9 @@ Der abgesonderte Testraum `sentry-lab` nutzt den bekannten Dungeon-Seed
 `runtime::SpawnRequest` für drei Lebenspunkte und vorhandenes
 `npc.agent`-Verhalten `guard` (dreht sich zum Spieler, läuft nicht).
 Der Host besitzt und aktualisiert den NPC. Die Mission bleibt unverändert.
-Der Wächter ist noch kein vollständiger Gegner: keine Schuss-/Treffer-
-Integration, kein Angriff oder Schadenssystem für den Spieler.
+Der Wächter ist noch kein vollständiger Gegner: Treffer und Abschaltung
+sind integriert ([FPS-02B/06A](sentry-combat.md)), Angriff und
+Schadenssystem für den Spieler fehlen.
 
 ```sh
 ./build/fuh_first_person_shooter . --level sentry-lab

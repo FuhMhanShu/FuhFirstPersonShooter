@@ -27,6 +27,29 @@ int main() {
     }
     if (std::abs(minY) > .001f || maxY < 1.80f || maxY > 1.821f) return 6;
 
+    // Shutdown uses identical topology, finite normals, no lit orange sensor
+    // and ends on the floor, no taller than the original body's depth.
+    const auto shutdown = stationSentryShutdown();
+    if (shutdown.name != "station-sentry-shutdown" || shutdown.frames.size() != 10) return 11;
+    for (const auto& rule : shutdown.materials) if (rule.material == "glow") return 12;
+    float finalHeight = 0.f;
+    for (const auto& frame : shutdown.frames) {
+        if (frame.indices != mesh.indices || frame.vertexCount() != mesh.vertexCount()) return 13;
+        float low = 100.f;
+        finalHeight = 0.f;
+        for (std::size_t i = 0; i < frame.vertices.size(); i += mesh.kFloatsPerVertex) {
+            const float* v = frame.vertices.data() + i;
+            for (std::size_t k = 0; k < mesh.kFloatsPerVertex; ++k)
+                if (!std::isfinite(v[k])) return 14;
+            low = std::min(low, v[1]);
+            finalHeight = std::max(finalHeight, v[1]);
+            const float lengthSquared = v[3]*v[3] + v[4]*v[4] + v[5]*v[5];
+            if (std::abs(lengthSquared - 1.f) > .01f || (v[6] > .9f && v[7] < .4f && v[8] < .1f)) return 15;
+        }
+        if (std::abs(low) > .001f) return 16;
+    }
+    if (finalHeight > .7f) return 17;
+
     // Real ECS request is consumed once and is not recreated next tick.
     entity::Registry registry;
     requestLabSentry(registry);
@@ -40,6 +63,7 @@ int main() {
     runtime::takeSpawnRequests(registry, requests, despawns, variables);
     if (requests.size() != 1 || requests.front().id != sentryId || requests.front().at != sentryAnchor ||
         requests.front().asset != "sentry-agent" || requests.front().model != model.name ||
+        requests.front().deathModel != shutdown.name ||
         requests.front().health != sentryHealth || !requests.front().reportHurt) return 8;
     requestLabSentry(registry);
     if (registry.each<runtime::SpawnRequest>([](entity::Entity, const runtime::SpawnRequest&) {})) return 9;

@@ -8,3 +8,4 @@
 - Keine kommerzielle Freigabe. Vollständiges Inventar einschließlich aller transitiven Bibliotheken, Lizenztexte und offenen Schutzrechtsprüfungen vor einem Release abgleichen.
 
 - FPS-03A/FPS-02B: eigener mechanischer Stationswächter, vorhandene Boxmeshes und öffentlich dokumentierte Engine-Moduleingaben; keine neuen Drittanbieter-Assets.
+- FPS-06A: eigene starre Posen des vorhandenen Stationswächters, keine neuen Modelle aus externer Quelle, keine neue Animationsmethode oder Abhängigkeit.
