@@ -1,7 +1,7 @@
 # Herkunft und Lizenzen
 
 - Eigene Spielinhalte und Spielcode: FuhMhanShu, [LICENSE](LICENSE).
-- FuhGameEngine: [eb5e240](https://github.com/FuhMhanShu/FuhGameEngine/commit/eb5e24040d07dbbcbbbd55e98430144bb8d74c26), siehe deren LICENSE, LICENSING.md und THIRD_PARTY.md. Von ihr gepinnte FuhGlGraphics-Revision: 3582e34931be942a9a5654fa630e921840695650, FuhGLCore-Revision: a7428f9b7cf1cc8dcf412f45c2d5363f4de193c7. Engine und Grafikbibliotheken verwenden laut deren Dokumentation PolyForm Noncommercial 1.0.0.
+- FuhGameEngine: [13c1b44](https://github.com/FuhMhanShu/FuhGameEngine/commit/13c1b44574579a39881955c5d171e7dd0135bc2f), siehe deren LICENSE, LICENSING.md und THIRD_PARTY.md. Von ihr gepinnte FuhGlGraphics-Revision: 3582e34931be942a9a5654fa630e921840695650, FuhGLCore-Revision: a7428f9b7cf1cc8dcf412f45c2d5363f4de193c7. Engine und Grafikbibliotheken verwenden laut deren Dokumentation PolyForm Noncommercial 1.0.0.
 - FPS-00: Levelparameter selbst erstellt, keine externen Spielassets. Schon vorhandene, separat lizenzierte Engine-Generatoren und deren Abhängigkeiten werden unverändert für Entwicklungs-CI verwendet.
 - FPS-02A.2: vier eigenständige Soundeffekt-Rezepte aus konkreten Synthese-Parametern; vorhandene Engine-Audio-API und Synthese unverändert. Keine Samples, Sprachaufnahmen oder Musik.
 - FPS-07A: eigenes Terminal- und Paneel-Design, Geometrie aus unveränderten CSG-/Box-APIs der gepinnten Bibliothek, keine fremden Spielassets oder neuen Abhängigkeiten.
@@ -19,3 +19,5 @@
 - FPS-05A: eigene Level-Regeln, DE/EN-Texte und selbst gezeichnetes Schutzanzug-Symbol; unveränderte GameLogic/HudPainter/HudStock-APIs und Pins, keine neue technische Methode oder Fremdinhalte.
 
 - FPS-09C: eigener Missionsfluss, Level-Platzierungen, Farblicht-Plan, HUD-Symbol und DE/EN-Texte; verwendet unverändert bestehende Engine-Trigger-, Lampen-, GameLogic- und Dungeon-APIs sowie die eigenen Stationsterminals. Kein neues technisches Verfahren, keine Fremdassets und kein Pinwechsel.
+
+- FPS-03C.1: [ADR-006](docs/adr/006-engine-pin-view-model.md), vorhandene optionale FigureView-Schnittstelle; Grafik-/Core-/Bullet-Pins sowie Engine-Lizenz-/Inventarblobs unverändert. Keine neuen Spielassets oder aktivierten Renderingverfahren.

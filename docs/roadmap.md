@@ -25,4 +25,6 @@ FPS-03B: eigenes nicht-interaktives Fadenkreuz per Engine-HudReticle und getrenn
 
 FPS-05A: ortsgebundenes Alarmfeld und echter Schutzanzug-Verlust mit denselben Engine-Spielregeln; visuelle/CI-Abnahme in #27 bestanden, gemerged. Direkte NPC-Angriffe, erneuter Lauf im Player und längerer Missionsfluss bleiben separat.
 
-FPS-09C: Bergungsroute mit zwei neuen Stationen, persistentem 0–5-Fortschritt und entfernter Schleuse (Raumgraph und Spielregeln im selben Test). Vollständige Spiel-CI und Sichtabnahme ausstehend; weitere Begegnungen und 15–30 Minuten Laufzeit noch nicht erreicht.
+FPS-09C: Bergungsroute mit zwei neuen Stationen, persistentem 0–5-Fortschritt und entfernter Schleuse (Raumgraph und Spielregeln im selben Test). PR #29 gemerged; vollständige Spiel-CI und Sichtabnahme bestanden. Weitere Begegnungen und 15–30 Minuten Laufzeit noch nicht erreicht.
+
+FPS-03C.1: separat geprüfter Engine-Pin für vorhandenes optionales `HudViewModel` ([ADR-006](adr/006-engine-pin-view-model.md)); Spiel-CI und visuelle Regression ausstehend. Eigene sichtbare Ausrüstung und Handschuhe folgen in #24.
