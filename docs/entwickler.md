@@ -37,3 +37,5 @@ Die CI nimmt echte Spielausgabe per `--audio device-smoke.wav` auf, prüft Cue-Z
 - FPS-02B: [Blickabfrage und Impulstreffer](concepts/sentry-combat.md), [Engine-Pin ADR-003](adr/003-engine-pin-eye-aim.md). Testlevel und tatsächlicher Player-Smoke prüfen bestätigte Deaktivierung durch drei Impulse.
 
 - FPS-07C: Portalaufsatz-Mesh und unabhängige Lichtpläne für Station, Signalbergung und Wächterlabor. Echte Standard-/High-Aufnahmen plus Mission-/Treffer-Smoke sichern die Integration.
+
+- FPS-02C (02.01.2027): [ADR-004](adr/004-engine-pin-primary.md). Die neue Engine-Primäraktion nutzt dieselbe Zustandsmaschine wie F; die CI kombiniert beide Eingaben im Wächterlabor. Physischer Mausfang bleibt eine Hardwareabnahme.

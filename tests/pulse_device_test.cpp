@@ -75,6 +75,23 @@ int main() {
     CHECK(std::string_view(cueName(DeviceCue::Ready)) == "device.ready");
     CHECK(std::string_view(cueName(DeviceCue::Empty)) == "device.empty");
     CHECK(cueName(DeviceCue::None) == nullptr);
+
+    // Pointer and fallback keyboard input share the same state and audio cues.
+    PulseDevice input;
+    CHECK(requestDeviceCommand(input, "key.w") == DeviceCue::None);
+    CHECK(requestDeviceCommand(input, "pointer.secondary") == DeviceCue::None);
+    CHECK(requestDeviceCommand(input, "pointer.primary") == DeviceCue::Pulse);
+    CHECK(requestDeviceCommand(input, "key.f") == DeviceCue::None);
+    CHECK(input.energy() == PulseDevice::capacity - 1 && input.emitted() == 1);
+    input.advance(PulseDevice::recoveryTicks);
+    CHECK(requestDeviceCommand(input, "key.f") == DeviceCue::Pulse);
+    CHECK(requestDeviceCommand(input, "pointer.primary") == DeviceCue::None);
+    input.advance(PulseDevice::recoveryTicks);
+    CHECK(requestDeviceCommand(input, "key.r") == DeviceCue::Charge);
+    CHECK(requestDeviceCommand(input, "pointer.primary") == DeviceCue::None);
+    CHECK(input.emitted() == 2);
+    input.advance(PulseDevice::chargeTicks);
+    CHECK(input.energy() == PulseDevice::capacity);
     std::cout << "Pulse device tests passed\n";
     return EXIT_SUCCESS;
 }

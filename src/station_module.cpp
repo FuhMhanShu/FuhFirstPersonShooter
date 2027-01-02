@@ -35,6 +35,8 @@ void tickDevice(entity::Registry& registry) {
     if (!registry.each<PulseDevice>([&](entity::Entity handle, PulseDevice&) { deviceEntity = handle; })) {
         deviceEntity = registry.create();
         registry.emplace<PulseDevice>(deviceEntity, PulseDevice{});
+        // Request the host's captured primary-button command for this level.
+        registry.emplace<runtime::PointerCommands>(deviceEntity, runtime::PointerCommands{true});
     }
     // The device is currently the sole game command consumer. The host
     // already processed built-in input; discard unhandled commands so that
@@ -46,10 +48,8 @@ void tickDevice(entity::Registry& registry) {
     std::vector<DeviceCue> cues;
     if (auto* device = registry.get<PulseDevice>(deviceEntity)) {
         cues.push_back(advanceDevice(*device)); // native systems run at the engine's fixed cadence
-        for (const auto& command : commands) {
-            if (command.second == "key.f") cues.push_back(requestPulse(*device));
-            else if (command.second == "key.r") cues.push_back(requestCharge(*device));
-        }
+        for (const auto& command : commands)
+            cues.push_back(requestDeviceCommand(*device, command.second));
     }
     // Never retain an ECS component pointer across structural edits. The
     // audio host consumes these requests after the native tick.
@@ -76,6 +76,7 @@ fuhgame::project::NativeModule stationModule() {
     module.models = [] { return std::vector<project::ModelMesh>{stationTerminal(), stationBulkhead(), stationSentry(), stationSentryShutdown(), stationPortalHeader()}; };
     module.systems.push_back({{"nachtsignal.device", entity::Phase::Fixed, 0,
         {entity::ComponentAccess::write<PulseDevice>(), entity::ComponentAccess::write<runtime::Command>(),
+         entity::ComponentAccess::write<runtime::PointerCommands>(),
          entity::ComponentAccess::write<runtime::PlaySound>(),
          entity::ComponentAccess::read<runtime::CurrentLevel>(), entity::ComponentAccess::write<SentryCombat>(),
          entity::ComponentAccess::write<runtime::EyeAim>(), entity::ComponentAccess::write<runtime::Strike>(),

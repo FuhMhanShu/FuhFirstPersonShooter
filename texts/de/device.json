@@ -6,5 +6,5 @@
   "device.recovering": "Regeneriert",
   "device.empty": "Energie leer",
   "device.sentry-disabled": "Wächter deaktiviert",
-  "device.controls": "F: Impuls / R: Laden"
+  "device.controls": "Maus links / F: Impuls · R: Laden"
 }

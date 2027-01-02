@@ -6,5 +6,5 @@
   "device.recovering": "Recovering",
   "device.empty": "Energy depleted",
   "device.sentry-disabled": "Sentry disabled",
-  "device.controls": "F: Pulse / R: Charge"
+  "device.controls": "Left click / F: Pulse · R: Charge"
 }

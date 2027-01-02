@@ -105,14 +105,14 @@ jobs:
           grep -q 'Station lights=3' sentry-high.log
           grep -q 'Spawned 1, removed 0, NPCs present 1' sentry-high.log
           python3 -c 'from PIL import Image; im=Image.open("sentry-high.ppm").convert("RGB"); assert im.size==(1280,720); im.save("sentry-high.png")'
-      - name: Drei echte Impulstreffer im NPC-Testlevel
+      - name: Drei Impulstreffer mit Primäraktion im NPC-Testlevel
         env:
           FUHGL_BACKEND: surfaceless
           EGL_PLATFORM: surfaceless
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_first_person_shooter . --level sentry-lab --quality standard --language de --pick walk:preview-anchor,key:f,key:f,wait:15,key:f,wait:15,key:f,wait:65 --size 960x540 --screenshot sentry-disabled.ppm 2>&1 | tee sentry-disabled.log
+          timeout 200 build/fuh_first_person_shooter . --level sentry-lab --quality standard --language de --pick walk:preview-anchor,pointer:primary,key:f,wait:15,pointer:primary,wait:15,pointer:primary,wait:65 --size 960x540 --screenshot sentry-disabled.ppm 2>&1 | tee sentry-disabled.log
           grep -q 'Native HUD: Pulse energy=3 emitted=3 charging=0' sentry-disabled.log
           grep -q 'Sentry requests=3 health=0 disabled=1' sentry-disabled.log
           grep -q 'Spawned 1, removed 1, NPCs present 0' sentry-disabled.log
